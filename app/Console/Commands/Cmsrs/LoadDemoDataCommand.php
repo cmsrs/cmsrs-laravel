@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands\Cmsrs;
 
+use App\Data\Cmsrs\Demo\Realistic\DemoRealistic;
 use App\Data\Cmsrs\Demo\Simple\Demo;
 use App\Models\Cmsrs\Cms\Comment;
 use App\Models\Cmsrs\Shop\Product;
@@ -21,7 +22,7 @@ class LoadDemoDataCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'cmsrs:load-demo-data';
+    protected $signature = 'cmsrs:load-demo-data {type?}';
 
     /**
      * The console command description.
@@ -121,7 +122,8 @@ class LoadDemoDataCommand extends Command
     public function handle(): int
     {
         ini_set('memory_limit', '1028M');
-        $objDemoData = new Demo;
+        $type = $this->argument('type');
+        $objDemoData = $type == 'simple' ? (new Demo) : (new DemoRealistic);
 
         /* --------------------- */
         /* --- pages an menu --- */

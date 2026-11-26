@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Data\Cmsrs\Demo\Simple;
 
+use App\Data\Cmsrs\Demo\DemoDataInterface;
 use App\Models\Cmsrs\Cms\Page;
 use App\Models\Cmsrs\Shop\Product;
 use App\Services\Cmsrs\Cms\MenuService;
 use App\Services\Cmsrs\Cms\Page\PageService;
 use App\Services\Cmsrs\Shop\Product\ProductService;
 
-class Demo
+class Demo implements DemoDataInterface
 {
     private function getPageObj(): PageService
     {

@@ -11,7 +11,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class LoadDemoDataCommandTest extends TestCase
+class LoadDemoRealisticDataCommandTest extends TestCase
 {
     use RefreshDatabase;
 

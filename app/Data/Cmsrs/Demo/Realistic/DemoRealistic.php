@@ -246,7 +246,6 @@ class DemoRealistic implements DemoDataInterface
      */
     public function pagesAndMenu(bool $unitTest = false): array
     {
-
         $images = $this->getTestImg($unitTest);
 
         $p = [];

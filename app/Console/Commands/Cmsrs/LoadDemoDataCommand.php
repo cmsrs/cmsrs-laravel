@@ -117,11 +117,10 @@ class LoadDemoDataCommand extends Command
     }
 
     /**
-     * Execute the console command.
+     * @return list<Product>
      */
-    public function handle(): int
+    private function MenusPagesProducts(): array
     {
-        ini_set('memory_limit', '1028M');
         $type = $this->argument('type');
         $objDemoData = $type == 'simple' ? (new Demo) : (new DemoRealistic);
 
@@ -138,18 +137,31 @@ class LoadDemoDataCommand extends Command
         $products = $objDemoData->product($p);
 
         /* --------------------- */
+        /* --- comments -------- */
+        /* --------------------- */
+        if( empty($p['p2']) ){ //use in simple mode only
+            Comment::create(['page_id' => $p['p2']->id,  'content' => 'First test comment - test1']);
+            Comment::create(['page_id' => $p['p2']->id,  'content' => 'Second test comment - test2']);
+        }
+
+        return $products;
+    }
+
+
+    /**
+     * Execute the console command.
+     */
+    public function handle(): int
+    {
+        ini_set('memory_limit', '1028M');
+
+        $products = $this->MenusPagesProducts();
+
+        /* --------------------- */
         /* --- contacts -------- */
         /* --------------------- */
         for ($ii = 1; $ii <= 32; $ii++) {
             (new ContactService)->wrapCreate(['email' => "tt$ii@cmsrs.pl", 'message' => "test contact message$ii"]);
-        }
-
-        /* --------------------- */
-        /* --- comments -------- */
-        /* --------------------- */
-        if( empty($p['p2']) ){ //use in simple mode
-            Comment::create(['page_id' => $p['p2']->id,  'content' => 'First test comment - test1']);
-            Comment::create(['page_id' => $p['p2']->id,  'content' => 'Second test comment - test2']);
         }
 
         /* --------------------- */

@@ -16,7 +16,7 @@ interface DemoDataInterface
 
     /**
      * @param  array<string, Page>  $p
-     * @return array<int, Product>
+     * @return list<Product>
      */
     public function product(array $p, bool $unitTest = false): array;
 }

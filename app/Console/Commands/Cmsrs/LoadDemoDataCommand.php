@@ -132,12 +132,6 @@ class LoadDemoDataCommand extends Command
         $p = $objDemoData->pagesAndMenu();
 
         /* --------------------- */
-        /* --- comments -------- */
-        /* --------------------- */
-        Comment::create(['page_id' => $p['p2']->id,  'content' => 'First test comment - test1']);
-        Comment::create(['page_id' => $p['p2']->id,  'content' => 'Second test comment - test2']);
-
-        /* --------------------- */
         /* --- products -------- */
         /* --------------------- */
 
@@ -151,6 +145,14 @@ class LoadDemoDataCommand extends Command
         }
 
         /* --------------------- */
+        /* --- comments -------- */
+        /* --------------------- */
+        if( empty($p['p2']) ){ //use in simple mode
+            Comment::create(['page_id' => $p['p2']->id,  'content' => 'First test comment - test1']);
+            Comment::create(['page_id' => $p['p2']->id,  'content' => 'Second test comment - test2']);
+        }
+
+        /* --------------------- */
         /* ---users ----------- */
         /* --------------------- */
 
@@ -159,45 +161,6 @@ class LoadDemoDataCommand extends Command
         /* --------------------- */
         /* ---checkout--------- */
         /* --------------------- */
-
-        // It,s created by the 'seed'
-        // $user = new User([
-        //     'email'    => 'adm@cmsrs.pl',
-        //     'name'     => 'adm',
-        //     'role' => User::$role_dict['admin']
-        // ]);
-        // $user->password = 'cmsrs123';
-        // $user->save();
-
-        /**
-         * remove to seeder
-         */
-        /*
-        $emailClient = 'client@cmsrs.pl';
-        $user2 = new User([
-            'email'    => $emailClient,
-            'name'     => 'client',
-            'role' => User::$role_dict['client']
-        ]);
-        $user2->password = 'cmsrs456';
-        $user2->save();
-         */
-
-        /*
-        $numberOfFakeUsers = 32;
-        //$demoUsers = [];
-        for($i=1; $i<=$numberOfFakeUsers; $i++){ //!!!! dry
-            $name = 'client'.$i;
-            $emailClient = $name.'@cmsrs.pl';
-            $user32 = new User([
-                'name' => $name,
-                'email' => $emailClient,
-                'role' => User::$role_dict['client']
-            ]);
-            $user32->password = 'cmsrs456';
-            $user32->save();
-        }
-        */
 
         $numberOfFakeUsers = 32;
         for ($i = 1; $i <= $numberOfFakeUsers; $i++) {

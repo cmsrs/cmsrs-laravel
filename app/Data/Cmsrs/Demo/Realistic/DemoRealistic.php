@@ -67,12 +67,12 @@ class DemoRealistic implements DemoDataInterface
      * @param  array<string, list<array{id: int, name: array<string, string>, tags: list<array{id: int, name: array<string, string>}>}>>  $tags
      * @return array<string, int>
      */
-    private function getTagIdsByKey(array $tags): array
+    private function getTagIdsByKey(array $tagsByType): array
     {
         $tagIdsByKey = [];
 
-        foreach ($tags['page'] ?? [] as $category) {
-            foreach ($category['tags'] as $tag) {
+        foreach ($tagsByType ?? [] as $tags) {
+            foreach ($tags['tags'] ?? [] as $tag) {
                 $key = Str::slug($tag['name']['en'], '_');
                 $tagIdsByKey[$key] = $tag['id'];
             }

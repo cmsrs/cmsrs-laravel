@@ -10,9 +10,106 @@ use App\Models\Cmsrs\Shop\Product;
 use App\Services\Cmsrs\Cms\MenuService;
 use App\Services\Cmsrs\Cms\Page\PageService;
 use App\Services\Cmsrs\Shop\Product\ProductService;
+use JsonException;
+use RuntimeException;
 
 class DemoRealistic implements DemoDataInterface
 {
+    /** @var array<string, mixed> */
+    private array $cmsData;
+
+    /** @var list<array<string, mixed>> */
+    private array $productsData;
+
+    /** @var array<string, mixed> */
+    private array $tagsData;
+
+    public function __construct()
+    {
+        $dataDirectory = __DIR__;
+
+        $this->cmsData = $this->loadJsonFile($dataDirectory.'/cms/cms.json');
+        $productsData = $this->loadJsonFile($dataDirectory.'/products/products.json');
+        $this->assertListOfObjects($productsData, $dataDirectory.'/products/products.json');
+        $this->productsData = $productsData;
+        $this->tagsData = $this->loadJsonFile($dataDirectory.'/tags/tags.json');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getCmsData(): array
+    {
+        return $this->cmsData;
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function getProductsData(): array
+    {
+        return $this->productsData;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getTagsData(): array
+    {
+        return $this->tagsData;
+    }
+
+    /**
+     * @return array<array-key, mixed>
+     */
+    private function loadJsonFile(string $path): array
+    {
+        if (! is_file($path)) {
+            throw new RuntimeException("Demo data file does not exist: {$path}");
+        }
+
+        $contents = file_get_contents($path);
+        if ($contents === false) {
+            throw new RuntimeException("Unable to read demo data file: {$path}");
+        }
+
+        try {
+            $data = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException $exception) {
+            throw new RuntimeException("Invalid JSON in demo data file: {$path}", previous: $exception);
+        }
+
+        if (! is_array($data)) {
+            throw new RuntimeException("Demo data JSON must have an object or array at its root: {$path}");
+        }
+
+        return $data;
+    }
+
+    /**
+     * @phpstan-assert list<array<string, mixed>> $data
+     *
+     * @param  array<array-key, mixed>  $data
+     */
+    private function assertListOfObjects(array $data, string $path): void
+    {
+        if (! array_is_list($data)) {
+            throw new RuntimeException("Demo data JSON must contain a list: {$path}");
+        }
+
+        foreach ($data as $item) {
+            if (! is_array($item)) {
+                throw new RuntimeException("Every item in demo data JSON must be an object: {$path}");
+            }
+
+            foreach ($item as $key => $_value) {
+                if (! is_string($key)) {
+                    throw new RuntimeException("Every item in demo data JSON must be an object: {$path}");
+                }
+            }
+        }
+    }
+
     private function getPageObj(): PageService
     {
         $pageObj = app(PageService::class); // TODO DI

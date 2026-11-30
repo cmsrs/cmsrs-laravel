@@ -38,7 +38,7 @@ class DemoRealistic implements DemoDataInterface
     /**
      * @return array<string, mixed>
      */
-    public function getCmsData(): array
+    private function getCmsData(): array
     {
         return $this->cmsData;
     }
@@ -46,7 +46,7 @@ class DemoRealistic implements DemoDataInterface
     /**
      * @return list<array<string, mixed>>
      */
-    public function getProductsData(): array
+    private function getProductsData(): array
     {
         return $this->productsData;
     }
@@ -54,7 +54,7 @@ class DemoRealistic implements DemoDataInterface
     /**
      * @return array<string, mixed>
      */
-    public function getTagsData(): array
+    private function getTagsData(): array
     {
         return $this->tagsData;
     }
@@ -343,7 +343,58 @@ class DemoRealistic implements DemoDataInterface
      */
     public function pagesAndMenu(bool $unitTest = false): array
     {
-        $images = $this->getTestImg($unitTest);
+        if( $unitTest ){
+            throw new RuntimeException("We don't use PHPUnit with realistic data. Maybe we'll add tests later.");
+        }
+
+        $cmsData = $this->getCmsData();
+
+        foreach($cmsData['navigation'] as $menuAndPages){
+            if( empty($menuAndPages['name']) || !is_array($menuAndPages['name'])  ){
+                throw new RuntimeException("Problem with menu name");
+            }
+            $menu = $this->getMenuObj()->wrapCreate(['name' => $menuAndPages['name'] ]);
+            if( empty($menu) ){
+                throw new RuntimeException("problem with create menu for ".print_r($menuAndPages, true)  );
+            }
+
+            $pages = $menuAndPages['pages'] ?? [];
+            if( empty($pages) ){
+                throw new RuntimeException("I cant find pages for given menu =".print_r($menuAndPages, true) );
+            }
+
+            $outPages = [];
+            foreach($pages  as $page){
+                $p = $this->getPageObj()->wrapCreate($page);
+                if( empty($p) ){
+                    throw new RuntimeException("problem with create page for menu=".print_r($menuAndPages, true)  );
+                }
+                if(  isSet($page['type']) && ($page['type'] == 'shop') && !empty($page['name']) ){
+                    $outPages[$page['name']] = $p;
+                }
+
+                $pageChildren = $page['children'] ?? [];
+                foreach($pageChildren as $pageChild){
+                    $pCh = $this->getPageObj()->wrapCreate($pageChild);        
+                    if( empty($pCh) ){
+                        throw new RuntimeException("problem with create page for page=".print_r($pageChild, true)  );
+                    }
+                    if(  isSet($pageChild['type']) && ($pageChild['type'] == 'shop') && !empty($pageChild['name']) ){
+                        $outPages[$pageChild['name']] = $pCh; //only childen, page_type = shop and name should't be empty
+                    }
+                }
+            }
+
+            return $outPages;
+        }
+
+
+
+
+        print_r($cmsData);
+
+        dd();
+
 
         $p = [];
 

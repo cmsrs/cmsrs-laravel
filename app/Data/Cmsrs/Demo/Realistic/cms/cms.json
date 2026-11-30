@@ -63,7 +63,7 @@
       },
       "pages": [
         {
-          "type": "blog_category",
+          "type": "cms",
           "name": "",
           "published": true,
           "title": {
@@ -92,7 +92,7 @@
           }
         },
         {
-          "type": "blog_category",
+          "type": "cms",
           "name": "",
           "published": true,
           "title": {
@@ -121,7 +121,7 @@
           }
         },
         {
-          "type": "blog_category",
+          "type": "cms",
           "name": "",
           "published": true,
           "title": {
@@ -150,7 +150,7 @@
           }
         },
         {
-          "type": "blog_category",
+          "type": "cms",
           "name": "",
           "published": true,
           "title": {
@@ -179,7 +179,7 @@
           }
         },
         {
-          "type": "blog_category",
+          "type": "cms",
           "name": "",
           "published": true,
           "title": {

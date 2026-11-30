@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\Data\Cmsrs\Demo\Realistic;
 
 use App\Data\Cmsrs\Demo\DemoDataInterface;
+use App\Enums\Cmsrs\Tag\TagCategoryType;
 use App\Models\Cmsrs\Cms\Page;
 use App\Models\Cmsrs\Shop\Product;
 use App\Services\Cmsrs\Cms\MenuService;
 use App\Services\Cmsrs\Cms\Page\PageService;
 use App\Services\Cmsrs\Shop\Product\ProductService;
+use App\Services\Cmsrs\Tag\TagCategoryService;
+use App\Services\Cmsrs\Tag\TagService;
 use JsonException;
 use RuntimeException;
 
@@ -1033,12 +1036,46 @@ class DemoRealistic implements DemoDataInterface
         // return $products;
     }
 
+    /**
+     * @return array<string, list<array{id: int, name: array<string, string>, tags: list<array{id: int, name: array<string, string>}>}>>
+     */
     public function createTags(): array
     {
-        $tags = $this->getTagsData();
-        dd($tags);
+        $createdTags = [];
+        $tagCategoryService = app(TagCategoryService::class);
+        $tagService = app(TagService::class);
 
-        return [];
+        foreach ($this->getTagsData() as $entityType => $categories) {
+            $createdTags[$entityType] = [];
+
+            foreach ($categories as $categoryData) {
+                $category = $tagCategoryService->createTagCategory([
+                    'entity_type' => TagCategoryType::from($entityType),
+                    'name' => $categoryData['category_name'],
+                ]);
+
+                $tags = [];
+                foreach ($categoryData['tags'] as $tagData) {
+                    $tag = $tagService->createTag([
+                        'tag_category_id' => $category->id,
+                        'name' => $tagData['name'],
+                    ]);
+
+                    $tags[] = [
+                        'id' => $tag->id,
+                        'name' => $tagData['name'],
+                    ];
+                }
+
+                $createdTags[$entityType][] = [
+                    'id' => $category->id,
+                    'name' => $categoryData['category_name'],
+                    'tags' => $tags,
+                ];
+            }
+        }
+
+        return $createdTags;
     }
 
 }

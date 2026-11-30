@@ -244,7 +244,7 @@ class Demo implements DemoDataInterface
     /**
      * @return array<string, Page>
      */
-    public function pagesAndMenu(bool $unitTest = false): array
+    public function pagesAndMenu(array $tags, bool $unitTest = false): array
     {
         $images = $this->getTestImg($unitTest);
 
@@ -747,7 +747,7 @@ class Demo implements DemoDataInterface
      * @param  array<string, Page>  $p
      * @return list<Product>
      */
-    public function product(array $p, bool $unitTest = false): array
+    public function product(array $tags, array $p, bool $unitTest = false): array
     {
         $images = $this->getProductImg($unitTest);
 
@@ -885,4 +885,10 @@ class Demo implements DemoDataInterface
         return $out;
         // return $products;
     }
+
+    public function createTags(): array
+    {
+        return [];
+    }
+
 }

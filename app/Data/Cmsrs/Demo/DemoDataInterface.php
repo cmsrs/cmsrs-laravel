@@ -12,11 +12,15 @@ interface DemoDataInterface
     /**
      * @return array<string, Page>
      */
-    public function pagesAndMenu(bool $unitTest = false): array;
+    public function pagesAndMenu(array $tags, bool $unitTest = false): array;
 
     /**
      * @param  array<string, Page>  $p
      * @return list<Product>
      */
-    public function product(array $p, bool $unitTest = false): array;
+    public function product(array $tags, array $p, bool $unitTest = false): array;
+
+
+    public function createTags() : array;
+        
 }

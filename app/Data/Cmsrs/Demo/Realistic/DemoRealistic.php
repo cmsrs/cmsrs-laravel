@@ -346,7 +346,7 @@ class DemoRealistic implements DemoDataInterface
     /**
      * @return array<string, Page>
      */
-    public function pagesAndMenu(bool $unitTest = false): array
+    public function pagesAndMenu(array $tags, bool $unitTest = false): array
     {
         if( $unitTest ){
             throw new RuntimeException("We don't use PHPUnit with realistic data. Maybe we'll add tests later.");
@@ -894,7 +894,7 @@ class DemoRealistic implements DemoDataInterface
      * @param  array<string, Page>  $p
      * @return list<Product>
      */
-    public function product(array $p, bool $unitTest = false): array
+    public function product(array $tags, array $p, bool $unitTest = false): array
     {
         $images = $this->getProductImg($unitTest);
 
@@ -1032,4 +1032,13 @@ class DemoRealistic implements DemoDataInterface
         return $out;
         // return $products;
     }
+
+    public function createTags(): array
+    {
+        $tags = $this->getTagsData();
+        dd($tags);
+
+        return [];
+    }
+
 }

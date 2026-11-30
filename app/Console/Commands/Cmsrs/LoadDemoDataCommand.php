@@ -45,18 +45,18 @@ class LoadDemoDataCommand extends Command
     {
         $name = 'client'.$i;
         $emailClient = $name.'@cmsrs.pl';
-        $user32 = new User([
+        $user = new User([
             'name' => $name,
             'email' => $emailClient,
             'role' => User::$role_dict['client'],
         ]);
-        $user32->password = 'cmsrs456';
-        $user32->save();
-        if (empty($user32->id)) {
+        $user->password = 'cmsrs456';
+        $user->save();
+        if (empty($user->id)) {
             exit('Sth wrong with save user');
         }
 
-        return $user32->id;
+        return $user->id;
     }
 
     /**
@@ -125,16 +125,21 @@ class LoadDemoDataCommand extends Command
         $objDemoData = $type == 'simple' ? (new Demo) : (new DemoRealistic);
 
         /* --------------------- */
+        /* --- tags ------------ */
+        /* --------------------- */
+        $tags = $objDemoData->createTags();
+
+        /* --------------------- */
         /* --- pages an menu --- */
         /* --------------------- */
 
-        $p = $objDemoData->pagesAndMenu();
+        $p = $objDemoData->pagesAndMenu($tags);
 
         /* --------------------- */
         /* --- products -------- */
         /* --------------------- */
 
-        $products = $objDemoData->product($p);
+        $products = $objDemoData->product($tags, $p);
 
         /* --------------------- */
         /* --- comments -------- */
@@ -147,6 +152,7 @@ class LoadDemoDataCommand extends Command
         return $products;
     }
 
+
     /**
      * Execute the console command.
      */
@@ -154,6 +160,13 @@ class LoadDemoDataCommand extends Command
     {
         ini_set('memory_limit', '1028M');
 
+        
+        /* ----------------------- */
+        /* --- tags  - optional -- */        
+        /* --- menu -------------- */
+        /* --- products----------- */
+        /* - comments - optional --*/                
+        /* ----------------------- */
         $products = $this->MenusPagesProducts();
 
         /* --------------------- */

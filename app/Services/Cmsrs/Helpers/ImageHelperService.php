@@ -10,6 +10,27 @@ use RuntimeException;
 
 class ImageHelperService
 {
+    public static function getImageAsBase64FromPath(string $imgPath): string
+    {
+        //$base = base_path().'/rs/demo_data/img/';
+        //$img = $base.$imgPath;
+        if (! file_exists($imgPath)) {
+            exit('no file: '.$imgPath);
+        }
+
+        $data = file_get_contents($imgPath);
+        if ($data === false) {
+            exit('cannot read file: '.$imgPath);
+        }
+
+        $type = pathinfo($imgPath, PATHINFO_EXTENSION);
+
+        $base64 = 'data:image/'.$type.';base64,'.base64_encode($data);
+
+        return $base64;
+    }
+
+
     /**
      * Save original image and all configured thumbnails.
      */

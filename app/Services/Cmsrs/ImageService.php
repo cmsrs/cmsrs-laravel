@@ -234,7 +234,7 @@ class ImageService
      * @param  array<int, array{ name: string, data: string, alt?: array<string, string> }>  $images
      * @return array<int, Image>
      */
-    public function createImages(array $images, string $type, int $refId): array
+    public function createImages(array $images, string $type, int $refId, bool $cli = false): array
     {
         $out = [];
 
@@ -245,6 +245,13 @@ class ImageService
             }
             $alt = ! empty($image['alt']) ? $image['alt'] : null;
 
+            if( $cli && empty($image['data']) && !empty($image['file']) ){
+                $image['data'] = ImageHelperService::getImageAsBase64FromPath($image['file']);
+            }
+
+            if( empty($image['data']) ){
+                throw new \Exception('No data in image');
+            }
             $data = $image['data'];
 
             if (empty($strRefId = Image::$type[$type])) {

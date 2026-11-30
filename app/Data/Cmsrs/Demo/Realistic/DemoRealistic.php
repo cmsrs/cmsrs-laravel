@@ -135,9 +135,13 @@ class DemoRealistic implements DemoDataInterface
         return $productObj;
     }
 
-    private function getTestPhoto(string $imgPath): string
+
+    /**
+     * to remove
+     */
+    private function getTestPhoto(string $imgPath, $basePath = '/rs/demo_data/img/' ): string
     {
-        $base = base_path().'/rs/demo_data/img/';
+        $base = base_path().$basePath;
         $img = $base.$imgPath;
         if (! file_exists($img)) {
             exit('no file: '.$img);
@@ -154,6 +158,7 @@ class DemoRealistic implements DemoDataInterface
 
         return $base64;
     }
+    
 
     /**
      * @return array<int, array<string, mixed>>
@@ -349,6 +354,7 @@ class DemoRealistic implements DemoDataInterface
 
         $cmsData = $this->getCmsData();
 
+        $outPages = [];
         foreach($cmsData['navigation'] as $menuAndPages){
             if( empty($menuAndPages['name']) || !is_array($menuAndPages['name'])  ){
                 throw new RuntimeException("Problem with menu name");
@@ -363,9 +369,8 @@ class DemoRealistic implements DemoDataInterface
                 throw new RuntimeException("I cant find pages for given menu =".print_r($menuAndPages, true) );
             }
 
-            $outPages = [];
             foreach($pages  as $page){
-                $p = $this->getPageObj()->wrapCreate($page);
+                $p = $this->getPageObj()->wrapCreate($page, true);
                 if( empty($p) ){
                     throw new RuntimeException("problem with create page for menu=".print_r($menuAndPages, true)  );
                 }
@@ -375,7 +380,7 @@ class DemoRealistic implements DemoDataInterface
 
                 $pageChildren = $page['children'] ?? [];
                 foreach($pageChildren as $pageChild){
-                    $pCh = $this->getPageObj()->wrapCreate($pageChild);        
+                    $pCh = $this->getPageObj()->wrapCreate($pageChild, true);        
                     if( empty($pCh) ){
                         throw new RuntimeException("problem with create page for page=".print_r($pageChild, true)  );
                     }
@@ -383,18 +388,12 @@ class DemoRealistic implements DemoDataInterface
                         $outPages[$pageChild['name']] = $pCh; //only childen, page_type = shop and name should't be empty
                     }
                 }
-            }
-
-            return $outPages;
+            }            
         }
 
+        return $outPages;
 
-
-
-        print_r($cmsData);
-
-        dd();
-
+        //add inner and maina page
 
         $p = [];
 

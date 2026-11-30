@@ -94,7 +94,7 @@ class PageService
      *
      * @param  array<string, mixed>  $data
      */
-    public function wrapCreate(array $data): Page
+    public function wrapCreate(array $data, bool $cli = false): Page
     {
         // $data = $this->preparePageTranslations($data, null);
         $tags = $data['tags'] ?? [];
@@ -105,7 +105,7 @@ class PageService
 
         if (! empty($data['images']) && is_array($data['images'])) {
             // $this->imageService->setTranslate($this->translateService);
-            $this->imageService->createImages($data['images'], 'page', $page->id);
+            $this->imageService->createImages($data['images'], 'page', $page->id, $cli);
         }
 
         if (! empty($tags) && is_array($tags)) {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands\Cmsrs;
 
+use App\Enums\Cmsrs\Tag\TagCategoryType;
 use App\Data\Cmsrs\Demo\Realistic\DemoRealistic;
 use App\Data\Cmsrs\Demo\Simple\Demo;
 use App\Models\Cmsrs\Cms\Comment;
@@ -132,14 +133,14 @@ class LoadDemoDataCommand extends Command
         /* --------------------- */
         /* --- pages an menu --- */
         /* --------------------- */
-
-        $p = $objDemoData->pagesAndMenu($tags);
+        $tagsPage = $tags[TagCategoryType::PAGE->value] ?? [];
+        $p = $objDemoData->pagesAndMenu($tagsPage);
 
         /* --------------------- */
         /* --- products -------- */
         /* --------------------- */
-
-        $products = $objDemoData->product($tags, $p);
+        $tagsProduct = $tags[TagCategoryType::PRODUCT->value] ?? [];
+        $products = $objDemoData->product($tagsProduct, $p);
 
         /* --------------------- */
         /* --- comments -------- */
@@ -160,7 +161,6 @@ class LoadDemoDataCommand extends Command
     {
         ini_set('memory_limit', '1028M');
 
-        
         /* ----------------------- */
         /* --- tags  - optional -- */        
         /* --- menu -------------- */

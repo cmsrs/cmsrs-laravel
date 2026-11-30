@@ -13,6 +13,7 @@ use App\Services\Cmsrs\Cms\Page\PageService;
 use App\Services\Cmsrs\Shop\Product\ProductService;
 use App\Services\Cmsrs\Tag\TagCategoryService;
 use App\Services\Cmsrs\Tag\TagService;
+use Illuminate\Support\Str;
 use JsonException;
 use RuntimeException;
 
@@ -60,6 +61,49 @@ class DemoRealistic implements DemoDataInterface
     private function getTagsData(): array
     {
         return $this->tagsData;
+    }
+
+    /**
+     * @param  array<string, list<array{id: int, name: array<string, string>, tags: list<array{id: int, name: array<string, string>}>}>>  $tags
+     * @return array<string, int>
+     */
+    private function getTagIdsByKey(array $tags): array
+    {
+        $tagIdsByKey = [];
+
+        foreach ($tags['page'] ?? [] as $category) {
+            foreach ($category['tags'] as $tag) {
+                $key = Str::slug($tag['name']['en'], '_');
+                $tagIdsByKey[$key] = $tag['id'];
+            }
+        }
+
+        return $tagIdsByKey;
+    }
+
+    /**
+     * @param  array<string, mixed>  $pageData
+     * @param  array<string, int>  $tagIdsByKey
+     * @return array<string, mixed>
+     */
+    private function replaceTagKeysWithIds(array $pageData, array $tagIdsByKey): array
+    {
+        if (! isset($pageData['tags']) || ! is_array($pageData['tags'])) {
+            return $pageData;
+        }
+
+        //dump($tagIdsByKey);
+        //dd($pageData['tags']);
+
+        $pageData['tags'] = array_map(function (string $tagKey) use ($tagIdsByKey): int {
+            if (! isset($tagIdsByKey[$tagKey])) {
+                throw new RuntimeException("Unknown demo page tag: {$tagKey}");
+            }
+
+            return $tagIdsByKey[$tagKey];
+        }, $pageData['tags']);
+
+        return $pageData;
     }
 
     /**
@@ -355,6 +399,8 @@ class DemoRealistic implements DemoDataInterface
             throw new RuntimeException("We don't use PHPUnit with realistic data. Maybe we'll add tests later.");
         }
 
+        $tagIdsByKey = $this->getTagIdsByKey($tags);
+
         $cmsData = $this->getCmsData();
 
         $outPages = [];
@@ -373,6 +419,7 @@ class DemoRealistic implements DemoDataInterface
             }
 
             foreach($pages  as $page){
+                $page = $this->replaceTagKeysWithIds($page, $tagIdsByKey);
                 $p = $this->getPageObj()->wrapCreate($page, true);
                 if( empty($p) ){
                     throw new RuntimeException("problem with create page for menu=".print_r($menuAndPages, true)  );
@@ -383,6 +430,7 @@ class DemoRealistic implements DemoDataInterface
 
                 $pageChildren = $page['children'] ?? [];
                 foreach($pageChildren as $pageChild){
+                    $pageChild = $this->replaceTagKeysWithIds($pageChild, $tagIdsByKey);
                     $pCh = $this->getPageObj()->wrapCreate($pageChild, true);        
                     if( empty($pCh) ){
                         throw new RuntimeException("problem with create page for page=".print_r($pageChild, true)  );

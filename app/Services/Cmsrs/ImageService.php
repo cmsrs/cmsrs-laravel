@@ -210,10 +210,17 @@ class ImageService
      */
     private function sanitizeNameImages(array $images): array
     {
+        print_r($images);
+
         $sanitizeNameImages = [];
         $allowedExtensions = $this->configService->arrAllowedUploadFileExt();  // ['jpg', 'jpeg', 'png', 'gif']; //, 'bmp', 'svg', 'webp'];
         foreach ($images as $key => $image) {
+            print_r($image);
+            if(empty($image['name'])){
+                throw new \Exception('Wrong - empty file name for ='. print_r($image, true));
+            }
             $basename = pathinfo($image['name'], PATHINFO_FILENAME);
+
             $extension = strtolower(trim(pathinfo($image['name'], PATHINFO_EXTENSION)));
 
             if (empty($basename)) {

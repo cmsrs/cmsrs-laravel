@@ -356,7 +356,7 @@ class ProductService
      *
      * @param  array<string, mixed>  $data
      */
-    public function wrapCreate(array $data): Product
+    public function wrapCreate(array $data, bool $cli = false): Product
     {
         $tags = $data['tags'] ?? [];
         unset($data['tags']);
@@ -370,7 +370,7 @@ class ProductService
 
         if (! empty($data['images']) && is_array($data['images'])) {
             // $this->imageService->setTranslate($this->translateService);
-            $this->imageService->createImages($data['images'], 'product', $product->id);
+            $this->imageService->createImages($data['images'], 'product', $product->id, $cli);
         }
 
         if (! empty($tags) && is_array($tags)) {

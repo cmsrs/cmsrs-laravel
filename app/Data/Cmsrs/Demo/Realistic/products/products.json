@@ -13,7 +13,7 @@
         "page_name": "education",
         "images": {
             "name": "photo_001_01_09_15.jpg",
-            "path": "books/education/photo_001_01_09_15.jpg",
+            "file": "books/education/photo_001_01_09_15.jpg",
             "alt": {
                 "en": "Math Adventures",
                 "pl": "Matematyczne przygody"
@@ -39,7 +39,7 @@
         "page_name": "education",
         "images": {
             "name": "photo_002_01_09_15.jpg",
-            "path": "books/education/photo_002_01_09_15.jpg",
+            "file": "books/education/photo_002_01_09_15.jpg",
             "alt": {
                 "en": "Learning ABC",
                 "pl": "Poznaj alfabet"
@@ -65,7 +65,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_003_01_09_15.jpg",
-            "path": "digital_products/e_books/photo_003_01_09_15.jpg",
+            "file": "digital_products/e_books/photo_003_01_09_15.jpg",
             "alt": {
                 "en": "Science for Kids",
                 "pl": "Nauka dla dzieci"
@@ -91,7 +91,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_004_01_09_15.jpg",
-            "path": "digital_products/e_books/photo_004_01_09_15.jpg",
+            "file": "digital_products/e_books/photo_004_01_09_15.jpg",
             "alt": {
                 "en": "Creative Workbook",
                 "pl": "Kreatywny zeszyt ćwiczeń"
@@ -117,7 +117,7 @@
         "page_name": "education",
         "images": {
             "name": "photo_005_02_09_16.jpg",
-            "path": "books/education/photo_005_02_09_16.jpg",
+            "file": "books/education/photo_005_02_09_16.jpg",
             "alt": {
                 "en": "Study Smart",
                 "pl": "Ucz się skutecznie"
@@ -143,7 +143,7 @@
         "page_name": "education",
         "images": {
             "name": "photo_006_02_09_16.jpg",
-            "path": "books/education/photo_006_02_09_16.jpg",
+            "file": "books/education/photo_006_02_09_16.jpg",
             "alt": {
                 "en": "Exam Preparation",
                 "pl": "Przygotowanie do egzaminów"
@@ -169,7 +169,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_007_02_09_16.jpg",
-            "path": "digital_products/e_books/photo_007_02_09_16.jpg",
+            "file": "digital_products/e_books/photo_007_02_09_16.jpg",
             "alt": {
                 "en": "Science Essentials",
                 "pl": "Najważniejsze zagadnienia naukowe"
@@ -195,7 +195,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_008_02_09_16.jpg",
-            "path": "digital_products/e_books/photo_008_02_09_16.jpg",
+            "file": "digital_products/e_books/photo_008_02_09_16.jpg",
             "alt": {
                 "en": "Mathematics Workbook",
                 "pl": "Matematyczny zeszyt ćwiczeń"
@@ -221,7 +221,7 @@
         "page_name": "education",
         "images": {
             "name": "photo_009_03_09_17.jpg",
-            "path": "books/education/photo_009_03_09_17.jpg",
+            "file": "books/education/photo_009_03_09_17.jpg",
             "alt": {
                 "en": "Academic Toolkit",
                 "pl": "Niezbędnik studenta"
@@ -247,7 +247,7 @@
         "page_name": "education",
         "images": {
             "name": "photo_010_03_09_17.jpg",
-            "path": "books/education/photo_010_03_09_17.jpg",
+            "file": "books/education/photo_010_03_09_17.jpg",
             "alt": {
                 "en": "Research Methods",
                 "pl": "Metody badań naukowych"
@@ -273,7 +273,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_011_03_09_17.jpg",
-            "path": "digital_products/e_books/photo_011_03_09_17.jpg",
+            "file": "digital_products/e_books/photo_011_03_09_17.jpg",
             "alt": {
                 "en": "Study Strategies",
                 "pl": "Skuteczne strategie nauki"
@@ -299,7 +299,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_012_03_09_17.jpg",
-            "path": "digital_products/e_books/photo_012_03_09_17.jpg",
+            "file": "digital_products/e_books/photo_012_03_09_17.jpg",
             "alt": {
                 "en": "Lecture Companion",
                 "pl": "Przewodnik po wykładach"
@@ -325,7 +325,7 @@
         "page_name": "education",
         "images": {
             "name": "photo_013_04_09_15.jpg",
-            "path": "books/education/photo_013_04_09_15.jpg",
+            "file": "books/education/photo_013_04_09_15.jpg",
             "alt": {
                 "en": "Learn at Your Pace",
                 "pl": "Ucz się we własnym tempie"
@@ -351,7 +351,7 @@
         "page_name": "education",
         "images": {
             "name": "photo_014_04_09_15.jpg",
-            "path": "books/education/photo_014_04_09_15.jpg",
+            "file": "books/education/photo_014_04_09_15.jpg",
             "alt": {
                 "en": "Independent Learning",
                 "pl": "Samodzielna nauka krok po kroku"
@@ -377,7 +377,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_015_04_09_15.jpg",
-            "path": "digital_products/e_books/photo_015_04_09_15.jpg",
+            "file": "digital_products/e_books/photo_015_04_09_15.jpg",
             "alt": {
                 "en": "Practical Study Guide",
                 "pl": "Praktyczny przewodnik nauki"
@@ -403,7 +403,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_016_04_09_15.jpg",
-            "path": "digital_products/e_books/photo_016_04_09_15.jpg",
+            "file": "digital_products/e_books/photo_016_04_09_15.jpg",
             "alt": {
                 "en": "Skills Workbook",
                 "pl": "Zeszyt ćwiczeń rozwijających umiejętności"
@@ -429,7 +429,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_017_05_13_14.jpg",
-            "path": "books/it_books/photo_017_05_13_14.jpg",
+            "file": "books/it_books/photo_017_05_13_14.jpg",
             "alt": {
                 "en": "Programming Foundations",
                 "pl": "Podstawy programowania"
@@ -455,7 +455,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_018_05_13_14.jpg",
-            "path": "books/it_books/photo_018_05_13_14.jpg",
+            "file": "books/it_books/photo_018_05_13_14.jpg",
             "alt": {
                 "en": "Code by Example",
                 "pl": "Programowanie na przykładach"
@@ -481,7 +481,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_019_05_13_14.jpg",
-            "path": "digital_products/e_books/photo_019_05_13_14.jpg",
+            "file": "digital_products/e_books/photo_019_05_13_14.jpg",
             "alt": {
                 "en": "Developer Handbook",
                 "pl": "Podręcznik programisty"
@@ -507,7 +507,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_020_05_13_14.jpg",
-            "path": "digital_products/e_books/photo_020_05_13_14.jpg",
+            "file": "digital_products/e_books/photo_020_05_13_14.jpg",
             "alt": {
                 "en": "Practical Coding",
                 "pl": "Praktyczne kodowanie"
@@ -533,7 +533,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_021_06_13_03.jpg",
-            "path": "books/it_books/photo_021_06_13_03.jpg",
+            "file": "books/it_books/photo_021_06_13_03.jpg",
             "alt": {
                 "en": "Database Design",
                 "pl": "Projektowanie baz danych"
@@ -559,7 +559,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_022_06_13_03.jpg",
-            "path": "books/it_books/photo_022_06_13_03.jpg",
+            "file": "books/it_books/photo_022_06_13_03.jpg",
             "alt": {
                 "en": "SQL in Practice",
                 "pl": "SQL w praktyce"
@@ -585,7 +585,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_023_06_13_03.jpg",
-            "path": "digital_products/e_books/photo_023_06_13_03.jpg",
+            "file": "digital_products/e_books/photo_023_06_13_03.jpg",
             "alt": {
                 "en": "Data Modeling",
                 "pl": "Modelowanie danych"
@@ -611,7 +611,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_024_06_13_03.jpg",
-            "path": "digital_products/e_books/photo_024_06_13_03.jpg",
+            "file": "digital_products/e_books/photo_024_06_13_03.jpg",
             "alt": {
                 "en": "Query Workshop",
                 "pl": "Warsztaty zapytań SQL"
@@ -637,7 +637,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_025_07_03_04.jpg",
-            "path": "books/it_books/photo_025_07_03_04.jpg",
+            "file": "books/it_books/photo_025_07_03_04.jpg",
             "alt": {
                 "en": "Visual Design Basics",
                 "pl": "Podstawy projektowania graficznego"
@@ -663,7 +663,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_026_07_03_04.jpg",
-            "path": "books/it_books/photo_026_07_03_04.jpg",
+            "file": "books/it_books/photo_026_07_03_04.jpg",
             "alt": {
                 "en": "Creative Layouts",
                 "pl": "Kreatywne układy graficzne"
@@ -689,7 +689,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_027_07_03_04.jpg",
-            "path": "digital_products/e_books/photo_027_07_03_04.jpg",
+            "file": "digital_products/e_books/photo_027_07_03_04.jpg",
             "alt": {
                 "en": "Typography Handbook",
                 "pl": "Podręcznik typografii"
@@ -715,7 +715,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_028_07_03_04.jpg",
-            "path": "digital_products/e_books/photo_028_07_03_04.jpg",
+            "file": "digital_products/e_books/photo_028_07_03_04.jpg",
             "alt": {
                 "en": "Design Principles",
                 "pl": "Zasady projektowania"
@@ -741,7 +741,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_029_08_03_04.jpg",
-            "path": "books/it_books/photo_029_08_03_04.jpg",
+            "file": "books/it_books/photo_029_08_03_04.jpg",
             "alt": {
                 "en": "Project Planning",
                 "pl": "Planowanie projektów"
@@ -767,7 +767,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_030_08_03_04.jpg",
-            "path": "books/it_books/photo_030_08_03_04.jpg",
+            "file": "books/it_books/photo_030_08_03_04.jpg",
             "alt": {
                 "en": "Agile Toolkit",
                 "pl": "Narzędzia Agile"
@@ -793,7 +793,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_031_08_03_04.jpg",
-            "path": "digital_products/e_books/photo_031_08_03_04.jpg",
+            "file": "digital_products/e_books/photo_031_08_03_04.jpg",
             "alt": {
                 "en": "Team Management",
                 "pl": "Zarządzanie zespołem"
@@ -819,7 +819,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_032_08_03_04.jpg",
-            "path": "digital_products/e_books/photo_032_08_03_04.jpg",
+            "file": "digital_products/e_books/photo_032_08_03_04.jpg",
             "alt": {
                 "en": "Project Handbook",
                 "pl": "Podręcznik zarządzania projektami"
@@ -845,7 +845,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_033_09_15_16.jpg",
-            "path": "digital_products/pdf_materials/photo_033_09_15_16.jpg",
+            "file": "digital_products/pdf_materials/photo_033_09_15_16.jpg",
             "alt": {
                 "en": "Everyday English",
                 "pl": "Angielski na co dzień"
@@ -871,7 +871,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_034_09_15_16.jpg",
-            "path": "digital_products/pdf_materials/photo_034_09_15_16.jpg",
+            "file": "digital_products/pdf_materials/photo_034_09_15_16.jpg",
             "alt": {
                 "en": "English Practice",
                 "pl": "Ćwiczenia z angielskiego"
@@ -897,7 +897,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_035_09_15_16.jpg",
-            "path": "digital_products/pdf_materials/photo_035_09_15_16.jpg",
+            "file": "digital_products/pdf_materials/photo_035_09_15_16.jpg",
             "alt": {
                 "en": "Build Your Vocabulary",
                 "pl": "Rozwijaj angielskie słownictwo"
@@ -923,7 +923,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_036_09_15_16.jpg",
-            "path": "digital_products/pdf_materials/photo_036_09_15_16.jpg",
+            "file": "digital_products/pdf_materials/photo_036_09_15_16.jpg",
             "alt": {
                 "en": "English Skills",
                 "pl": "Umiejętności języka angielskiego"
@@ -949,7 +949,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_037_10_05_03.jpg",
-            "path": "books/it_books/photo_037_10_05_03.jpg",
+            "file": "books/it_books/photo_037_10_05_03.jpg",
             "alt": {
                 "en": "PHP Essentials",
                 "pl": "Podstawy PHP"
@@ -975,7 +975,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_038_10_05_03.jpg",
-            "path": "books/it_books/photo_038_10_05_03.jpg",
+            "file": "books/it_books/photo_038_10_05_03.jpg",
             "alt": {
                 "en": "Modern PHP",
                 "pl": "Nowoczesne PHP"
@@ -1001,7 +1001,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_039_10_05_03.jpg",
-            "path": "digital_products/e_books/photo_039_10_05_03.jpg",
+            "file": "digital_products/e_books/photo_039_10_05_03.jpg",
             "alt": {
                 "en": "PHP Projects",
                 "pl": "Projekty w PHP"
@@ -1027,7 +1027,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_040_10_05_03.jpg",
-            "path": "digital_products/e_books/photo_040_10_05_03.jpg",
+            "file": "digital_products/e_books/photo_040_10_05_03.jpg",
             "alt": {
                 "en": "Web Development with PHP",
                 "pl": "Tworzenie stron w PHP"
@@ -1053,7 +1053,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_041_11_05_03.jpg",
-            "path": "books/it_books/photo_041_11_05_03.jpg",
+            "file": "books/it_books/photo_041_11_05_03.jpg",
             "alt": {
                 "en": "Java Essentials",
                 "pl": "Podstawy języka Java"
@@ -1079,7 +1079,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_042_11_05_03.jpg",
-            "path": "books/it_books/photo_042_11_05_03.jpg",
+            "file": "books/it_books/photo_042_11_05_03.jpg",
             "alt": {
                 "en": "Object-Oriented Java",
                 "pl": "Programowanie obiektowe w Javie"
@@ -1105,7 +1105,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_043_11_05_03.jpg",
-            "path": "digital_products/e_books/photo_043_11_05_03.jpg",
+            "file": "digital_products/e_books/photo_043_11_05_03.jpg",
             "alt": {
                 "en": "Java Projects",
                 "pl": "Projekty w Javie"
@@ -1131,7 +1131,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_044_11_05_03.jpg",
-            "path": "digital_products/e_books/photo_044_11_05_03.jpg",
+            "file": "digital_products/e_books/photo_044_11_05_03.jpg",
             "alt": {
                 "en": "Modern Java",
                 "pl": "Nowoczesna Java"
@@ -1157,7 +1157,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_045_12_05_03.jpg",
-            "path": "books/it_books/photo_045_12_05_03.jpg",
+            "file": "books/it_books/photo_045_12_05_03.jpg",
             "alt": {
                 "en": "C++ Fundamentals",
                 "pl": "Podstawy C++"
@@ -1183,7 +1183,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_046_12_05_03.jpg",
-            "path": "books/it_books/photo_046_12_05_03.jpg",
+            "file": "books/it_books/photo_046_12_05_03.jpg",
             "alt": {
                 "en": "Modern C++",
                 "pl": "Nowoczesne C++"
@@ -1209,7 +1209,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_047_12_05_03.jpg",
-            "path": "digital_products/e_books/photo_047_12_05_03.jpg",
+            "file": "digital_products/e_books/photo_047_12_05_03.jpg",
             "alt": {
                 "en": "C++ Practice",
                 "pl": "Ćwiczenia z C++"
@@ -1235,7 +1235,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_048_12_05_03.jpg",
-            "path": "digital_products/e_books/photo_048_12_05_03.jpg",
+            "file": "digital_products/e_books/photo_048_12_05_03.jpg",
             "alt": {
                 "en": "Programming with C++",
                 "pl": "Programowanie w C++"
@@ -1261,7 +1261,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_049_13_05_03.jpg",
-            "path": "books/it_books/photo_049_13_05_03.jpg",
+            "file": "books/it_books/photo_049_13_05_03.jpg",
             "alt": {
                 "en": "Python Essentials",
                 "pl": "Podstawy Pythona"
@@ -1287,7 +1287,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_050_13_05_03.jpg",
-            "path": "books/it_books/photo_050_13_05_03.jpg",
+            "file": "books/it_books/photo_050_13_05_03.jpg",
             "alt": {
                 "en": "Practical Python",
                 "pl": "Praktyczny Python"
@@ -1313,7 +1313,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_051_13_05_03.jpg",
-            "path": "digital_products/e_books/photo_051_13_05_03.jpg",
+            "file": "digital_products/e_books/photo_051_13_05_03.jpg",
             "alt": {
                 "en": "Python Projects",
                 "pl": "Projekty w Pythonie"
@@ -1339,7 +1339,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_052_13_05_03.jpg",
-            "path": "digital_products/e_books/photo_052_13_05_03.jpg",
+            "file": "digital_products/e_books/photo_052_13_05_03.jpg",
             "alt": {
                 "en": "Data with Python",
                 "pl": "Analiza danych w Pythonie"
@@ -1365,7 +1365,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_053_14_05_03.jpg",
-            "path": "books/it_books/photo_053_14_05_03.jpg",
+            "file": "books/it_books/photo_053_14_05_03.jpg",
             "alt": {
                 "en": "JavaScript Essentials",
                 "pl": "Podstawy JavaScriptu"
@@ -1391,7 +1391,7 @@
         "page_name": "it_books",
         "images": {
             "name": "photo_054_14_05_03.jpg",
-            "path": "books/it_books/photo_054_14_05_03.jpg",
+            "file": "books/it_books/photo_054_14_05_03.jpg",
             "alt": {
                 "en": "Modern JavaScript",
                 "pl": "Nowoczesny JavaScript"
@@ -1417,7 +1417,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_055_14_05_03.jpg",
-            "path": "digital_products/e_books/photo_055_14_05_03.jpg",
+            "file": "digital_products/e_books/photo_055_14_05_03.jpg",
             "alt": {
                 "en": "JavaScript Projects",
                 "pl": "Projekty w JavaScript"
@@ -1443,7 +1443,7 @@
         "page_name": "e_books",
         "images": {
             "name": "photo_056_14_05_03.jpg",
-            "path": "digital_products/e_books/photo_056_14_05_03.jpg",
+            "file": "digital_products/e_books/photo_056_14_05_03.jpg",
             "alt": {
                 "en": "Web Scripts",
                 "pl": "Skrypty internetowe"
@@ -1469,7 +1469,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_057_15_09_01.jpg",
-            "path": "digital_products/pdf_materials/photo_057_15_09_01.jpg",
+            "file": "digital_products/pdf_materials/photo_057_15_09_01.jpg",
             "alt": {
                 "en": "English A1 Starter",
                 "pl": "Angielski A1 od podstaw"
@@ -1495,7 +1495,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_058_15_09_01.jpg",
-            "path": "digital_products/pdf_materials/photo_058_15_09_01.jpg",
+            "file": "digital_products/pdf_materials/photo_058_15_09_01.jpg",
             "alt": {
                 "en": "First English Steps",
                 "pl": "Pierwsze kroki z angielskim"
@@ -1521,7 +1521,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_059_15_09_01.jpg",
-            "path": "digital_products/pdf_materials/photo_059_15_09_01.jpg",
+            "file": "digital_products/pdf_materials/photo_059_15_09_01.jpg",
             "alt": {
                 "en": "A1 Vocabulary",
                 "pl": "Słownictwo A1"
@@ -1547,7 +1547,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_060_15_09_01.jpg",
-            "path": "digital_products/pdf_materials/photo_060_15_09_01.jpg",
+            "file": "digital_products/pdf_materials/photo_060_15_09_01.jpg",
             "alt": {
                 "en": "Beginner Grammar",
                 "pl": "Gramatyka dla początkujących"
@@ -1573,7 +1573,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_061_16_09_02.jpg",
-            "path": "digital_products/pdf_materials/photo_061_16_09_02.jpg",
+            "file": "digital_products/pdf_materials/photo_061_16_09_02.jpg",
             "alt": {
                 "en": "English A2 Practice",
                 "pl": "Angielski A2 w praktyce"
@@ -1599,7 +1599,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_062_16_09_02.jpg",
-            "path": "digital_products/pdf_materials/photo_062_16_09_02.jpg",
+            "file": "digital_products/pdf_materials/photo_062_16_09_02.jpg",
             "alt": {
                 "en": "Elementary Vocabulary",
                 "pl": "Słownictwo na poziomie podstawowym"
@@ -1625,7 +1625,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_063_16_09_02.jpg",
-            "path": "digital_products/pdf_materials/photo_063_16_09_02.jpg",
+            "file": "digital_products/pdf_materials/photo_063_16_09_02.jpg",
             "alt": {
                 "en": "A2 Grammar",
                 "pl": "Gramatyka A2"
@@ -1651,7 +1651,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_064_16_09_02.jpg",
-            "path": "digital_products/pdf_materials/photo_064_16_09_02.jpg",
+            "file": "digital_products/pdf_materials/photo_064_16_09_02.jpg",
             "alt": {
                 "en": "Everyday Phrases",
                 "pl": "Codzienne zwroty po angielsku"
@@ -1677,7 +1677,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_065_17_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_065_17_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_065_17_09_03.jpg",
             "alt": {
                 "en": "English B1 Skills",
                 "pl": "Angielski B1: rozwijaj umiejętności"
@@ -1703,7 +1703,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_066_17_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_066_17_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_066_17_09_03.jpg",
             "alt": {
                 "en": "Intermediate Grammar",
                 "pl": "Gramatyka na poziomie średniozaawansowanym"
@@ -1729,7 +1729,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_067_17_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_067_17_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_067_17_09_03.jpg",
             "alt": {
                 "en": "B1 Vocabulary",
                 "pl": "Słownictwo B1"
@@ -1755,7 +1755,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_068_17_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_068_17_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_068_17_09_03.jpg",
             "alt": {
                 "en": "Confident English",
                 "pl": "Pewność w komunikacji po angielsku"
@@ -1781,7 +1781,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_069_18_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_069_18_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_069_18_09_03.jpg",
             "alt": {
                 "en": "English B2 Mastery",
                 "pl": "Angielski B2: poziom wyższy"
@@ -1807,7 +1807,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_070_18_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_070_18_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_070_18_09_03.jpg",
             "alt": {
                 "en": "Advanced Conversations",
                 "pl": "Zaawansowane konwersacje"
@@ -1833,7 +1833,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_071_18_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_071_18_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_071_18_09_03.jpg",
             "alt": {
                 "en": "B2 Grammar",
                 "pl": "Gramatyka B2"
@@ -1859,7 +1859,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_072_18_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_072_18_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_072_18_09_03.jpg",
             "alt": {
                 "en": "Fluent English",
                 "pl": "Płynna komunikacja po angielsku"
@@ -1885,7 +1885,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_073_19_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_073_19_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_073_19_09_03.jpg",
             "alt": {
                 "en": "English C1 Mastery",
                 "pl": "Angielski C1: poziom zaawansowany"
@@ -1911,7 +1911,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_074_19_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_074_19_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_074_19_09_03.jpg",
             "alt": {
                 "en": "Advanced English Skills",
                 "pl": "Zaawansowane umiejętności językowe"
@@ -1937,7 +1937,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_075_19_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_075_19_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_075_19_09_03.jpg",
             "alt": {
                 "en": "C1 Vocabulary",
                 "pl": "Słownictwo C1"
@@ -1963,7 +1963,7 @@
         "page_name": "pdf_materials",
         "images": {
             "name": "photo_076_19_09_03.jpg",
-            "path": "digital_products/pdf_materials/photo_076_19_09_03.jpg",
+            "file": "digital_products/pdf_materials/photo_076_19_09_03.jpg",
             "alt": {
                 "en": "Academic English",
                 "pl": "Angielski akademicki"

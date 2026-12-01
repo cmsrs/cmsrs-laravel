@@ -947,6 +947,47 @@ class DemoRealistic implements DemoDataInterface
      */
     public function product(array $tags, array $p, bool $unitTest = false): array
     {
+
+        if( $unitTest ){
+            throw new RuntimeException("We don't use PHPUnit with realistic data. Maybe we'll add tests later.");
+        }
+
+        $tagIdsByKey = $this->getTagIdsByKey($tags);
+
+        $productsData = $this->getProductsData();
+
+        print_r($productsData);
+
+        $outProducts = [];
+
+        
+        foreach ($productsData as $productKey => $productData) {
+            $productData = $this->replaceTagKeysWithIds($productData, $tagIdsByKey);
+            if( empty($productData['page_name']) ){
+                throw new RuntimeException("json data error: page_name should be set for product: $productKey");
+            }
+            $pageName = $productData['page_name'];
+            if( !isset($p[$pageName]) ){
+                throw new RuntimeException("json data error: page_name '$pageName' i can't be found in pages array for product: " . print_r($productData, true));
+            }
+
+            $productData['page_id'] = $p[$pageName]->getId();
+            $outProducts[] = $this->getProductObj()->wrapCreate($productData, true);
+        }
+
+        exit;
+
+
+
+
+        // print_r(array_keys($p));
+        print_r($productsData);
+        print_r($tagIdsByKey);
+
+
+
+        exit;
+
         $images = $this->getProductImg($unitTest);
 
         $products = [];

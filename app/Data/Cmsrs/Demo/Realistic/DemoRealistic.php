@@ -526,6 +526,7 @@ class DemoRealistic implements DemoDataInterface
 
             foreach($pages  as $page){
                 $page = $this->replaceTagKeysWithIds($page, $tagIdsByKey);
+                $page['menu_id'] = $menu->id;
                 $p = $this->getPageObj()->wrapCreate($page, true);
                 if( empty($p) ){
                     throw new RuntimeException("problem with create page for menu=".print_r($menuAndPages, true)  );
@@ -537,6 +538,8 @@ class DemoRealistic implements DemoDataInterface
                 $pageChildren = $page['children'] ?? [];
                 foreach($pageChildren as $pageChild){
                     $pageChild = $this->replaceTagKeysWithIds($pageChild, $tagIdsByKey);
+                    $pageChild['page_id'] = $p->id;
+                    $pageChild['menu_id'] = $menu->id;
                     $pCh = $this->getPageObj()->wrapCreate($pageChild, true);        
                     if( empty($pCh) ){
                         throw new RuntimeException("problem with create page for page=".print_r($pageChild, true)  );

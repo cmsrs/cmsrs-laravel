@@ -26,6 +26,7 @@ from pathlib import Path
 import argparse
 import html
 import json
+import os
 from io import BytesIO
 
 import cairosvg
@@ -639,11 +640,13 @@ def main():
 
     parser = argparse.ArgumentParser()
 
-    # Default "." means current directory.
+    script_directory = Path(__file__).resolve().parent
+    project_root = Path(__file__).resolve().parents[6]
+
     parser.add_argument(
         "--output",
-        default=".",
-        help="Output directory (default: current directory)"
+        default=str(script_directory),
+        help="Output directory (default: directory containing this script)"
     )
 
     args = parser.parse_args()
@@ -651,6 +654,7 @@ def main():
     output_root = Path(args.output)
 
     output_root.mkdir(parents=True, exist_ok=True)
+    output_root = output_root.resolve()
 
     tag_by_id = {
         tag_id: name
@@ -760,14 +764,16 @@ def main():
                 "price": 1100 + (product_no * 137) % 8900,
                 "product_description": product_description,
                 "page_name": leaf_category,
-                "images": {
-                    "name": jpg_path.name,
-                    "path": jpg_path.relative_to(output_root).as_posix(),
-                    "alt": {
-                        "en": title_en,
-                        "pl": title_pl,
+                "images": [
+                    {
+                        "name": jpg_path.name,
+                        "file": Path(os.path.relpath(jpg_path.resolve(), project_root)).as_posix(),
+                        "alt": {
+                            "en": title_en,
+                            "pl": title_pl,
+                        },
                     },
-                },
+                ],
                 "tags_name": assigned_names,
             })
 
@@ -796,7 +802,12 @@ def main():
         count = sum(
             1 for row in rows
             if row["page_name"] == leaf
-            and row["images"]["path"].startswith(f"{top}/{leaf}/")
+            and any(
+                image["file"].startswith(
+                    f"{Path(os.path.relpath(output_root, project_root)).as_posix()}/{top}/{leaf}/"
+                )
+                for image in row["images"]
+            )
         )
 
         print(f"{top}/{leaf}: {count} products")

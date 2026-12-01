@@ -11,14 +11,16 @@
             "pl": "Matematyczne przygody to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "education",
-        "images": {
-            "name": "photo_001_01_09_15.jpg",
-            "file": "books/education/photo_001_01_09_15.jpg",
-            "alt": {
-                "en": "Math Adventures",
-                "pl": "Matematyczne przygody"
+        "images": [
+            {
+                "name": "photo_001_01_09_15.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/education/photo_001_01_09_15.jpg",
+                "alt": {
+                    "en": "Math Adventures",
+                    "pl": "Matematyczne przygody"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Primary School",
             "English Learning",
@@ -37,14 +39,16 @@
             "pl": "Poznaj alfabet to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "education",
-        "images": {
-            "name": "photo_002_01_09_15.jpg",
-            "file": "books/education/photo_002_01_09_15.jpg",
-            "alt": {
-                "en": "Learning ABC",
-                "pl": "Poznaj alfabet"
+        "images": [
+            {
+                "name": "photo_002_01_09_15.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/education/photo_002_01_09_15.jpg",
+                "alt": {
+                    "en": "Learning ABC",
+                    "pl": "Poznaj alfabet"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Primary School",
             "English Learning",
@@ -63,14 +67,16 @@
             "pl": "Nauka dla dzieci to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_003_01_09_15.jpg",
-            "file": "digital_products/e_books/photo_003_01_09_15.jpg",
-            "alt": {
-                "en": "Science for Kids",
-                "pl": "Nauka dla dzieci"
+        "images": [
+            {
+                "name": "photo_003_01_09_15.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_003_01_09_15.jpg",
+                "alt": {
+                    "en": "Science for Kids",
+                    "pl": "Nauka dla dzieci"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Primary School",
             "English Learning",
@@ -89,14 +95,16 @@
             "pl": "Kreatywny zeszyt ćwiczeń to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_004_01_09_15.jpg",
-            "file": "digital_products/e_books/photo_004_01_09_15.jpg",
-            "alt": {
-                "en": "Creative Workbook",
-                "pl": "Kreatywny zeszyt ćwiczeń"
+        "images": [
+            {
+                "name": "photo_004_01_09_15.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_004_01_09_15.jpg",
+                "alt": {
+                    "en": "Creative Workbook",
+                    "pl": "Kreatywny zeszyt ćwiczeń"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Primary School",
             "English Learning",
@@ -115,14 +123,16 @@
             "pl": "Ucz się skutecznie to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "education",
-        "images": {
-            "name": "photo_005_02_09_16.jpg",
-            "file": "books/education/photo_005_02_09_16.jpg",
-            "alt": {
-                "en": "Study Smart",
-                "pl": "Ucz się skutecznie"
+        "images": [
+            {
+                "name": "photo_005_02_09_16.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/education/photo_005_02_09_16.jpg",
+                "alt": {
+                    "en": "Study Smart",
+                    "pl": "Ucz się skutecznie"
+                }
             }
-        },
+        ],
         "tags_name": [
             "High School",
             "English Learning",
@@ -141,14 +151,16 @@
             "pl": "Przygotowanie do egzaminów to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "education",
-        "images": {
-            "name": "photo_006_02_09_16.jpg",
-            "file": "books/education/photo_006_02_09_16.jpg",
-            "alt": {
-                "en": "Exam Preparation",
-                "pl": "Przygotowanie do egzaminów"
+        "images": [
+            {
+                "name": "photo_006_02_09_16.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/education/photo_006_02_09_16.jpg",
+                "alt": {
+                    "en": "Exam Preparation",
+                    "pl": "Przygotowanie do egzaminów"
+                }
             }
-        },
+        ],
         "tags_name": [
             "High School",
             "English Learning",
@@ -167,14 +179,16 @@
             "pl": "Najważniejsze zagadnienia naukowe to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_007_02_09_16.jpg",
-            "file": "digital_products/e_books/photo_007_02_09_16.jpg",
-            "alt": {
-                "en": "Science Essentials",
-                "pl": "Najważniejsze zagadnienia naukowe"
+        "images": [
+            {
+                "name": "photo_007_02_09_16.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_007_02_09_16.jpg",
+                "alt": {
+                    "en": "Science Essentials",
+                    "pl": "Najważniejsze zagadnienia naukowe"
+                }
             }
-        },
+        ],
         "tags_name": [
             "High School",
             "English Learning",
@@ -193,14 +207,16 @@
             "pl": "Matematyczny zeszyt ćwiczeń to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_008_02_09_16.jpg",
-            "file": "digital_products/e_books/photo_008_02_09_16.jpg",
-            "alt": {
-                "en": "Mathematics Workbook",
-                "pl": "Matematyczny zeszyt ćwiczeń"
+        "images": [
+            {
+                "name": "photo_008_02_09_16.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_008_02_09_16.jpg",
+                "alt": {
+                    "en": "Mathematics Workbook",
+                    "pl": "Matematyczny zeszyt ćwiczeń"
+                }
             }
-        },
+        ],
         "tags_name": [
             "High School",
             "English Learning",
@@ -219,14 +235,16 @@
             "pl": "Niezbędnik studenta to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "education",
-        "images": {
-            "name": "photo_009_03_09_17.jpg",
-            "file": "books/education/photo_009_03_09_17.jpg",
-            "alt": {
-                "en": "Academic Toolkit",
-                "pl": "Niezbędnik studenta"
+        "images": [
+            {
+                "name": "photo_009_03_09_17.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/education/photo_009_03_09_17.jpg",
+                "alt": {
+                    "en": "Academic Toolkit",
+                    "pl": "Niezbędnik studenta"
+                }
             }
-        },
+        ],
         "tags_name": [
             "University",
             "English Learning",
@@ -245,14 +263,16 @@
             "pl": "Metody badań naukowych to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "education",
-        "images": {
-            "name": "photo_010_03_09_17.jpg",
-            "file": "books/education/photo_010_03_09_17.jpg",
-            "alt": {
-                "en": "Research Methods",
-                "pl": "Metody badań naukowych"
+        "images": [
+            {
+                "name": "photo_010_03_09_17.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/education/photo_010_03_09_17.jpg",
+                "alt": {
+                    "en": "Research Methods",
+                    "pl": "Metody badań naukowych"
+                }
             }
-        },
+        ],
         "tags_name": [
             "University",
             "English Learning",
@@ -271,14 +291,16 @@
             "pl": "Skuteczne strategie nauki to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_011_03_09_17.jpg",
-            "file": "digital_products/e_books/photo_011_03_09_17.jpg",
-            "alt": {
-                "en": "Study Strategies",
-                "pl": "Skuteczne strategie nauki"
+        "images": [
+            {
+                "name": "photo_011_03_09_17.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_011_03_09_17.jpg",
+                "alt": {
+                    "en": "Study Strategies",
+                    "pl": "Skuteczne strategie nauki"
+                }
             }
-        },
+        ],
         "tags_name": [
             "University",
             "English Learning",
@@ -297,14 +319,16 @@
             "pl": "Przewodnik po wykładach to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_012_03_09_17.jpg",
-            "file": "digital_products/e_books/photo_012_03_09_17.jpg",
-            "alt": {
-                "en": "Lecture Companion",
-                "pl": "Przewodnik po wykładach"
+        "images": [
+            {
+                "name": "photo_012_03_09_17.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_012_03_09_17.jpg",
+                "alt": {
+                    "en": "Lecture Companion",
+                    "pl": "Przewodnik po wykładach"
+                }
             }
-        },
+        ],
         "tags_name": [
             "University",
             "English Learning",
@@ -323,14 +347,16 @@
             "pl": "Ucz się we własnym tempie to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "education",
-        "images": {
-            "name": "photo_013_04_09_15.jpg",
-            "file": "books/education/photo_013_04_09_15.jpg",
-            "alt": {
-                "en": "Learn at Your Pace",
-                "pl": "Ucz się we własnym tempie"
+        "images": [
+            {
+                "name": "photo_013_04_09_15.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/education/photo_013_04_09_15.jpg",
+                "alt": {
+                    "en": "Learn at Your Pace",
+                    "pl": "Ucz się we własnym tempie"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Self-study",
             "English Learning",
@@ -349,14 +375,16 @@
             "pl": "Samodzielna nauka krok po kroku to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "education",
-        "images": {
-            "name": "photo_014_04_09_15.jpg",
-            "file": "books/education/photo_014_04_09_15.jpg",
-            "alt": {
-                "en": "Independent Learning",
-                "pl": "Samodzielna nauka krok po kroku"
+        "images": [
+            {
+                "name": "photo_014_04_09_15.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/education/photo_014_04_09_15.jpg",
+                "alt": {
+                    "en": "Independent Learning",
+                    "pl": "Samodzielna nauka krok po kroku"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Self-study",
             "English Learning",
@@ -375,14 +403,16 @@
             "pl": "Praktyczny przewodnik nauki to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_015_04_09_15.jpg",
-            "file": "digital_products/e_books/photo_015_04_09_15.jpg",
-            "alt": {
-                "en": "Practical Study Guide",
-                "pl": "Praktyczny przewodnik nauki"
+        "images": [
+            {
+                "name": "photo_015_04_09_15.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_015_04_09_15.jpg",
+                "alt": {
+                    "en": "Practical Study Guide",
+                    "pl": "Praktyczny przewodnik nauki"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Self-study",
             "English Learning",
@@ -401,14 +431,16 @@
             "pl": "Zeszyt ćwiczeń rozwijających umiejętności to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia wiedzę od podstaw, jasne wyjaśnienia i ćwiczenia dopasowane do etapu nauki za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_016_04_09_15.jpg",
-            "file": "digital_products/e_books/photo_016_04_09_15.jpg",
-            "alt": {
-                "en": "Skills Workbook",
-                "pl": "Zeszyt ćwiczeń rozwijających umiejętności"
+        "images": [
+            {
+                "name": "photo_016_04_09_15.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_016_04_09_15.jpg",
+                "alt": {
+                    "en": "Skills Workbook",
+                    "pl": "Zeszyt ćwiczeń rozwijających umiejętności"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Self-study",
             "English Learning",
@@ -427,14 +459,16 @@
             "pl": "Podstawy programowania to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_017_05_13_14.jpg",
-            "file": "books/it_books/photo_017_05_13_14.jpg",
-            "alt": {
-                "en": "Programming Foundations",
-                "pl": "Podstawy programowania"
+        "images": [
+            {
+                "name": "photo_017_05_13_14.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_017_05_13_14.jpg",
+                "alt": {
+                    "en": "Programming Foundations",
+                    "pl": "Podstawy programowania"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Programming",
             "Python",
@@ -453,14 +487,16 @@
             "pl": "Programowanie na przykładach to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_018_05_13_14.jpg",
-            "file": "books/it_books/photo_018_05_13_14.jpg",
-            "alt": {
-                "en": "Code by Example",
-                "pl": "Programowanie na przykładach"
+        "images": [
+            {
+                "name": "photo_018_05_13_14.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_018_05_13_14.jpg",
+                "alt": {
+                    "en": "Code by Example",
+                    "pl": "Programowanie na przykładach"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Programming",
             "Python",
@@ -479,14 +515,16 @@
             "pl": "Podręcznik programisty to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_019_05_13_14.jpg",
-            "file": "digital_products/e_books/photo_019_05_13_14.jpg",
-            "alt": {
-                "en": "Developer Handbook",
-                "pl": "Podręcznik programisty"
+        "images": [
+            {
+                "name": "photo_019_05_13_14.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_019_05_13_14.jpg",
+                "alt": {
+                    "en": "Developer Handbook",
+                    "pl": "Podręcznik programisty"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Programming",
             "Python",
@@ -505,14 +543,16 @@
             "pl": "Praktyczne kodowanie to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_020_05_13_14.jpg",
-            "file": "digital_products/e_books/photo_020_05_13_14.jpg",
-            "alt": {
-                "en": "Practical Coding",
-                "pl": "Praktyczne kodowanie"
+        "images": [
+            {
+                "name": "photo_020_05_13_14.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_020_05_13_14.jpg",
+                "alt": {
+                    "en": "Practical Coding",
+                    "pl": "Praktyczne kodowanie"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Programming",
             "Python",
@@ -531,14 +571,16 @@
             "pl": "Projektowanie baz danych to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia projektowanie baz danych, zapytania SQL, porządkowanie informacji i zarządzanie danymi za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_021_06_13_03.jpg",
-            "file": "books/it_books/photo_021_06_13_03.jpg",
-            "alt": {
-                "en": "Database Design",
-                "pl": "Projektowanie baz danych"
+        "images": [
+            {
+                "name": "photo_021_06_13_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_021_06_13_03.jpg",
+                "alt": {
+                    "en": "Database Design",
+                    "pl": "Projektowanie baz danych"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Databases",
             "Python",
@@ -557,14 +599,16 @@
             "pl": "SQL w praktyce to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia projektowanie baz danych, zapytania SQL, porządkowanie informacji i zarządzanie danymi za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_022_06_13_03.jpg",
-            "file": "books/it_books/photo_022_06_13_03.jpg",
-            "alt": {
-                "en": "SQL in Practice",
-                "pl": "SQL w praktyce"
+        "images": [
+            {
+                "name": "photo_022_06_13_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_022_06_13_03.jpg",
+                "alt": {
+                    "en": "SQL in Practice",
+                    "pl": "SQL w praktyce"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Databases",
             "Python",
@@ -583,14 +627,16 @@
             "pl": "Modelowanie danych to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia projektowanie baz danych, zapytania SQL, porządkowanie informacji i zarządzanie danymi za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_023_06_13_03.jpg",
-            "file": "digital_products/e_books/photo_023_06_13_03.jpg",
-            "alt": {
-                "en": "Data Modeling",
-                "pl": "Modelowanie danych"
+        "images": [
+            {
+                "name": "photo_023_06_13_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_023_06_13_03.jpg",
+                "alt": {
+                    "en": "Data Modeling",
+                    "pl": "Modelowanie danych"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Databases",
             "Python",
@@ -609,14 +655,16 @@
             "pl": "Warsztaty zapytań SQL to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia projektowanie baz danych, zapytania SQL, porządkowanie informacji i zarządzanie danymi za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_024_06_13_03.jpg",
-            "file": "digital_products/e_books/photo_024_06_13_03.jpg",
-            "alt": {
-                "en": "Query Workshop",
-                "pl": "Warsztaty zapytań SQL"
+        "images": [
+            {
+                "name": "photo_024_06_13_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_024_06_13_03.jpg",
+                "alt": {
+                    "en": "Query Workshop",
+                    "pl": "Warsztaty zapytań SQL"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Databases",
             "Python",
@@ -635,14 +683,16 @@
             "pl": "Podstawy projektowania graficznego to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia kompozycję, typografię, dobór kolorów i tworzenie czytelnych projektów graficznych za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_025_07_03_04.jpg",
-            "file": "books/it_books/photo_025_07_03_04.jpg",
-            "alt": {
-                "en": "Visual Design Basics",
-                "pl": "Podstawy projektowania graficznego"
+        "images": [
+            {
+                "name": "photo_025_07_03_04.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_025_07_03_04.jpg",
+                "alt": {
+                    "en": "Visual Design Basics",
+                    "pl": "Podstawy projektowania graficznego"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Graphic Design",
             "University",
@@ -661,14 +711,16 @@
             "pl": "Kreatywne układy graficzne to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia kompozycję, typografię, dobór kolorów i tworzenie czytelnych projektów graficznych za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_026_07_03_04.jpg",
-            "file": "books/it_books/photo_026_07_03_04.jpg",
-            "alt": {
-                "en": "Creative Layouts",
-                "pl": "Kreatywne układy graficzne"
+        "images": [
+            {
+                "name": "photo_026_07_03_04.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_026_07_03_04.jpg",
+                "alt": {
+                    "en": "Creative Layouts",
+                    "pl": "Kreatywne układy graficzne"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Graphic Design",
             "University",
@@ -687,14 +739,16 @@
             "pl": "Podręcznik typografii to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia kompozycję, typografię, dobór kolorów i tworzenie czytelnych projektów graficznych za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_027_07_03_04.jpg",
-            "file": "digital_products/e_books/photo_027_07_03_04.jpg",
-            "alt": {
-                "en": "Typography Handbook",
-                "pl": "Podręcznik typografii"
+        "images": [
+            {
+                "name": "photo_027_07_03_04.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_027_07_03_04.jpg",
+                "alt": {
+                    "en": "Typography Handbook",
+                    "pl": "Podręcznik typografii"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Graphic Design",
             "University",
@@ -713,14 +767,16 @@
             "pl": "Zasady projektowania to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia kompozycję, typografię, dobór kolorów i tworzenie czytelnych projektów graficznych za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_028_07_03_04.jpg",
-            "file": "digital_products/e_books/photo_028_07_03_04.jpg",
-            "alt": {
-                "en": "Design Principles",
-                "pl": "Zasady projektowania"
+        "images": [
+            {
+                "name": "photo_028_07_03_04.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_028_07_03_04.jpg",
+                "alt": {
+                    "en": "Design Principles",
+                    "pl": "Zasady projektowania"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Graphic Design",
             "University",
@@ -739,14 +795,16 @@
             "pl": "Planowanie projektów to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia planowanie projektów, współpracę zespołu, śledzenie zadań i praktyczne metody Agile za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_029_08_03_04.jpg",
-            "file": "books/it_books/photo_029_08_03_04.jpg",
-            "alt": {
-                "en": "Project Planning",
-                "pl": "Planowanie projektów"
+        "images": [
+            {
+                "name": "photo_029_08_03_04.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_029_08_03_04.jpg",
+                "alt": {
+                    "en": "Project Planning",
+                    "pl": "Planowanie projektów"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Project Management",
             "University",
@@ -765,14 +823,16 @@
             "pl": "Narzędzia Agile to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia planowanie projektów, współpracę zespołu, śledzenie zadań i praktyczne metody Agile za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_030_08_03_04.jpg",
-            "file": "books/it_books/photo_030_08_03_04.jpg",
-            "alt": {
-                "en": "Agile Toolkit",
-                "pl": "Narzędzia Agile"
+        "images": [
+            {
+                "name": "photo_030_08_03_04.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_030_08_03_04.jpg",
+                "alt": {
+                    "en": "Agile Toolkit",
+                    "pl": "Narzędzia Agile"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Project Management",
             "University",
@@ -791,14 +851,16 @@
             "pl": "Zarządzanie zespołem to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia planowanie projektów, współpracę zespołu, śledzenie zadań i praktyczne metody Agile za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_031_08_03_04.jpg",
-            "file": "digital_products/e_books/photo_031_08_03_04.jpg",
-            "alt": {
-                "en": "Team Management",
-                "pl": "Zarządzanie zespołem"
+        "images": [
+            {
+                "name": "photo_031_08_03_04.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_031_08_03_04.jpg",
+                "alt": {
+                    "en": "Team Management",
+                    "pl": "Zarządzanie zespołem"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Project Management",
             "University",
@@ -817,14 +879,16 @@
             "pl": "Podręcznik zarządzania projektami to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia planowanie projektów, współpracę zespołu, śledzenie zadań i praktyczne metody Agile za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_032_08_03_04.jpg",
-            "file": "digital_products/e_books/photo_032_08_03_04.jpg",
-            "alt": {
-                "en": "Project Handbook",
-                "pl": "Podręcznik zarządzania projektami"
+        "images": [
+            {
+                "name": "photo_032_08_03_04.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_032_08_03_04.jpg",
+                "alt": {
+                    "en": "Project Handbook",
+                    "pl": "Podręcznik zarządzania projektami"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Project Management",
             "University",
@@ -843,14 +907,16 @@
             "pl": "Angielski na co dzień to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_033_09_15_16.jpg",
-            "file": "digital_products/pdf_materials/photo_033_09_15_16.jpg",
-            "alt": {
-                "en": "Everyday English",
-                "pl": "Angielski na co dzień"
+        "images": [
+            {
+                "name": "photo_033_09_15_16.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_033_09_15_16.jpg",
+                "alt": {
+                    "en": "Everyday English",
+                    "pl": "Angielski na co dzień"
+                }
             }
-        },
+        ],
         "tags_name": [
             "English Learning",
             "A1 - Beginner",
@@ -869,14 +935,16 @@
             "pl": "Ćwiczenia z angielskiego to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_034_09_15_16.jpg",
-            "file": "digital_products/pdf_materials/photo_034_09_15_16.jpg",
-            "alt": {
-                "en": "English Practice",
-                "pl": "Ćwiczenia z angielskiego"
+        "images": [
+            {
+                "name": "photo_034_09_15_16.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_034_09_15_16.jpg",
+                "alt": {
+                    "en": "English Practice",
+                    "pl": "Ćwiczenia z angielskiego"
+                }
             }
-        },
+        ],
         "tags_name": [
             "English Learning",
             "A1 - Beginner",
@@ -895,14 +963,16 @@
             "pl": "Rozwijaj angielskie słownictwo to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_035_09_15_16.jpg",
-            "file": "digital_products/pdf_materials/photo_035_09_15_16.jpg",
-            "alt": {
-                "en": "Build Your Vocabulary",
-                "pl": "Rozwijaj angielskie słownictwo"
+        "images": [
+            {
+                "name": "photo_035_09_15_16.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_035_09_15_16.jpg",
+                "alt": {
+                    "en": "Build Your Vocabulary",
+                    "pl": "Rozwijaj angielskie słownictwo"
+                }
             }
-        },
+        ],
         "tags_name": [
             "English Learning",
             "A1 - Beginner",
@@ -921,14 +991,16 @@
             "pl": "Umiejętności języka angielskiego to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_036_09_15_16.jpg",
-            "file": "digital_products/pdf_materials/photo_036_09_15_16.jpg",
-            "alt": {
-                "en": "English Skills",
-                "pl": "Umiejętności języka angielskiego"
+        "images": [
+            {
+                "name": "photo_036_09_15_16.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_036_09_15_16.jpg",
+                "alt": {
+                    "en": "English Skills",
+                    "pl": "Umiejętności języka angielskiego"
+                }
             }
-        },
+        ],
         "tags_name": [
             "English Learning",
             "A1 - Beginner",
@@ -947,14 +1019,16 @@
             "pl": "Podstawy PHP to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_037_10_05_03.jpg",
-            "file": "books/it_books/photo_037_10_05_03.jpg",
-            "alt": {
-                "en": "PHP Essentials",
-                "pl": "Podstawy PHP"
+        "images": [
+            {
+                "name": "photo_037_10_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_037_10_05_03.jpg",
+                "alt": {
+                    "en": "PHP Essentials",
+                    "pl": "Podstawy PHP"
+                }
             }
-        },
+        ],
         "tags_name": [
             "PHP",
             "Programming",
@@ -973,14 +1047,16 @@
             "pl": "Nowoczesne PHP to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_038_10_05_03.jpg",
-            "file": "books/it_books/photo_038_10_05_03.jpg",
-            "alt": {
-                "en": "Modern PHP",
-                "pl": "Nowoczesne PHP"
+        "images": [
+            {
+                "name": "photo_038_10_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_038_10_05_03.jpg",
+                "alt": {
+                    "en": "Modern PHP",
+                    "pl": "Nowoczesne PHP"
+                }
             }
-        },
+        ],
         "tags_name": [
             "PHP",
             "Programming",
@@ -999,14 +1075,16 @@
             "pl": "Projekty w PHP to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_039_10_05_03.jpg",
-            "file": "digital_products/e_books/photo_039_10_05_03.jpg",
-            "alt": {
-                "en": "PHP Projects",
-                "pl": "Projekty w PHP"
+        "images": [
+            {
+                "name": "photo_039_10_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_039_10_05_03.jpg",
+                "alt": {
+                    "en": "PHP Projects",
+                    "pl": "Projekty w PHP"
+                }
             }
-        },
+        ],
         "tags_name": [
             "PHP",
             "Programming",
@@ -1025,14 +1103,16 @@
             "pl": "Tworzenie stron w PHP to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_040_10_05_03.jpg",
-            "file": "digital_products/e_books/photo_040_10_05_03.jpg",
-            "alt": {
-                "en": "Web Development with PHP",
-                "pl": "Tworzenie stron w PHP"
+        "images": [
+            {
+                "name": "photo_040_10_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_040_10_05_03.jpg",
+                "alt": {
+                    "en": "Web Development with PHP",
+                    "pl": "Tworzenie stron w PHP"
+                }
             }
-        },
+        ],
         "tags_name": [
             "PHP",
             "Programming",
@@ -1051,14 +1131,16 @@
             "pl": "Podstawy języka Java to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_041_11_05_03.jpg",
-            "file": "books/it_books/photo_041_11_05_03.jpg",
-            "alt": {
-                "en": "Java Essentials",
-                "pl": "Podstawy języka Java"
+        "images": [
+            {
+                "name": "photo_041_11_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_041_11_05_03.jpg",
+                "alt": {
+                    "en": "Java Essentials",
+                    "pl": "Podstawy języka Java"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Java",
             "Programming",
@@ -1077,14 +1159,16 @@
             "pl": "Programowanie obiektowe w Javie to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_042_11_05_03.jpg",
-            "file": "books/it_books/photo_042_11_05_03.jpg",
-            "alt": {
-                "en": "Object-Oriented Java",
-                "pl": "Programowanie obiektowe w Javie"
+        "images": [
+            {
+                "name": "photo_042_11_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_042_11_05_03.jpg",
+                "alt": {
+                    "en": "Object-Oriented Java",
+                    "pl": "Programowanie obiektowe w Javie"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Java",
             "Programming",
@@ -1103,14 +1187,16 @@
             "pl": "Projekty w Javie to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_043_11_05_03.jpg",
-            "file": "digital_products/e_books/photo_043_11_05_03.jpg",
-            "alt": {
-                "en": "Java Projects",
-                "pl": "Projekty w Javie"
+        "images": [
+            {
+                "name": "photo_043_11_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_043_11_05_03.jpg",
+                "alt": {
+                    "en": "Java Projects",
+                    "pl": "Projekty w Javie"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Java",
             "Programming",
@@ -1129,14 +1215,16 @@
             "pl": "Nowoczesna Java to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_044_11_05_03.jpg",
-            "file": "digital_products/e_books/photo_044_11_05_03.jpg",
-            "alt": {
-                "en": "Modern Java",
-                "pl": "Nowoczesna Java"
+        "images": [
+            {
+                "name": "photo_044_11_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_044_11_05_03.jpg",
+                "alt": {
+                    "en": "Modern Java",
+                    "pl": "Nowoczesna Java"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Java",
             "Programming",
@@ -1155,14 +1243,16 @@
             "pl": "Podstawy C++ to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_045_12_05_03.jpg",
-            "file": "books/it_books/photo_045_12_05_03.jpg",
-            "alt": {
-                "en": "C++ Fundamentals",
-                "pl": "Podstawy C++"
+        "images": [
+            {
+                "name": "photo_045_12_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_045_12_05_03.jpg",
+                "alt": {
+                    "en": "C++ Fundamentals",
+                    "pl": "Podstawy C++"
+                }
             }
-        },
+        ],
         "tags_name": [
             "C++",
             "Programming",
@@ -1181,14 +1271,16 @@
             "pl": "Nowoczesne C++ to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_046_12_05_03.jpg",
-            "file": "books/it_books/photo_046_12_05_03.jpg",
-            "alt": {
-                "en": "Modern C++",
-                "pl": "Nowoczesne C++"
+        "images": [
+            {
+                "name": "photo_046_12_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_046_12_05_03.jpg",
+                "alt": {
+                    "en": "Modern C++",
+                    "pl": "Nowoczesne C++"
+                }
             }
-        },
+        ],
         "tags_name": [
             "C++",
             "Programming",
@@ -1207,14 +1299,16 @@
             "pl": "Ćwiczenia z C++ to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_047_12_05_03.jpg",
-            "file": "digital_products/e_books/photo_047_12_05_03.jpg",
-            "alt": {
-                "en": "C++ Practice",
-                "pl": "Ćwiczenia z C++"
+        "images": [
+            {
+                "name": "photo_047_12_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_047_12_05_03.jpg",
+                "alt": {
+                    "en": "C++ Practice",
+                    "pl": "Ćwiczenia z C++"
+                }
             }
-        },
+        ],
         "tags_name": [
             "C++",
             "Programming",
@@ -1233,14 +1327,16 @@
             "pl": "Programowanie w C++ to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_048_12_05_03.jpg",
-            "file": "digital_products/e_books/photo_048_12_05_03.jpg",
-            "alt": {
-                "en": "Programming with C++",
-                "pl": "Programowanie w C++"
+        "images": [
+            {
+                "name": "photo_048_12_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_048_12_05_03.jpg",
+                "alt": {
+                    "en": "Programming with C++",
+                    "pl": "Programowanie w C++"
+                }
             }
-        },
+        ],
         "tags_name": [
             "C++",
             "Programming",
@@ -1259,14 +1355,16 @@
             "pl": "Podstawy Pythona to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_049_13_05_03.jpg",
-            "file": "books/it_books/photo_049_13_05_03.jpg",
-            "alt": {
-                "en": "Python Essentials",
-                "pl": "Podstawy Pythona"
+        "images": [
+            {
+                "name": "photo_049_13_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_049_13_05_03.jpg",
+                "alt": {
+                    "en": "Python Essentials",
+                    "pl": "Podstawy Pythona"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Python",
             "Programming",
@@ -1285,14 +1383,16 @@
             "pl": "Praktyczny Python to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_050_13_05_03.jpg",
-            "file": "books/it_books/photo_050_13_05_03.jpg",
-            "alt": {
-                "en": "Practical Python",
-                "pl": "Praktyczny Python"
+        "images": [
+            {
+                "name": "photo_050_13_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_050_13_05_03.jpg",
+                "alt": {
+                    "en": "Practical Python",
+                    "pl": "Praktyczny Python"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Python",
             "Programming",
@@ -1311,14 +1411,16 @@
             "pl": "Projekty w Pythonie to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_051_13_05_03.jpg",
-            "file": "digital_products/e_books/photo_051_13_05_03.jpg",
-            "alt": {
-                "en": "Python Projects",
-                "pl": "Projekty w Pythonie"
+        "images": [
+            {
+                "name": "photo_051_13_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_051_13_05_03.jpg",
+                "alt": {
+                    "en": "Python Projects",
+                    "pl": "Projekty w Pythonie"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Python",
             "Programming",
@@ -1337,14 +1439,16 @@
             "pl": "Analiza danych w Pythonie to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_052_13_05_03.jpg",
-            "file": "digital_products/e_books/photo_052_13_05_03.jpg",
-            "alt": {
-                "en": "Data with Python",
-                "pl": "Analiza danych w Pythonie"
+        "images": [
+            {
+                "name": "photo_052_13_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_052_13_05_03.jpg",
+                "alt": {
+                    "en": "Data with Python",
+                    "pl": "Analiza danych w Pythonie"
+                }
             }
-        },
+        ],
         "tags_name": [
             "Python",
             "Programming",
@@ -1363,14 +1467,16 @@
             "pl": "Podstawy JavaScriptu to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_053_14_05_03.jpg",
-            "file": "books/it_books/photo_053_14_05_03.jpg",
-            "alt": {
-                "en": "JavaScript Essentials",
-                "pl": "Podstawy JavaScriptu"
+        "images": [
+            {
+                "name": "photo_053_14_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_053_14_05_03.jpg",
+                "alt": {
+                    "en": "JavaScript Essentials",
+                    "pl": "Podstawy JavaScriptu"
+                }
             }
-        },
+        ],
         "tags_name": [
             "JavaScript",
             "Programming",
@@ -1389,14 +1495,16 @@
             "pl": "Nowoczesny JavaScript to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "it_books",
-        "images": {
-            "name": "photo_054_14_05_03.jpg",
-            "file": "books/it_books/photo_054_14_05_03.jpg",
-            "alt": {
-                "en": "Modern JavaScript",
-                "pl": "Nowoczesny JavaScript"
+        "images": [
+            {
+                "name": "photo_054_14_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/books/it_books/photo_054_14_05_03.jpg",
+                "alt": {
+                    "en": "Modern JavaScript",
+                    "pl": "Nowoczesny JavaScript"
+                }
             }
-        },
+        ],
         "tags_name": [
             "JavaScript",
             "Programming",
@@ -1415,14 +1523,16 @@
             "pl": "Projekty w JavaScript to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_055_14_05_03.jpg",
-            "file": "digital_products/e_books/photo_055_14_05_03.jpg",
-            "alt": {
-                "en": "JavaScript Projects",
-                "pl": "Projekty w JavaScript"
+        "images": [
+            {
+                "name": "photo_055_14_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_055_14_05_03.jpg",
+                "alt": {
+                    "en": "JavaScript Projects",
+                    "pl": "Projekty w JavaScript"
+                }
             }
-        },
+        ],
         "tags_name": [
             "JavaScript",
             "Programming",
@@ -1441,14 +1551,16 @@
             "pl": "Skrypty internetowe to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia zagadnienia programistyczne, praktyczne ćwiczenia z kodowania i tworzenie użytecznych projektów za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "e_books",
-        "images": {
-            "name": "photo_056_14_05_03.jpg",
-            "file": "digital_products/e_books/photo_056_14_05_03.jpg",
-            "alt": {
-                "en": "Web Scripts",
-                "pl": "Skrypty internetowe"
+        "images": [
+            {
+                "name": "photo_056_14_05_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/e_books/photo_056_14_05_03.jpg",
+                "alt": {
+                    "en": "Web Scripts",
+                    "pl": "Skrypty internetowe"
+                }
             }
-        },
+        ],
         "tags_name": [
             "JavaScript",
             "Programming",
@@ -1467,14 +1579,16 @@
             "pl": "Angielski A1 od podstaw to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_057_15_09_01.jpg",
-            "file": "digital_products/pdf_materials/photo_057_15_09_01.jpg",
-            "alt": {
-                "en": "English A1 Starter",
-                "pl": "Angielski A1 od podstaw"
+        "images": [
+            {
+                "name": "photo_057_15_09_01.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_057_15_09_01.jpg",
+                "alt": {
+                    "en": "English A1 Starter",
+                    "pl": "Angielski A1 od podstaw"
+                }
             }
-        },
+        ],
         "tags_name": [
             "A1 - Beginner",
             "English Learning",
@@ -1493,14 +1607,16 @@
             "pl": "Pierwsze kroki z angielskim to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_058_15_09_01.jpg",
-            "file": "digital_products/pdf_materials/photo_058_15_09_01.jpg",
-            "alt": {
-                "en": "First English Steps",
-                "pl": "Pierwsze kroki z angielskim"
+        "images": [
+            {
+                "name": "photo_058_15_09_01.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_058_15_09_01.jpg",
+                "alt": {
+                    "en": "First English Steps",
+                    "pl": "Pierwsze kroki z angielskim"
+                }
             }
-        },
+        ],
         "tags_name": [
             "A1 - Beginner",
             "English Learning",
@@ -1519,14 +1635,16 @@
             "pl": "Słownictwo A1 to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_059_15_09_01.jpg",
-            "file": "digital_products/pdf_materials/photo_059_15_09_01.jpg",
-            "alt": {
-                "en": "A1 Vocabulary",
-                "pl": "Słownictwo A1"
+        "images": [
+            {
+                "name": "photo_059_15_09_01.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_059_15_09_01.jpg",
+                "alt": {
+                    "en": "A1 Vocabulary",
+                    "pl": "Słownictwo A1"
+                }
             }
-        },
+        ],
         "tags_name": [
             "A1 - Beginner",
             "English Learning",
@@ -1545,14 +1663,16 @@
             "pl": "Gramatyka dla początkujących to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_060_15_09_01.jpg",
-            "file": "digital_products/pdf_materials/photo_060_15_09_01.jpg",
-            "alt": {
-                "en": "Beginner Grammar",
-                "pl": "Gramatyka dla początkujących"
+        "images": [
+            {
+                "name": "photo_060_15_09_01.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_060_15_09_01.jpg",
+                "alt": {
+                    "en": "Beginner Grammar",
+                    "pl": "Gramatyka dla początkujących"
+                }
             }
-        },
+        ],
         "tags_name": [
             "A1 - Beginner",
             "English Learning",
@@ -1571,14 +1691,16 @@
             "pl": "Angielski A2 w praktyce to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_061_16_09_02.jpg",
-            "file": "digital_products/pdf_materials/photo_061_16_09_02.jpg",
-            "alt": {
-                "en": "English A2 Practice",
-                "pl": "Angielski A2 w praktyce"
+        "images": [
+            {
+                "name": "photo_061_16_09_02.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_061_16_09_02.jpg",
+                "alt": {
+                    "en": "English A2 Practice",
+                    "pl": "Angielski A2 w praktyce"
+                }
             }
-        },
+        ],
         "tags_name": [
             "A2 - Elementary",
             "English Learning",
@@ -1597,14 +1719,16 @@
             "pl": "Słownictwo na poziomie podstawowym to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_062_16_09_02.jpg",
-            "file": "digital_products/pdf_materials/photo_062_16_09_02.jpg",
-            "alt": {
-                "en": "Elementary Vocabulary",
-                "pl": "Słownictwo na poziomie podstawowym"
+        "images": [
+            {
+                "name": "photo_062_16_09_02.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_062_16_09_02.jpg",
+                "alt": {
+                    "en": "Elementary Vocabulary",
+                    "pl": "Słownictwo na poziomie podstawowym"
+                }
             }
-        },
+        ],
         "tags_name": [
             "A2 - Elementary",
             "English Learning",
@@ -1623,14 +1747,16 @@
             "pl": "Gramatyka A2 to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_063_16_09_02.jpg",
-            "file": "digital_products/pdf_materials/photo_063_16_09_02.jpg",
-            "alt": {
-                "en": "A2 Grammar",
-                "pl": "Gramatyka A2"
+        "images": [
+            {
+                "name": "photo_063_16_09_02.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_063_16_09_02.jpg",
+                "alt": {
+                    "en": "A2 Grammar",
+                    "pl": "Gramatyka A2"
+                }
             }
-        },
+        ],
         "tags_name": [
             "A2 - Elementary",
             "English Learning",
@@ -1649,14 +1775,16 @@
             "pl": "Codzienne zwroty po angielsku to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_064_16_09_02.jpg",
-            "file": "digital_products/pdf_materials/photo_064_16_09_02.jpg",
-            "alt": {
-                "en": "Everyday Phrases",
-                "pl": "Codzienne zwroty po angielsku"
+        "images": [
+            {
+                "name": "photo_064_16_09_02.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_064_16_09_02.jpg",
+                "alt": {
+                    "en": "Everyday Phrases",
+                    "pl": "Codzienne zwroty po angielsku"
+                }
             }
-        },
+        ],
         "tags_name": [
             "A2 - Elementary",
             "English Learning",
@@ -1675,14 +1803,16 @@
             "pl": "Angielski B1: rozwijaj umiejętności to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_065_17_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_065_17_09_03.jpg",
-            "alt": {
-                "en": "English B1 Skills",
-                "pl": "Angielski B1: rozwijaj umiejętności"
+        "images": [
+            {
+                "name": "photo_065_17_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_065_17_09_03.jpg",
+                "alt": {
+                    "en": "English B1 Skills",
+                    "pl": "Angielski B1: rozwijaj umiejętności"
+                }
             }
-        },
+        ],
         "tags_name": [
             "B1 - Intermediate",
             "English Learning",
@@ -1701,14 +1831,16 @@
             "pl": "Gramatyka na poziomie średniozaawansowanym to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_066_17_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_066_17_09_03.jpg",
-            "alt": {
-                "en": "Intermediate Grammar",
-                "pl": "Gramatyka na poziomie średniozaawansowanym"
+        "images": [
+            {
+                "name": "photo_066_17_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_066_17_09_03.jpg",
+                "alt": {
+                    "en": "Intermediate Grammar",
+                    "pl": "Gramatyka na poziomie średniozaawansowanym"
+                }
             }
-        },
+        ],
         "tags_name": [
             "B1 - Intermediate",
             "English Learning",
@@ -1727,14 +1859,16 @@
             "pl": "Słownictwo B1 to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_067_17_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_067_17_09_03.jpg",
-            "alt": {
-                "en": "B1 Vocabulary",
-                "pl": "Słownictwo B1"
+        "images": [
+            {
+                "name": "photo_067_17_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_067_17_09_03.jpg",
+                "alt": {
+                    "en": "B1 Vocabulary",
+                    "pl": "Słownictwo B1"
+                }
             }
-        },
+        ],
         "tags_name": [
             "B1 - Intermediate",
             "English Learning",
@@ -1753,14 +1887,16 @@
             "pl": "Pewność w komunikacji po angielsku to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_068_17_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_068_17_09_03.jpg",
-            "alt": {
-                "en": "Confident English",
-                "pl": "Pewność w komunikacji po angielsku"
+        "images": [
+            {
+                "name": "photo_068_17_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_068_17_09_03.jpg",
+                "alt": {
+                    "en": "Confident English",
+                    "pl": "Pewność w komunikacji po angielsku"
+                }
             }
-        },
+        ],
         "tags_name": [
             "B1 - Intermediate",
             "English Learning",
@@ -1779,14 +1915,16 @@
             "pl": "Angielski B2: poziom wyższy to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_069_18_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_069_18_09_03.jpg",
-            "alt": {
-                "en": "English B2 Mastery",
-                "pl": "Angielski B2: poziom wyższy"
+        "images": [
+            {
+                "name": "photo_069_18_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_069_18_09_03.jpg",
+                "alt": {
+                    "en": "English B2 Mastery",
+                    "pl": "Angielski B2: poziom wyższy"
+                }
             }
-        },
+        ],
         "tags_name": [
             "B2 - Upper Intermediate",
             "English Learning",
@@ -1805,14 +1943,16 @@
             "pl": "Zaawansowane konwersacje to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_070_18_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_070_18_09_03.jpg",
-            "alt": {
-                "en": "Advanced Conversations",
-                "pl": "Zaawansowane konwersacje"
+        "images": [
+            {
+                "name": "photo_070_18_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_070_18_09_03.jpg",
+                "alt": {
+                    "en": "Advanced Conversations",
+                    "pl": "Zaawansowane konwersacje"
+                }
             }
-        },
+        ],
         "tags_name": [
             "B2 - Upper Intermediate",
             "English Learning",
@@ -1831,14 +1971,16 @@
             "pl": "Gramatyka B2 to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_071_18_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_071_18_09_03.jpg",
-            "alt": {
-                "en": "B2 Grammar",
-                "pl": "Gramatyka B2"
+        "images": [
+            {
+                "name": "photo_071_18_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_071_18_09_03.jpg",
+                "alt": {
+                    "en": "B2 Grammar",
+                    "pl": "Gramatyka B2"
+                }
             }
-        },
+        ],
         "tags_name": [
             "B2 - Upper Intermediate",
             "English Learning",
@@ -1857,14 +1999,16 @@
             "pl": "Płynna komunikacja po angielsku to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_072_18_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_072_18_09_03.jpg",
-            "alt": {
-                "en": "Fluent English",
-                "pl": "Płynna komunikacja po angielsku"
+        "images": [
+            {
+                "name": "photo_072_18_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_072_18_09_03.jpg",
+                "alt": {
+                    "en": "Fluent English",
+                    "pl": "Płynna komunikacja po angielsku"
+                }
             }
-        },
+        ],
         "tags_name": [
             "B2 - Upper Intermediate",
             "English Learning",
@@ -1883,14 +2027,16 @@
             "pl": "Angielski C1: poziom zaawansowany to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_073_19_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_073_19_09_03.jpg",
-            "alt": {
-                "en": "English C1 Mastery",
-                "pl": "Angielski C1: poziom zaawansowany"
+        "images": [
+            {
+                "name": "photo_073_19_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_073_19_09_03.jpg",
+                "alt": {
+                    "en": "English C1 Mastery",
+                    "pl": "Angielski C1: poziom zaawansowany"
+                }
             }
-        },
+        ],
         "tags_name": [
             "C1 - Advanced",
             "English Learning",
@@ -1909,14 +2055,16 @@
             "pl": "Zaawansowane umiejętności językowe to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_074_19_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_074_19_09_03.jpg",
-            "alt": {
-                "en": "Advanced English Skills",
-                "pl": "Zaawansowane umiejętności językowe"
+        "images": [
+            {
+                "name": "photo_074_19_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_074_19_09_03.jpg",
+                "alt": {
+                    "en": "Advanced English Skills",
+                    "pl": "Zaawansowane umiejętności językowe"
+                }
             }
-        },
+        ],
         "tags_name": [
             "C1 - Advanced",
             "English Learning",
@@ -1935,14 +2083,16 @@
             "pl": "Słownictwo C1 to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_075_19_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_075_19_09_03.jpg",
-            "alt": {
-                "en": "C1 Vocabulary",
-                "pl": "Słownictwo C1"
+        "images": [
+            {
+                "name": "photo_075_19_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_075_19_09_03.jpg",
+                "alt": {
+                    "en": "C1 Vocabulary",
+                    "pl": "Słownictwo C1"
+                }
             }
-        },
+        ],
         "tags_name": [
             "C1 - Advanced",
             "English Learning",
@@ -1961,14 +2111,16 @@
             "pl": "Angielski akademicki to praktyczny materiał dla osób, które chcą systematycznie rozwijać swoją wiedzę. Publikacja omawia angielskie słownictwo, gramatykę, rozumienie tekstu i swobodną komunikację na co dzień za pomocą przystępnych wyjaśnień, konkretnych przykładów i wskazówek do wykorzystania w praktyce. Sprawdzi się podczas samodzielnej nauki oraz jako uzupełnienie zajęć. Przejrzysty układ ułatwia powracanie do najważniejszych zagadnień, ćwiczenie nowych umiejętności i budowanie pewności krok po kroku."
         },
         "page_name": "pdf_materials",
-        "images": {
-            "name": "photo_076_19_09_03.jpg",
-            "file": "digital_products/pdf_materials/photo_076_19_09_03.jpg",
-            "alt": {
-                "en": "Academic English",
-                "pl": "Angielski akademicki"
+        "images": [
+            {
+                "name": "photo_076_19_09_03.jpg",
+                "file": "app/Data/Cmsrs/Demo/Realistic/products/digital_products/pdf_materials/photo_076_19_09_03.jpg",
+                "alt": {
+                    "en": "Academic English",
+                    "pl": "Angielski akademicki"
+                }
             }
-        },
+        ],
         "tags_name": [
             "C1 - Advanced",
             "English Learning",

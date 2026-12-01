@@ -956,7 +956,7 @@ class DemoRealistic implements DemoDataInterface
 
         $productsData = $this->getProductsData();
 
-        print_r($productsData);
+        //print_r($productsData);
 
         $outProducts = [];
 

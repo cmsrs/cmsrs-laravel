@@ -386,6 +386,111 @@ class DemoRealistic implements DemoDataInterface
     //     return '<p>POLITYKA COOKIES<br /> <br />Zgodnie z wymaganiami dotyczącymi serwisów internetowych, informuje Państwa, że dla zapewnienia lepszego działania serwisu używam mechanizmu plików cookies.<br /><br />1. Pliki cookies (tzw. "ciasteczka”) stanowią dane informatyczne, w szczególności pliki tekstowe, które są zapisywane i przechowywane w urządzeniu końcowym Użytkownika Serwisu ( na komputerze, smartfonie, tablecie itp.) i przeznaczone są do korzystania ze stron internetowych Serwisu. Cookies zazwyczaj zawierają nazwę strony internetowej, z której pochodzą, czas przechowywania plików cookies na urządzeniu końcowym oraz unikalny numer, służący do identyfikacji przeglądarki, z jakiej następuje połączenie ze stroną internetową.<br /> <br />2.Pliki cookies wykorzystywane są w celu:<br /><br />a) dostosowania zawartości stron internetowych Serwisu do preferencji Użytkownika oraz optymalizacji korzystania ze stron internetowych; w szczególności pliki te pozwalają rozpoznać urządzenie końcowe Użytkownika Serwisu i odpowiednio wyświetlić stronę internetową, dostosowaną do jego indywidualnych potrzeb;<br /><br />b) tworzenia statystyk, które pomagają zrozumieć, w jaki sposób Użytkownicy Serwisu korzystają ze stron internetowych, co umożliwia ulepszanie ich struktury i zawartości;<br /> <br />c) utrzymanie sesji Użytkownika Serwisu (po zalogowaniu), dzięki której Użytkownik nie musi na każdej podstronie Serwisu ponownie wpisywać loginu i hasła (o ile funkcja logowań ie jest dostępna w Serwisie).<br />  <br />3. W ramach Serwisu stosowane są dwa zasadnicze rodzaje plików cookies:<br /> <br />a) "sesyjne" (session cookies), które są plikami tymczasowymi, które przechowywane są w urządzeniu końcowym Użytkownika do czasu wylogowania, opuszczenia strony internetowej lub wyłączenia oprogramowania (przeglądarki internetowej) i które są niezbędne do działania Serwisu oraz korzystania z usług dostępnych w ramach Serwisu;<br /> <br />b) "stałe" (persistent cookies),które przechowywane są w urządzeniu końcowym Użytkownika przez czas określony w parametrach plików cookies lub do czasu ich usunięcia przez Użytkownika.<br /> <br />4. W ramach Serwisu pliki cookies mogą być wykorzystywane w celu:<br /> <br />a) zbierania informacji o sposobie korzystania przez Użytkownika ze stron internetowych Serwisu (np.: informacji na temat obszarów, które odwiedza Użytkownik, czasu jaki na nich spędza oraz problemów jakie na nich napotyka), co pozwala poprawiać działanie stron internetowych Serwisu,<br /> <br />b) zapamiętania wybranych przez Użytkownika ustawień by zapewnić personalizację interfejsu Użytkownika (np. w zakresie wybranego języka lub regionu, z którego pochodzi Użytkownik, rozmiaru czcionki, wyglądu strony internetowej) oraz by dostarczyć Użytkownikowi bardziej spersonalizowane treści i usługi;<br /> <br />5. W wielu przypadkach przeglądark i internetowe domyślnie dopuszczają przechowywanie plików cookies w urządzeniu końcowym Użytkownika. Użytkownicy Serwisu mogą dokonać w każdym czasie zmiany ustawień dotyczących plików cookies w swoich przeglądarkach internetowych. Zmiana ustawień może w szczególności polegać na blokowaniu automatycznej obsługi plików cookies bądź na informowaniu o każdorazowym zamieszczeniu plików cookies w urządzeniu końcowym Użytkownika Serwisu. Szczegółowe informacje o możliwości i sposobach obsługi plików cookies dostępne są w ustawieniach przeglądarki internetowej.<br /> <br />6. Informuje, że ograniczenia stosowania plików cookies mogą wpłynąć na niektóre funkcjonalności dostępne na stronach internetowych Serwisu, co może negatywnie wpłynąć na wygodę korzystania z Serwisu lub doprowadzić do zablokowania niektórych funkcjonalności.</p>';
     // }
 
+    private function createMainPage()
+    {
+        $admUrl = config('cmsrs.demo') ? '/admin-demo' : '/admin/';        
+        $mainPage =
+        [
+            'title' => ['en' => 'cmsRS demo site', 'pl' => 'cmsRS wersja demo'],
+            'url_slug' => ['en' => 'main_page', 'pl' => 'main_page'],
+            'h1' => ['en' => 'cmsRS demo site', 'pl' => 'cmsRS wersja demo'],
+            'short_title' => ['en' => 'cmsRS demo', 'pl' => 'cmsRS demo'],
+            'description' => ['en' => 'cmsRS demo site - description', 'pl' => 'cmsRS wersja demo'],
+            'published' => 1,
+            'commented' => 0,
+            'after_login' => 0,
+            'type' => 'main_page', // !!
+            'content' => ['en' => "
+            <div class='container pt-5 starter-template  mt-4 mb-4'>
+                <h1>cmsRS demo version</h1>
+
+                <form  class='mt-4 mb-4' action='/en/search' method='get' >
+                    <div class='mt-4 mb-4 input-group'>
+                        <input type='search' name='key' value='' class='form-control rounded' placeholder='Search products' aria-label='Search'
+                        aria-describedby='search-addon' />
+                        <button type='submit' class='btn btn-outline-primary'>Search</button>
+                    </div>                
+                </form>
+                
+
+
+                    <div class='alert alert-danger' role='alert'>
+                     This demo version was created solely for demonstration purposes. All products in the store are test products, and the store does not sell real products.
+                    </div>
+
+                    <br><br>
+
+                <p class='lead'>
+                    Admin panel: <a href=\"$admUrl\">$admUrl</a>
+                    <br>
+                    <br>
+                    admin: adm@cmsrs.pl
+                    <br>
+                    pass: cmsrs123
+                    <br>
+
+                    <br>
+                    More information: <a title='cmsRS' href='https://www.cmsrs.pl' >https://www.cmsrs.pl</a>
+                </p>
+            </div> 
+            
+            <div class='mt-5 container'><!-- container -->      
+            
+          </div><!-- container -->
+
+            ", 'pl' => "
+            <div class='container pt-5 starter-template  mt-4 mb-4'>
+                <h1>cmsRS wersja demo</h1>
+
+                <form  class='mt-4 mb-4' action='/pl/search' method='get' >
+                    <div class='mt-4 mb-4 input-group'>
+                        <input type='search' name='key' value='' class='form-control rounded' placeholder='Wyszukiwarka produktów' aria-label='Search'
+                        aria-describedby='search-addon' />
+                        <button type='submit' class='btn btn-outline-primary'>Szukaj</button>
+                    </div>                
+                </form>
+
+
+
+
+                    <div class='alert alert-danger' role='alert'>
+                    Ta wersja demo została stworzona wyłącznie w celach demonstracyjnych. Wszystkie produkty w sklepie są produktami testowymi, a sklep nie prowadzi sprzedaży rzeczywistych produktów.
+                    </div>
+
+                    <br><br>
+
+                <p class='lead'>
+                    Panel administracyjny: <a href=\"$admUrl\">$admUrl</a>
+                    <br>
+                    <br>
+                    admin: adm@cmsrs.pl
+                    <br>
+                    hasło: cmsrs123
+                    <br>
+
+                    <br>
+                    Więcej informacji: <a title='cmsRS' href='https://www.cmsrs.pl' >https://www.cmsrs.pl</a>
+                </p>
+            </div>
+
+
+            <div class='mt-5 container'><!-- container -->    
+
+            
+          </div><!-- container -->
+
+
+            "],
+            'menu_id' => null,
+            'page_id' => null,
+            // 'images' => []
+        ];
+
+        $this->getPageObj()->wrapCreate($mainPage);
+        return true;
+    }
+
+
     /**************************/
     /* public **************** */
     /**************************/
@@ -395,6 +500,7 @@ class DemoRealistic implements DemoDataInterface
      */
     public function pagesAndMenu(array $tags, bool $unitTest = false): array
     {
+        $this->createMainPage();
         if( $unitTest ){
             throw new RuntimeException("We don't use PHPUnit with realistic data. Maybe we'll add tests later.");
         }
@@ -975,7 +1081,8 @@ class DemoRealistic implements DemoDataInterface
             $outProducts[] = $this->getProductObj()->wrapCreate($productData, true);
         }
 
-        exit;
+        return $outProducts;
+        //exit;
 
 
 

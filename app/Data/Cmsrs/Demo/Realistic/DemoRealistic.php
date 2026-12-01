@@ -1072,15 +1072,16 @@ class DemoRealistic implements DemoDataInterface
         
         foreach ($productsData as $productKey => $productData) {
             $productData = $this->replaceTagKeysWithIds($productData, $tagIdsByKey);
+            $productData['published'] = 1;
             if( empty($productData['page_name']) ){
                 throw new RuntimeException("json data error: page_name should be set for product: $productKey");
             }
             $pageName = $productData['page_name'];
-            if( !isset($p[$pageName]) ){
+            if( !isset($p[$pageName]) || empty($p[$pageName]) ||  empty($pageId = $p[$pageName]->getId()) ){
                 throw new RuntimeException("json data error: page_name '$pageName' i can't be found in pages array for product: " . print_r($productData, true));
             }
 
-            $productData['page_id'] = $p[$pageName]->getId();
+            $productData['page_id'] = $pageId;
             $outProducts[] = $this->getProductObj()->wrapCreate($productData, true);
         }
 

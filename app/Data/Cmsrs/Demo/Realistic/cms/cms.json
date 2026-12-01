@@ -29,7 +29,7 @@
             "en": "About me",
             "pl": "O mnie"
           },
-          "slug": {
+          "url_slug": {
             "en": "about",
             "pl": "o-mnie"
           },
@@ -78,7 +78,7 @@
             "en": "Web Development",
             "pl": "Tworzenie stron internetowych"
           },
-          "slug": {
+          "url_slug": {
             "en": "web-development",
             "pl": "tworzenie-stron-internetowych"
           },
@@ -107,7 +107,7 @@
             "en": "Software Development",
             "pl": "Tworzenie oprogramowania"
           },
-          "slug": {
+          "url_slug": {
             "en": "software-development",
             "pl": "tworzenie-oprogramowania"
           },
@@ -136,7 +136,7 @@
             "en": "Database Management",
             "pl": "Zarządzanie bazami danych"
           },
-          "slug": {
+          "url_slug": {
             "en": "database-management",
             "pl": "zarzadzanie-bazami-danych"
           },
@@ -165,7 +165,7 @@
             "en": "Project Management",
             "pl": "Zarządzanie projektami"
           },
-          "slug": {
+          "url_slug": {
             "en": "project-management",
             "pl": "zarzadzanie-projektami"
           },
@@ -194,7 +194,7 @@
             "en": "Language Learning",
             "pl": "Nauka języków obcych"
           },
-          "slug": {
+          "url_slug": {
             "en": "language-learning",
             "pl": "nauka-jezykow"
           },
@@ -225,7 +225,7 @@
             "en": "How to Start Programming in PHP",
             "pl": "Jak rozpocząć programowanie w PHP"
           },
-          "slug": {
+          "url_slug": {
             "en": "how-to-start-programming-in-php",
             "pl": "jak-zaczac-programowac-w-php"
           },
@@ -256,7 +256,7 @@
             "en": "Laravel 13 - What's New",
             "pl": "Laravel 13 - co nowego?"
           },
-          "slug": {
+          "url_slug": {
             "en": "laravel-13-whats-new",
             "pl": "laravel-13-co-nowego"
           },
@@ -287,7 +287,7 @@
             "en": "MySQL Database Optimization",
             "pl": "Optymalizacja baz danych MySQL"
           },
-          "slug": {
+          "url_slug": {
             "en": "mysql-database-optimization",
             "pl": "optymalizacja-baz-danych-mysql"
           },
@@ -318,7 +318,7 @@
             "en": "Project Management Basics",
             "pl": "Podstawy zarządzania projektami"
           },
-          "slug": {
+          "url_slug": {
             "en": "project-management-basics",
             "pl": "podstawy-zarzadzania-projektami"
           },
@@ -349,7 +349,7 @@
             "en": "How to Improve English Vocabulary",
             "pl": "Jak rozwijać angielskie słownictwo"
           },
-          "slug": {
+          "url_slug": {
             "en": "improve-english-vocabulary",
             "pl": "jak-rozwijac-angielskie-slownictwo"
           },
@@ -388,7 +388,7 @@
             "en": "Photos from Poland",
             "pl": "Zdjęcia z Polski"
           },
-          "slug": {
+          "url_slug": {
             "en": "gallery/poland",
             "pl": "galeria/polska"
           },
@@ -579,7 +579,7 @@
             "en": "Photos from Greece",
             "pl": "Zdjęcia z Grecji"
           },
-          "slug": {
+          "url_slug": {
             "en": "gallery/greece",
             "pl": "galeria/grecja"
           },
@@ -636,7 +636,7 @@
             "en": "Books",
             "pl": "Książki"
           },
-          "slug": {
+          "url_slug": {
             "en": "shop/books",
             "pl": "sklep/ksiazki"
           },
@@ -661,7 +661,7 @@
                 "en": "IT Books",
                 "pl": "Książki informatyczne"
               },
-              "slug": {
+              "url_slug": {
                 "en": "shop/books/it-books",
                 "pl": "sklep/ksiazki/ksiazki-it"
               },
@@ -686,7 +686,7 @@
                 "en": "Educational Materials",
                 "pl": "Materiały edukacyjne"
               },
-              "slug": {
+              "url_slug": {
                 "en": "shop/books/education",
                 "pl": "sklep/ksiazki/edukacja"
               },
@@ -713,7 +713,7 @@
             "en": "Digital Products",
             "pl": "Produkty cyfrowe"
           },
-          "slug": {
+          "url_slug": {
             "en": "shop/digital-products",
             "pl": "sklep/produkty-cyfrowe"
           },
@@ -738,7 +738,7 @@
                 "en": "E-books",
                 "pl": "E-booki"
               },
-              "slug": {
+              "url_slug": {
                 "en": "shop/digital-products/e-books",
                 "pl": "sklep/produkty-cyfrowe/e-booki"
               },
@@ -763,7 +763,7 @@
                 "en": "PDF Materials",
                 "pl": "Materiały PDF"
               },
-              "slug": {
+              "url_slug": {
                 "en": "shop/digital-products/pdf-materials",
                 "pl": "sklep/produkty-cyfrowe/materialy-pdf"
               },
@@ -800,7 +800,7 @@
             "en": "Contact me",
             "pl": "Skontaktuj się ze mną"
           },
-          "slug": {
+          "url_slug": {
             "en": "contact",
             "pl": "kontakt"
           },

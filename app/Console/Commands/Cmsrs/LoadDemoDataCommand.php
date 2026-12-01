@@ -145,7 +145,7 @@ class LoadDemoDataCommand extends Command
         /* --------------------- */
         /* --- comments -------- */
         /* --------------------- */
-        if (empty($p['p2'])) { // use in simple mode only
+        if (!empty($p['p2'])) { // use in simple mode only
             Comment::create(['page_id' => $p['p2']->id,  'content' => 'First test comment - test1']);
             Comment::create(['page_id' => $p['p2']->id,  'content' => 'Second test comment - test2']);
         }

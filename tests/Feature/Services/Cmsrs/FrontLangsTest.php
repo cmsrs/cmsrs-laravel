@@ -218,12 +218,12 @@ class FrontLangsTest extends Base
         ini_set('memory_limit', '1028M');
 
         $objDemo = new Demo;
-        $p = $objDemo->pagesAndMenu(true);
+        $p = $objDemo->pagesAndMenu([], true);
 
         $this->checkAllPagesByLang($p, 'pl');
         $this->checkAllPagesByLang($p, 'en');
 
-        $products = $objDemo->product($p, true);
+        $products = $objDemo->product([], $p, true);
 
         $this->checkProductsPagesByLang($products, 'en');
         $this->checkProductsPagesByLang($products, 'pl');

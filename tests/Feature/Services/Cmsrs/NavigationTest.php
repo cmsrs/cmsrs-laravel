@@ -42,7 +42,7 @@ class NavigationTest extends Base
     public function test_it_will_get_all_menus_from_service_cache()
     {
         Cache::flush();
-        (new Demo)->pagesAndMenu(true);
+        (new Demo)->pagesAndMenu([], true);
         DB::flushQueryLog();
         DB::enableQueryLog();
 
@@ -77,7 +77,7 @@ class NavigationTest extends Base
 
     public function test_it_will_get_all_menus_from_service()
     {
-        (new Demo)->pagesAndMenu(true);
+        (new Demo)->pagesAndMenu([], true);
 
         $menuUrls = app(NavigationService::class)->getNavigationTreeCache();
 

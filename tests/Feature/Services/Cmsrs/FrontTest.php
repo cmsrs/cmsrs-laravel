@@ -224,11 +224,11 @@ class FrontTest extends Base
         ini_set('memory_limit', '1028M');
 
         $objDemo = new Demo;
-        $p = $objDemo->pagesAndMenu(true);
+        $p = $objDemo->pagesAndMenu([], true);
 
         $this->checkAllPagesByLang($p, 'en', true);
 
-        $products = $objDemo->product($p, true);
+        $products = $objDemo->product([], $p, true);
         $this->checkProductsPagesByLang($products, 'en');
     }
 

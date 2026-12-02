@@ -301,7 +301,7 @@ class Base extends TestCase
             $this->assertTrue($isInTable);
         }
 
-        // I am lazy so i test sitemap for one lang
+        // I test sitemap for one lang
         if ($onlyOneLang) {
             $sitemapFile = public_path('/sitemap.txt');
 

@@ -490,6 +490,100 @@ class DemoRealistic implements DemoDataInterface
         return true;
     }
 
+    private function createInnerBoxes(): bool {
+
+        $pInner1 = [
+            'title' => ['en' => 'Box1 test en', 'pl' => 'Box1 test pl'],
+            'url_slug' => ['en' => 'main_page_box1', 'pl' => 'inner url_slug pl'],
+            'h1' => ['en' => 'Box1 test en', 'pl' => 'Box1 test pl'],
+            'short_title' => ['en' => 'main_page_box1', 'pl' => 'inner short_title pl'],
+            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()],
+            'published' => 1,
+            'type' => 'inner',
+        ];
+        $this->getPageObj()->wrapCreate($pInner1);
+
+        $pInner2 = [
+            'title' => ['en' => 'Box2 test en', 'pl' => 'Box2 test pl'],
+            'url_slug' => ['en' => 'main_page_box2', 'pl' => 'inner url_slug pl'],
+            'h1' => ['en' => 'Box2 test en', 'pl' => 'Box2 test pl'],
+            'short_title' => ['en' => 'main_page_box2', 'pl' => 'inner short_title pl'],
+            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()],
+            'published' => 1,
+            'type' => 'inner',
+        ];
+        $this->getPageObj()->wrapCreate($pInner2);
+
+        $pInner3 = [
+            'title' => ['en' => 'Box3 test en', 'pl' => 'Box3 test pl'],
+            'url_slug' => ['en' => 'main_page_box3', 'pl' => 'inner url_slug pl'],
+            'h1' => ['en' => 'Box3 test en', 'pl' => 'Box3 test pl'],
+            'short_title' => ['en' => 'main_page_box3', 'pl' => 'inner short_title pl'],
+            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()],
+            'published' => 1,
+            'type' => 'inner',
+        ];
+        $this->getPageObj()->wrapCreate($pInner3);
+        return true;
+    }
+
+    private function createInnerCompanyData(): bool {   
+        $pInner = [
+            'title' => ['en' => 'Company data', 'pl' => 'Dane firmy'],
+            'url_slug' => ['en' => 'company_data', 'pl' => 'company_data'],
+            'h1' => ['en' => 'Company data', 'pl' => 'Dane firmy'],
+            'short_title' => ['en' => 'company_data', 'pl' => 'company_data'],
+            'content' => ['en' => '<b>Company Data:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warsaw<br>Poland',  'pl' => '<b>Siedziba firmy:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warszawa<br>Polska'],
+            'published' => 1,
+            'type' => 'inner',
+        ];
+        $this->getPageObj()->wrapCreate($pInner);
+
+        return true;
+    } 
+
+    private function createInnerPrivacyData(): bool {   
+
+        $pPrivacy = [
+            'title' => ['en' => 'Privacy policy', 'pl' => 'Polityka prywatności'],
+            'url_slug' => ['en' => 'privacy-policy', 'pl' => 'polityka-prywatnosci'],
+            'h1' => ['en' => 'Privacy policy', 'pl' => 'Polityka prywatności'],
+            'short_title' => ['en' => 'Privacy policy', 'pl' => 'Polityka prywatności'],
+            'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
+            'published' => 1,
+            'commented' => 0,
+            'type' => 'privacy_policy',
+            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()], // ['en' => $this->getPrivacyPolicy(), 'pl' => $this->getPrivacyPolicy()],
+            'images' => [
+            ],
+        ];
+        $p['p9'] = $this->getPageObj()->wrapCreate($pPrivacy);
+        return true;
+    } 
+
+    private function createSlider(): bool {       
+        $imagesSlider = [
+            ['name' => 's1.png', 'data' => $this->getTestPhoto('clothes/sox.jpg'), 'alt' => ['en' => 'slider1', 'pl' => 'pl_slider1']],
+            // ['name' => 's2.png', 'data' => $this->getTestPhoto('books/php5.jpg'), 'alt' => ['en' => 'slider2', 'pl' => 'pl_slider2']],
+            ['name' => 's3.png', 'data' => $this->getTestPhoto('books/java_01.jpg'), 'alt' => ['en' => 'slider2', 'pl' => 'pl_slider2']],
+        ];
+
+        $pSlider = [
+            'title' => ['en' => 'Slider', 'pl' => 'Slider pl'],
+            'url_slug' => ['en' => 'main_page_slider', 'pl' => 'main_page_slider'],
+            'h1' => ['en' => 'Slider', 'pl' => 'Slider pl'],
+            'short_title' => ['en' => 'main_page_slider', 'pl' => 'main_page_slider'],
+            // 'content' => [ "en" =>,  "pl" =>$this->getDummyTestPl()],
+            'published' => 1,
+            // 'type' => 'slider_main',
+            'type' => 'inner',
+            'images' => $imagesSlider,
+        ];
+        $p100 = $this->getPageObj()->wrapCreate($pSlider);
+        $p['p100'] = $p100;
+        return true;
+    }
+
 
     /**************************/
     /* public **************** */
@@ -500,10 +594,14 @@ class DemoRealistic implements DemoDataInterface
      */
     public function pagesAndMenu(array $tags, bool $unitTest = false): array
     {
-        $this->createMainPage();
         if( $unitTest ){
             throw new RuntimeException("We don't use PHPUnit with realistic data. Maybe we'll add tests later.");
         }
+        $this->createMainPage();
+        $this->createInnerBoxes();
+        $this->createInnerCompanyData();
+        $this->createInnerPrivacyData();
+        $this->createSlider();
 
         $tagIdsByKey = $this->getTagIdsByKey($tags);
 
@@ -559,170 +657,6 @@ class DemoRealistic implements DemoDataInterface
 
         $admUrl = config('cmsrs.demo') ? '/admin-demo' : '/admin/';
 
-        $pInner1 = [
-            'title' => ['en' => 'Box1 test en', 'pl' => 'Box1 test pl'],
-            'url_slug' => ['en' => 'main_page_box1', 'pl' => 'inner url_slug pl'],
-            'h1' => ['en' => 'Box1 test en', 'pl' => 'Box1 test pl'],
-            'short_title' => ['en' => 'main_page_box1', 'pl' => 'inner short_title pl'],
-            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()],
-            'published' => 1,
-            'type' => 'inner',
-        ];
-        $p17 = $this->getPageObj()->wrapCreate($pInner1);
-        $p['p17'] = $p17;
-
-        $pInner2 = [
-            'title' => ['en' => 'Box2 test en', 'pl' => 'Box2 test pl'],
-            'url_slug' => ['en' => 'main_page_box2', 'pl' => 'inner url_slug pl'],
-            'h1' => ['en' => 'Box2 test en', 'pl' => 'Box2 test pl'],
-            'short_title' => ['en' => 'main_page_box2', 'pl' => 'inner short_title pl'],
-            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()],
-            'published' => 1,
-            'type' => 'inner',
-        ];
-        $p18 = $this->getPageObj()->wrapCreate($pInner2);
-        $p['p18'] = $p18;
-
-        $pInner3 = [
-            'title' => ['en' => 'Box3 test en', 'pl' => 'Box3 test pl'],
-            'url_slug' => ['en' => 'main_page_box3', 'pl' => 'inner url_slug pl'],
-            'h1' => ['en' => 'Box3 test en', 'pl' => 'Box3 test pl'],
-            'short_title' => ['en' => 'main_page_box3', 'pl' => 'inner short_title pl'],
-            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()],
-            'published' => 1,
-            'type' => 'inner',
-        ];
-        $p19 = $this->getPageObj()->wrapCreate($pInner3);
-        $p['p19'] = $p19;
-
-        $pInner200 = [
-            'title' => ['en' => 'Company data', 'pl' => 'Dane firmy'],
-            'url_slug' => ['en' => 'company_data', 'pl' => 'company_data'],
-            'h1' => ['en' => 'Company data', 'pl' => 'Dane firmy'],
-            'short_title' => ['en' => 'company_data', 'pl' => 'company_data'],
-            'content' => ['en' => '<b>Company Data:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warsaw<br>Poland',  'pl' => '<b>Siedziba firmy:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warszawa<br>Polska'],
-            'published' => 1,
-            'type' => 'inner',
-        ];
-        $p200 = $this->getPageObj()->wrapCreate($pInner200);
-        $p['p200'] = $p200;
-
-        $pSlider = [
-            'title' => ['en' => 'Slider', 'pl' => 'Slider pl'],
-            'url_slug' => ['en' => 'main_page_slider', 'pl' => 'main_page_slider'],
-            'h1' => ['en' => 'Slider', 'pl' => 'Slider pl'],
-            'short_title' => ['en' => 'main_page_slider', 'pl' => 'main_page_slider'],
-            // 'content' => [ "en" =>,  "pl" =>$this->getDummyTestPl()],
-            'published' => 1,
-            // 'type' => 'slider_main',
-            'type' => 'inner',
-            'images' => $images['slider'],
-        ];
-        $p100 = $this->getPageObj()->wrapCreate($pSlider);
-        $p['p100'] = $p100;
-
-        // <div class='row'>
-        //     <div class='slidecontainer m-4'></div>
-        // </div>
-        $mainPage =
-        [
-            'title' => ['en' => 'cmsRS demo site', 'pl' => 'cmsRS wersja demo'],
-            'url_slug' => ['en' => 'main_page', 'pl' => 'main_page'],
-            'h1' => ['en' => 'cmsRS demo site', 'pl' => 'cmsRS wersja demo'],
-            'short_title' => ['en' => 'cmsRS demo', 'pl' => 'cmsRS demo'],
-            'description' => ['en' => 'cmsRS demo site - description', 'pl' => 'cmsRS wersja demo'],
-            'published' => 1,
-            'commented' => 0,
-            'after_login' => 0,
-            'type' => 'main_page', // !!
-            'content' => ['en' => "
-            <div class='container pt-5 starter-template  mt-4 mb-4'>
-                <h1>cmsRS demo version</h1>
-
-                <form  class='mt-4 mb-4' action='/en/search' method='get' >
-                    <div class='mt-4 mb-4 input-group'>
-                        <input type='search' name='key' value='' class='form-control rounded' placeholder='Search products' aria-label='Search'
-                        aria-describedby='search-addon' />
-                        <button type='submit' class='btn btn-outline-primary'>Search</button>
-                    </div>                
-                </form>
-                
-
-
-                    <div class='alert alert-danger' role='alert'>
-                     This demo version was created solely for demonstration purposes. All products in the store are test products, and the store does not sell real products.
-                    </div>
-
-                    <br><br>
-
-                <p class='lead'>
-                    Admin panel: <a href=\"$admUrl\">$admUrl</a>
-                    <br>
-                    <br>
-                    admin: adm@cmsrs.pl
-                    <br>
-                    pass: cmsrs123
-                    <br>
-
-                    <br>
-                    More information: <a title='cmsRS' href='https://www.cmsrs.pl' >https://www.cmsrs.pl</a>
-                </p>
-            </div> 
-            
-            <div class='mt-5 container'><!-- container -->      
-            
-          </div><!-- container -->
-
-            ", 'pl' => "
-            <div class='container pt-5 starter-template  mt-4 mb-4'>
-                <h1>cmsRS wersja demo</h1>
-
-                <form  class='mt-4 mb-4' action='/pl/search' method='get' >
-                    <div class='mt-4 mb-4 input-group'>
-                        <input type='search' name='key' value='' class='form-control rounded' placeholder='Wyszukiwarka produktów' aria-label='Search'
-                        aria-describedby='search-addon' />
-                        <button type='submit' class='btn btn-outline-primary'>Szukaj</button>
-                    </div>                
-                </form>
-
-
-
-
-                    <div class='alert alert-danger' role='alert'>
-                    Ta wersja demo została stworzona wyłącznie w celach demonstracyjnych. Wszystkie produkty w sklepie są produktami testowymi, a sklep nie prowadzi sprzedaży rzeczywistych produktów.
-                    </div>
-
-                    <br><br>
-
-                <p class='lead'>
-                    Panel administracyjny: <a href=\"$admUrl\">$admUrl</a>
-                    <br>
-                    <br>
-                    admin: adm@cmsrs.pl
-                    <br>
-                    hasło: cmsrs123
-                    <br>
-
-                    <br>
-                    Więcej informacji: <a title='cmsRS' href='https://www.cmsrs.pl' >https://www.cmsrs.pl</a>
-                </p>
-            </div>
-
-
-            <div class='mt-5 container'><!-- container -->    
-
-            
-          </div><!-- container -->
-
-
-            "],
-            'menu_id' => null,
-            'page_id' => null,
-            // 'images' => []
-        ];
-
-        $p['p1'] = $this->getPageObj()->wrapCreate($mainPage);
-        // Page::wrapCreate($mainPage);
 
         $m1 = $this->getMenuObj()->wrapCreate(['name' => ['en' => 'About', 'pl' => 'O mnie']]);
 
@@ -939,113 +873,6 @@ class DemoRealistic implements DemoDataInterface
         ];
         $p['pContact'] = $this->getPageObj()->wrapCreate($pContact);
 
-        $pPrivacy = [
-            'title' => ['en' => 'Privacy policy', 'pl' => 'Polityka prywatności'],
-            'url_slug' => ['en' => 'privacy-policy', 'pl' => 'polityka-prywatnosci'],
-            'h1' => ['en' => 'Privacy policy', 'pl' => 'Polityka prywatności'],
-            'short_title' => ['en' => 'Privacy policy', 'pl' => 'Polityka prywatności'],
-            'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
-            'published' => 1,
-            'commented' => 0,
-            'type' => 'privacy_policy',
-            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()], // ['en' => $this->getPrivacyPolicy(), 'pl' => $this->getPrivacyPolicy()],
-            'images' => [
-            ],
-        ];
-        $p['p9'] = $this->getPageObj()->wrapCreate($pPrivacy);
-
-        // $pLogin = [
-        //     'title' => ['en' => 'Login', 'pl' => 'Logowanie'],
-        //     'short_title' => ['en' => 'Login', 'pl' => 'Logowanie'],
-        //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
-        //     'published' => 1,
-        //     'commented' => 0,
-        //     'type' => 'login',
-        //     //'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
-        //     'images' => [
-        //     ],
-        // ];
-        // $p['p10'] = $this->getPageObj()->wrapCreate($pLogin);
-
-        // $pRegister = [
-        //     'title' => ['en' => 'Register', 'pl' => 'Rejestracja'],
-        //     'short_title' => ['en' => 'Register', 'pl' => 'Rejestracja'],
-        //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
-        //     'published' => 1,
-        //     'commented' => 0,
-        //     'type' => 'register',
-        //     //'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
-        //     'images' => [
-        //     ],
-        // ];
-        // $p['p11'] = $this->getPageObj()->wrapCreate($pRegister);
-
-        // $pCheckout = [
-        //     'title' => ['en' => 'Checkout', 'pl' => 'Kasa'],
-        //     'short_title' => ['en' => 'Checkout', 'pl' => 'Kasa'],
-        //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
-        //     'published' => 1,
-        //     'commented' => 0,
-        //     'type' => 'checkout',
-        //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
-        //     'images' => [
-        //     ],
-        // ];
-        // $p['p12'] = $this->getPageObj()->wrapCreate($pCheckout);
-
-        // $pHome = [
-        //     'title' => ['en' => 'Home', 'pl' => 'Pulpit'],
-        //     'short_title' => ['en' => 'Home', 'pl' => 'Pulpit'],
-        //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
-        //     'published' => 1,
-        //     'after_login' => 1, // we don't need this page in sitmap
-        //     'commented' => 0,
-        //     'type' => 'home',
-        //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
-        //     'images' => [
-        //     ],
-        // ];
-        // $p['p13'] = $this->getPageObj()->wrapCreate($pHome);
-
-        // $pShoppingSuccess = [
-        //     'title' => ['en' => 'Shopping Success', 'pl' => 'Twoje zakupy'],
-        //     'short_title' => ['en' => 'Shopping Success', 'pl' => 'Twoje zakupy'],
-        //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
-        //     'published' => 1,
-        //     'after_login' => 1, // we don't need this page in sitmap
-        //     'commented' => 0,
-        //     'type' => 'shoppingsuccess',
-        //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
-        //     'images' => [
-        //     ],
-        // ];
-        // $p['p14'] = $this->getPageObj()->wrapCreate($pShoppingSuccess);
-
-        // $pSearch = [
-        //     'title' => ['en' => 'Search product', 'pl' => 'Wyszukiwarka produktów'],
-        //     'short_title' => ['en' => 'Search product', 'pl' => 'Wyszukiwarka produktów'],
-        //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
-        //     'published' => 1,
-        //     'commented' => 0,
-        //     'type' => 'search',
-        //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
-        //     'images' => [
-        //     ],
-        // ];
-        // $p['p15'] = $this->getPageObj()->wrapCreate($pSearch);
-
-        // $pForgot = [
-        //     'title' => ['en' => 'Forgot password', 'pl' => 'Przypomnij hasło'],
-        //     'short_title' => ['en' => 'Forgot password', 'pl' => 'Przypomnij hasło'],
-        //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
-        //     'published' => 1,
-        //     'commented' => 0,
-        //     'type' => 'forgot',
-        //     //'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
-        //     'images' => [
-        //     ],
-        // ];
-        // $p['p16'] = $this->getPageObj()->wrapCreate($pForgot);
 
         return $p;
     }
@@ -1064,8 +891,6 @@ class DemoRealistic implements DemoDataInterface
         $tagIdsByKey = $this->getTagIdsByKey($tags);
 
         $productsData = $this->getProductsData();
-
-        //print_r($productsData);
 
         $outProducts = [];
 

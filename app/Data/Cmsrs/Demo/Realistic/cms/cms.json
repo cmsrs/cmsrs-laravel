@@ -208,7 +208,7 @@
           }
         },
         {
-          "type": "blog",
+          "type": "cms",
           "key": "start-programming-php",
           "published": true,
           "category": "web_development",
@@ -239,7 +239,7 @@
           }
         },
         {
-          "type": "blog",
+          "type": "cms",
           "key": "laravel-13-whats-new",
           "published": true,
           "category": "software_development",
@@ -270,7 +270,7 @@
           }
         },
         {
-          "type": "blog",
+          "type": "cms",
           "key": "mysql-database-optimization",
           "published": true,
           "category": "database_management",
@@ -301,7 +301,7 @@
           }
         },
         {
-          "type": "blog",
+          "type": "cms",
           "key": "project-management-basics",
           "published": true,
           "category": "project_management",
@@ -332,7 +332,7 @@
           }
         },
         {
-          "type": "blog",
+          "type": "cms",
           "key": "improve-english-vocabulary",
           "published": true,
           "category": "language_learning",

@@ -128,6 +128,37 @@
               }
             }
           ]
+        },
+        {
+          "type": "cms",
+          "name": "",
+          "published": true,
+          "after_login": 1,
+          "title": {
+            "en": "Secret info",
+            "pl": "Tajna informacja"
+          },
+          "url_slug": {
+            "en": "secret-info",
+            "pl": "tajna-informacja"
+          },
+          "h1": {
+            "en": "Secret info",
+            "pl": "Tajna informacja"
+          },
+          "short_title": {
+            "en": "Secret info",
+            "pl": "Tajna informacja"
+          },
+          "description": {
+            "en": "Description... Needed for google",
+            "pl": "Opis..... Potrzebne dla googla"
+          },
+          "commented": 0,
+          "content": {
+            "en": "Message available after log in.",
+            "pl": "Widomość dostępna tylko po zalogowaniu."
+          }
         }
       ]
     },
@@ -437,6 +468,36 @@
           "content": {
             "en": "<p>Building a strong English vocabulary takes time and regular practice. Learning individual words from a list can be useful, but it is usually easier to remember new vocabulary when you see it in context and use it in everyday situations.</p><h2>Learn words in context</h2><p>Instead of memorizing isolated words, try learning complete phrases and example sentences. This helps you understand how a word is used and which other words commonly appear with it. Reading articles, books and short stories is a great way to discover vocabulary naturally.</p><h2>Review new vocabulary regularly</h2><p>Repetition is important for long-term memory. Keep a notebook or use a vocabulary application to collect new words. Review them regularly and return to older material so that you do not forget what you have already learned.</p><h2>Use new words actively</h2><p>Try writing short sentences, keeping a journal or describing your day in English. Speaking practice is also important because it helps you recall words more quickly during real conversations.</p><p>Set a realistic daily goal, for example learning five new words and reviewing previously learned vocabulary. Small, consistent steps can lead to significant progress over time.</p>",
             "pl": "<p>Rozwijanie angielskiego słownictwa wymaga czasu i regularnej praktyki. Nauka pojedynczych słów z listy może być przydatna, ale zazwyczaj łatwiej zapamiętać nowe wyrażenia, gdy poznajemy je w kontekście i wykorzystujemy w codziennych sytuacjach.</p><h2>Ucz się słów w kontekście</h2><p>Zamiast zapamiętywać wyłącznie pojedyncze słowa, spróbuj uczyć się całych zwrotów i przykładowych zdań. Dzięki temu lepiej zrozumiesz, w jaki sposób używa się danego wyrazu i jakie inne słowa często występują razem z nim. Czytanie artykułów, książek i krótkich opowiadań to dobry sposób na naturalne poznawanie nowego słownictwa.</p><h2>Regularnie powtarzaj materiał</h2><p>Powtórki mają duże znaczenie dla trwałego zapamiętywania. Prowadź zeszyt ze słówkami albo korzystaj z aplikacji do nauki języków. Wracaj do zapisanych wyrażeń i regularnie powtarzaj również starszy materiał, aby nie zapominać wcześniej poznanych słów.</p><h2>Aktywnie wykorzystuj nowe słownictwo</h2><p>Staraj się układać krótkie zdania, prowadzić dziennik lub opisywać swój dzień po angielsku. Ważne są również ćwiczenia mówienia, ponieważ pomagają szybciej przypominać sobie słowa podczas prawdziwych rozmów.</p><p>Ustal realistyczny cel na każdy dzień, na przykład naukę pięciu nowych słów i powtórzenie wcześniej poznanego słownictwa. Małe, systematyczne kroki mogą z czasem przynieść bardzo dobre rezultaty.</p>"
+          }
+        },
+        {
+          "type": "cms",
+          "name": "",
+          "published": false,
+          "title": {
+            "en": "Something page",
+            "pl": "Jakaś strona"
+          },
+          "url_slug": {
+            "en": "something-page",
+            "pl": "jakaś-strona"
+          },
+          "h1": {
+            "en": "Sth page",
+            "pl": "Strona"
+          },
+          "short_title": {
+            "en": "Sth page",
+            "pl": "Strona"
+          },
+          "description": {
+            "en": "Description... Needed for google",
+            "pl": "Opis..... Potrzebne dla googla"
+          },
+          "commented": 0,
+          "content": {
+            "en": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+            "pl": "<b>Lorem Ipsum</b> jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMaker"
           }
         }
       ]

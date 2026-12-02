@@ -490,101 +490,6 @@ class DemoRealistic implements DemoDataInterface
         return true;
     }
 
-    private function createInnerBoxes(): bool {
-
-        $pInner1 = [
-            'title' => ['en' => 'Box1 test en', 'pl' => 'Box1 test pl'],
-            'url_slug' => ['en' => 'main_page_box1', 'pl' => 'inner url_slug pl'],
-            'h1' => ['en' => 'Box1 test en', 'pl' => 'Box1 test pl'],
-            'short_title' => ['en' => 'main_page_box1', 'pl' => 'inner short_title pl'],
-            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()],
-            'published' => 1,
-            'type' => 'inner',
-        ];
-        $this->getPageObj()->wrapCreate($pInner1);
-
-        $pInner2 = [
-            'title' => ['en' => 'Box2 test en', 'pl' => 'Box2 test pl'],
-            'url_slug' => ['en' => 'main_page_box2', 'pl' => 'inner url_slug pl'],
-            'h1' => ['en' => 'Box2 test en', 'pl' => 'Box2 test pl'],
-            'short_title' => ['en' => 'main_page_box2', 'pl' => 'inner short_title pl'],
-            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()],
-            'published' => 1,
-            'type' => 'inner',
-        ];
-        $this->getPageObj()->wrapCreate($pInner2);
-
-        $pInner3 = [
-            'title' => ['en' => 'Box3 test en', 'pl' => 'Box3 test pl'],
-            'url_slug' => ['en' => 'main_page_box3', 'pl' => 'inner url_slug pl'],
-            'h1' => ['en' => 'Box3 test en', 'pl' => 'Box3 test pl'],
-            'short_title' => ['en' => 'main_page_box3', 'pl' => 'inner short_title pl'],
-            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()],
-            'published' => 1,
-            'type' => 'inner',
-        ];
-        $this->getPageObj()->wrapCreate($pInner3);
-        return true;
-    }
-
-    private function createInnerCompanyData(): bool {   
-        $pInner = [
-            'title' => ['en' => 'Company data', 'pl' => 'Dane firmy'],
-            'url_slug' => ['en' => 'company_data', 'pl' => 'company_data'],
-            'h1' => ['en' => 'Company data', 'pl' => 'Dane firmy'],
-            'short_title' => ['en' => 'company_data', 'pl' => 'company_data'],
-            'content' => ['en' => '<b>Company Data:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warsaw<br>Poland',  'pl' => '<b>Siedziba firmy:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warszawa<br>Polska'],
-            'published' => 1,
-            'type' => 'inner',
-        ];
-        $this->getPageObj()->wrapCreate($pInner);
-
-        return true;
-    } 
-
-    private function createInnerPrivacyData(): bool {   
-
-        $pPrivacy = [
-            'title' => ['en' => 'Privacy policy', 'pl' => 'Polityka prywatności'],
-            'url_slug' => ['en' => 'privacy-policy', 'pl' => 'polityka-prywatnosci'],
-            'h1' => ['en' => 'Privacy policy', 'pl' => 'Polityka prywatności'],
-            'short_title' => ['en' => 'Privacy policy', 'pl' => 'Polityka prywatności'],
-            'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
-            'published' => 1,
-            'commented' => 0,
-            'type' => 'privacy_policy',
-            'content' => ['en' => $this->getDummyTest(),  'pl' => $this->getDummyTestPl()], // ['en' => $this->getPrivacyPolicy(), 'pl' => $this->getPrivacyPolicy()],
-            'images' => [
-            ],
-        ];
-        $p['p9'] = $this->getPageObj()->wrapCreate($pPrivacy);
-        return true;
-    } 
-
-    private function createSlider(): bool {       
-        $imagesSlider = [
-            ['name' => 's1.png', 'data' => $this->getTestPhoto('clothes/sox.jpg'), 'alt' => ['en' => 'slider1', 'pl' => 'pl_slider1']],
-            // ['name' => 's2.png', 'data' => $this->getTestPhoto('books/php5.jpg'), 'alt' => ['en' => 'slider2', 'pl' => 'pl_slider2']],
-            ['name' => 's3.png', 'data' => $this->getTestPhoto('books/java_01.jpg'), 'alt' => ['en' => 'slider2', 'pl' => 'pl_slider2']],
-        ];
-
-        $pSlider = [
-            'title' => ['en' => 'Slider', 'pl' => 'Slider pl'],
-            'url_slug' => ['en' => 'main_page_slider', 'pl' => 'main_page_slider'],
-            'h1' => ['en' => 'Slider', 'pl' => 'Slider pl'],
-            'short_title' => ['en' => 'main_page_slider', 'pl' => 'main_page_slider'],
-            // 'content' => [ "en" =>,  "pl" =>$this->getDummyTestPl()],
-            'published' => 1,
-            // 'type' => 'slider_main',
-            'type' => 'inner',
-            'images' => $imagesSlider,
-        ];
-        $p100 = $this->getPageObj()->wrapCreate($pSlider);
-        $p['p100'] = $p100;
-        return true;
-    }
-
-
     /**************************/
     /* public **************** */
     /**************************/
@@ -598,14 +503,17 @@ class DemoRealistic implements DemoDataInterface
             throw new RuntimeException("We don't use PHPUnit with realistic data. Maybe we'll add tests later.");
         }
         $this->createMainPage();
-        $this->createInnerBoxes();
-        $this->createInnerCompanyData();
-        $this->createInnerPrivacyData();
-        $this->createSlider();
 
         $tagIdsByKey = $this->getTagIdsByKey($tags);
 
         $cmsData = $this->getCmsData();
+
+        foreach ($cmsData['standalone_and_inner_pages'] ?? [] as $page) {
+            $createdPage = $this->getPageObj()->wrapCreate($page, true);
+            if (empty($createdPage)) {
+                throw new RuntimeException("Problem creating standalone page: ".print_r($page, true));
+            }
+        }
 
         $outPages = [];
         foreach($cmsData['navigation'] as $menuAndPages){

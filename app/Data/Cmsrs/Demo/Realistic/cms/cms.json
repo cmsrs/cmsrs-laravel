@@ -4,6 +4,83 @@
     "languages": ["en", "pl"],
     "default_language": "en"
   },
+  "standalone_and_inner_pages": [
+    {
+      "type": "inner",
+      "published": true,
+      "title": { "en": "Box1 test en", "pl": "Box1 test pl" },
+      "url_slug": { "en": "main_page_box1", "pl": "inner url_slug pl" },
+      "h1": { "en": "Box1 test en", "pl": "Box1 test pl" },
+      "short_title": { "en": "main_page_box1", "pl": "inner short_title pl" },
+      "content": {
+        "en": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+        "pl": "<b>Lorem Ipsum</b> jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMaker"
+      }
+    },
+    {
+      "type": "inner",
+      "published": true,
+      "title": { "en": "Box2 test en", "pl": "Box2 test pl" },
+      "url_slug": { "en": "main_page_box2", "pl": "inner url_slug pl" },
+      "h1": { "en": "Box2 test en", "pl": "Box2 test pl" },
+      "short_title": { "en": "main_page_box2", "pl": "inner short_title pl" },
+      "content": {
+        "en": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+        "pl": "<b>Lorem Ipsum</b> jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMaker"
+      }
+    },
+    {
+      "type": "inner",
+      "published": true,
+      "title": { "en": "Box3 test en", "pl": "Box3 test pl" },
+      "url_slug": { "en": "main_page_box3", "pl": "inner url_slug pl" },
+      "h1": { "en": "Box3 test en", "pl": "Box3 test pl" },
+      "short_title": { "en": "main_page_box3", "pl": "inner short_title pl" },
+      "content": {
+        "en": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+        "pl": "<b>Lorem Ipsum</b> jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMaker"
+      }
+    },
+    {
+      "type": "inner",
+      "published": true,
+      "title": { "en": "Company data", "pl": "Dane firmy" },
+      "url_slug": { "en": "company_data", "pl": "company_data" },
+      "h1": { "en": "Company data", "pl": "Dane firmy" },
+      "short_title": { "en": "company_data", "pl": "company_data" },
+      "content": {
+        "en": "<b>Company Data:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warsaw<br>Poland",
+        "pl": "<b>Siedziba firmy:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warszawa<br>Polska"
+      }
+    },
+    {
+      "type": "privacy_policy",
+      "published": true,
+      "commented": false,
+      "title": { "en": "Privacy policy", "pl": "Polityka prywatności" },
+      "url_slug": { "en": "privacy-policy", "pl": "polityka-prywatnosci" },
+      "h1": { "en": "Privacy policy", "pl": "Polityka prywatności" },
+      "short_title": { "en": "Privacy policy", "pl": "Polityka prywatności" },
+      "description": { "en": "Description... Needed for google", "pl": "Opis..... Potrzebne dla googla" },
+      "content": {
+        "en": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+        "pl": "<b>Lorem Ipsum</b> jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMaker"
+      },
+      "images": []
+    },
+    {
+      "type": "inner",
+      "published": true,
+      "title": { "en": "Slider", "pl": "Slider pl" },
+      "url_slug": { "en": "main_page_slider", "pl": "main_page_slider" },
+      "h1": { "en": "Slider", "pl": "Slider pl" },
+      "short_title": { "en": "main_page_slider", "pl": "main_page_slider" },
+      "images": [
+        { "name": "s1.png", "file": "rs/demo_data/img/clothes/sox.jpg", "alt": { "en": "slider1", "pl": "pl_slider1" } },
+        { "name": "s3.png", "file": "rs/demo_data/img/books/java_01.jpg", "alt": { "en": "slider2", "pl": "pl_slider2" } }
+      ]
+    }
+  ],
   "navigation": [
     {
       "type": "menu",

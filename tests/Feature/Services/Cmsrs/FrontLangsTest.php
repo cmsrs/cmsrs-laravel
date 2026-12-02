@@ -294,7 +294,10 @@ class FrontLangsTest extends Base
 
         foreach ($this->langs as $lang) {
             $url = (app(UrlService::class))->getUrl($p0, $lang);
-            $this->assertNotEmpty($url);
+            $menuSlug = app(MenuService::class)->getSlugByLang($this->menuObj, $lang);
+            $pageSlug = app(UrlService::class)->getSlugByLang($p0, $lang);
+            $expectedUrl = '/'.$lang.'/'.Page::PREFIX_CMS_URL.'/'.$menuSlug.'/'.$pageSlug;
+            $this->assertSame($expectedUrl, $url);
             $response1 = $this->get($url);
             $response1->assertStatus(200);
         }

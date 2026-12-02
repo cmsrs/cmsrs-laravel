@@ -14,7 +14,6 @@ use App\Services\Cmsrs\Helpers\CacheManagerService;
 use App\Services\Cmsrs\ImageService;
 use App\Services\Cmsrs\Navigation\UrlService;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\Auth;
 
 class PageDataService
 {
@@ -162,12 +161,6 @@ class PageDataService
 
         foreach ($menus as $menu) {
             if ($menuSlug == $this->menuService->getSlugByLang($menu, $lang)) {
-                $objPagesPublishedAndAccess = $this->menuService->pagesPublishedAndAccess($menu, Auth::check());
-                if ($objPagesPublishedAndAccess->count() == 1) { // it is the case for pageSlug = null, 1 page in menu
-                    $pageOut = $objPagesPublishedAndAccess->first();
-                    break;
-                }
-
                 $pagesPublished = $this->menuService->pagesPublished($menu);
                 foreach ($pagesPublished as $page) {
                     if ($pageSlug == $this->urlService->getSlugByLang($page, $lang)) {

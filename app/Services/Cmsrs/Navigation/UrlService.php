@@ -9,7 +9,6 @@ use App\Services\Cmsrs\Cms\MenuService;
 use App\Services\Cmsrs\ConfigService;
 use App\Services\Cmsrs\Helpers\CacheManagerService;
 use App\Services\Cmsrs\Translation\TranslationReader;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class UrlService
@@ -118,12 +117,7 @@ class UrlService
             return $this->getIndependentUrl($mPage, $lang);
         }
 
-        $countPages = $this->getNumPagesBelongsToThisMenuCache($mPage);
-        if (($countPages == 1) && ($mPage->type != 'shop')) {
-            $url = '/'.Page::PREFIX_CMS_ONE_PAGE_IN_MENU_URL.'/'.$menuSlug;
-        } else {
-            $url = '/'.Page::PREFIX_CMS_URL.'/'.$menuSlug.'/'.$this->getSlugByLang($mPage, $lang);
-        }
+        $url = '/'.Page::PREFIX_CMS_URL.'/'.$menuSlug.'/'.$this->getSlugByLang($mPage, $lang);
         if ($urlParam) {
             // $url = $url."/".Str::slug($urlParam, '-');
             $url = $url.'/'.$urlParam;
@@ -159,29 +153,6 @@ class UrlService
         }
 
         return $url;
-    }
-
-    private function getNumPagesBelongsToThisMenu(Page $mPage): ?int
-    {
-        $menu = $mPage->menu()->first();
-        if (empty($menu)) {
-            return null;
-        }
-
-        return $this->menuService->pagesPublishedAndAccess($menu, Auth::check())->count();
-    }
-
-    private function getNumPagesBelongsToThisMenuCache(Page $mPage): ?int
-    {
-        $key = $this->cacheManagerService->key(
-            'countpagesinthismenu',
-            (string) $mPage->id
-        );
-
-        return $this->cacheManagerService->remember(
-            $key,
-            fn () => $this->getNumPagesBelongsToThisMenu($mPage)
-        );
     }
 
     private function getMenuSlugByLangCache(Page $mPage, string $lang): ?string

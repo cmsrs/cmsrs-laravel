@@ -414,17 +414,15 @@ class FrontGuestTest extends Base
         $p1 = (app(PageService::class))->wrapCreate($data1p);
         $p2 = (app(PageService::class))->wrapCreate($data2p);
 
-        $page1Slug = Str::slug($data1p['title']['en']);
-        $page2Slug = Str::slug($data2p['title']['en']);
-
-        $response1 = $this->get((app(UrlService::class))->getUrl($p1, 'en'));
+        $url1 = (app(UrlService::class))->getUrl($p1, 'en');
+        $this->assertSame('/cms/'.$menuSlug.'/contact-me', $url1);
+        $response1 = $this->get($url1);
         $response1->assertStatus(200);
 
-        $response2 = $this->get((app(UrlService::class))->getUrl($p2, 'en'));
-        $response2->assertStatus(200);
-
-        $content = $response2->getContent();
-        $this->assertStringContainsString($short1, $content, "String doesn't contain text=$short1");
+        $url2 = (app(UrlService::class))->getUrl($p2, 'en');
+        $this->assertSame('/cms/'.$menuSlug.'/test-unpublished', $url2);
+        $response2 = $this->get($url2);
+        $response2->assertStatus(404);
     }
 
     public function test_it_launches_login_page_200()

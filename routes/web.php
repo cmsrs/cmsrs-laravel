@@ -43,7 +43,6 @@ if (empty($langs) || (count($langs) == 1)) {
         Route::get('/checkout', [FrontController::class, 'checkout'])->name('checkout');
     }
 
-    Route::get('/'.Page::PREFIX_CMS_ONE_PAGE_IN_MENU_URL.'/{menuSlug}', [FrontController::class, 'getPage']);
     Route::get('/'.Page::PREFIX_CMS_URL.'/{menuSlug}/{pageSlug}/{productSlug?}', [FrontController::class,  'getPage']);
     Route::get('/'.Page::PREFIX_IN_URL.'/{pageSlug}', [FrontController::class,  'getSeparatePage']);
 } else {
@@ -53,7 +52,6 @@ if (empty($langs) || (count($langs) == 1)) {
         Route::get('/{lang}/checkout', [FrontController::class, 'checkout'])->where('lang', $langRegex)->name('checkout');
     }
 
-    Route::get('/{lang}/'.Page::PREFIX_CMS_ONE_PAGE_IN_MENU_URL.'/{menuSlug}', [FrontController::class, 'getPageLangs'])->where('lang', $langRegex);
     Route::get('/{lang}/'.Page::PREFIX_CMS_URL.'/{menuSlug}/{pageSlug}/{productSlug?}', [FrontController::class, 'getPageLangs'])->where('lang', $langRegex);
     Route::get('/{lang}/'.Page::PREFIX_IN_URL.'/{pageSlug}', [FrontController::class, 'getSeparatePageLangs'])->where('lang', $langRegex);
 }

@@ -145,32 +145,24 @@ class Base extends TestCase
 
         $url = [];
         $menus = Menu::All();
-        $f0 = false;
         $f1 = false;
         $f2 = false;
         // print_r($menus->toArray());
-        $mS = app(MenuService::class);
         foreach ($menus as $menu) {
-            $pagesPublishedAndAccess = $mS->pagesPublishedAndAccess($menu, Auth::check());
+            $pagesPublishedAndAccess = $menuService->pagesPublishedAndAccess($menu, Auth::check());
             // dump($pagesPublishedAndAccess->published);
-            if ($pagesPublishedAndAccess->count() == 1) {
-                $f0 = true;
-                $url[] = $urlService->getUrl($pagesPublishedAndAccess->first(), $lang);
-            } else {
-                foreach ($menuService->pagesPublishedTree($pagesPublishedAndAccess) as $page) {
-                    // dump($page->published);
-                    $url[] = $urlService->getUrl($page, $lang);
-                    $f1 = true;
-                    if (! empty($page['children']) && ! empty($page->published)) {
-                        foreach ($page['children'] as $p) {
-                            $f2 = true;
-                            $url[] = $urlService->getUrl($p, $lang);
-                        }
+            foreach ($menuService->pagesPublishedTree($pagesPublishedAndAccess) as $page) {
+                // dump($page->published);
+                $url[] = $urlService->getUrl($page, $lang);
+                $f1 = true;
+                if (! empty($page['children']) && ! empty($page->published)) {
+                    foreach ($page['children'] as $p) {
+                        $f2 = true;
+                        $url[] = $urlService->getUrl($p, $lang);
                     }
                 }
             }
         }
-        $this->assertTrue($f0);
         $this->assertTrue($f1);
         $this->assertTrue($f2);
 

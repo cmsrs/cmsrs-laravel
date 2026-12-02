@@ -99,34 +99,21 @@ class NavigationService
                 'id' => $menu->id,
                 'pages' => [],
             ];
-            if ($pagesPublishedAndAccess->count() == 1) {
-                $pageFirst = $pagesPublishedAndAccess->first();
-                if (! $pageFirst instanceof Page) {  // to avoid phpstan error, but it should not happen
-                    continue;
-                }
-                $menuData['menu_name'] = $this->translatePageColumn($pageFirst, 'short_title'); // it is not mistake!
-                $menuData['url'] = $this->urlService->getUrls($pageFirst);
-                $menuData['h1'] = $this->translatePageColumn($pageFirst, 'h1');
-                $menuData['url_slug'] = $this->translatePageColumn($pageFirst, 'url_slug');
-                $menuData['page_id'] = $pageFirst->getId(); // phpstan error, but it should not happen
-                $menuData['pages'] = [];
-            } else {
-                $menuData['menu_name'] = $this->translateMenuColumn($menu, 'name');
-                $i = 0;
-                $pages = [];
-                foreach ($this->menuService->pagesPublishedTree($pagesPublishedAndAccess) as $pageMenu) {
-                    $pageData = $this->getPageData($pageMenu);  //
-                    if (! empty($pageMenu->children) && ! empty($pageMenu->published)) {
-                        $pageData['children'] = [];
-                        foreach ($pageMenu->children as $p) {
-                            $pageData['children'][] = $this->getPageData($p);
-                        }
+            $menuData['menu_name'] = $this->translateMenuColumn($menu, 'name');
+            $i = 0;
+            $pages = [];
+            foreach ($this->menuService->pagesPublishedTree($pagesPublishedAndAccess) as $pageMenu) {
+                $pageData = $this->getPageData($pageMenu);
+                if (! empty($pageMenu->children) && ! empty($pageMenu->published)) {
+                    $pageData['children'] = [];
+                    foreach ($pageMenu->children as $p) {
+                        $pageData['children'][] = $this->getPageData($p);
                     }
-                    $pages[$i] = $pageData;
-                    $i++;
                 }
-                $menuData['pages'] = $pages;
+                $pages[$i] = $pageData;
+                $i++;
             }
+            $menuData['pages'] = $pages;
             $urlInMenu[$j] = $menuData;
             $j++;
         }

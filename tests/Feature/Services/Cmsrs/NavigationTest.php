@@ -134,10 +134,10 @@ class NavigationTest extends Base
         $this->assertTrue($tt);
         $this->assertEquals(2, count($menuUrls[0]['pages'])); // one is secret
 
-        $this->assertNotEmpty($menuUrls[4]['url']);
-        $this->assertNotEmpty($menuUrls[4]['page_id']);
+        $this->assertNull($menuUrls[4]['url']);
+        $this->assertNull($menuUrls[4]['page_id']);
         $this->assertNotEmpty($menuUrls[4]['menu_name']);
         $this->assertNotEmpty($menuUrls[4]['id']); // menu->id
-        $this->assertEmpty($menuUrls[4]['pages']);    // menu is connected with page, so pages is empty
+        $this->assertCount(1, $menuUrls[4]['pages']);
     }
 } // class

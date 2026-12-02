@@ -30,6 +30,10 @@
               <a class=" ms-3 nav-link" href="{{ $menu['url'][$lang] }}">
                 {{ $menu['menu_name'][$lang] }}
               </a>
+            @elseif (count($menu['pages']) === 1)
+              <a class="ms-3 nav-link" href="{{ $menu['pages'][0]['url'][$lang] }}">
+                {{ $menu['menu_name'][$lang] }}
+              </a>
             @else
               <a class="nav-link dropdown-toggle ms-3" href="#" id="dropdown{{ $menu['id'] }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {{ $menu['menu_name'][$lang] }}

@@ -61,7 +61,7 @@ class Page extends Model implements ContentTranslatableInterface
     const PREFIX_CMS_ONE_PAGE_IN_MENU_URL = 'o';
 
     // const PREFIX_SHOP_URL = 'shop';
-    const PREFIX_IN_URL = 'in'; // (in) independent
+    const PREFIX_IN_URL = 'in'; // (in) independent (separate page - not realated to menu and not related to cmsrs page tree)
 
     protected $fillable = [
         'published',

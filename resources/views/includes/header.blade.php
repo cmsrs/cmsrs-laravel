@@ -30,7 +30,7 @@
               <a class=" ms-3 nav-link" href="{{ $menu['url'][$lang] }}">
                 {{ $menu['menu_name'][$lang] }}
               </a>
-            @elseif (count($menu['pages']) === 1)
+            @elseif (count($menu['pages']) === 1 && empty($menu['pages'][0]['children']))
               <a class="ms-3 nav-link" href="{{ $menu['pages'][0]['url'][$lang] }}">
                 {{ $menu['menu_name'][$lang] }}
               </a>

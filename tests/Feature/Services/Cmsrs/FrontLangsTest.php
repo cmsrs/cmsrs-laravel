@@ -8,6 +8,7 @@ use App\Models\Cmsrs\Cms\Page;
 use App\Services\Cmsrs\Cms\MenuService;
 use App\Services\Cmsrs\Cms\Page\PageService;
 use App\Services\Cmsrs\ConfigService;
+use App\Services\Cmsrs\Navigation\SiteMapService;
 use App\Services\Cmsrs\Navigation\UrlService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -227,6 +228,23 @@ class FrontLangsTest extends Base
 
         $this->checkProductsPagesByLang($products, 'en');
         $this->checkProductsPagesByLang($products, 'pl');
+    }
+
+    public function test_sitemap_urls_return_http_200()
+    {
+        ini_set('memory_limit', '1028M');
+
+        $demo = new Demo;
+        $pages = $demo->pagesAndMenu([], true);
+        $demo->product([], $pages, true);
+
+        $urls = app(SiteMapService::class)->getUrls();
+        $this->assertNotEmpty($urls, 'The sitemap should contain public URLs.');
+
+        foreach ($urls as $url) {
+            $response = $this->get($url);
+            $this->assertSame(200, $response->status(), "Sitemap URL did not return HTTP 200: {$url}");
+        }
     }
 
     public function test_it_will_check_set_up()

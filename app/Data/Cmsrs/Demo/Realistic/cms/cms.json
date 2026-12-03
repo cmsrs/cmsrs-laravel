@@ -95,16 +95,16 @@
           "name": "",
           "published": true,
           "title": {
-            "en": "About me",
-            "pl": "O mnie"
+            "en": "About cmsRS",
+            "pl": "O cmsRS"
           },
           "short_title": {
-            "en": "About",
-            "pl": "O mnie"
+            "en": "about",
+            "pl": "o-projekcie"
           },
           "h1": {
-            "en": "About me",
-            "pl": "O mnie"
+            "en": "About cmsRS",
+            "pl": "O cmsRS"
           },
           "url_slug": {
             "en": "about",

@@ -254,7 +254,7 @@ class HeadlessTest extends Base
 
     public function test_it_will_get_all_menus_without_auth_docs()
     {
-        (new Demo)->pagesAndMenu([],true);
+        (new Demo)->pagesAndMenu([], true);
         $res = $this->get('api/headless/menus');
         // dd($res->getContent());
         $data = $res->getData();

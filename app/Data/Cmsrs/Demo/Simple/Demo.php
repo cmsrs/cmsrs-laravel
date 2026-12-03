@@ -895,5 +895,4 @@ class Demo implements DemoDataInterface
     {
         return [];
     }
-
 }

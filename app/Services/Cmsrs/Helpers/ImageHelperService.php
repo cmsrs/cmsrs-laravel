@@ -12,8 +12,8 @@ class ImageHelperService
 {
     public static function getImageAsBase64FromPath(string $imgPath): string
     {
-        //$base = base_path().'/rs/demo_data/img/';
-        //$img = $base.$imgPath;
+        // $base = base_path().'/rs/demo_data/img/';
+        // $img = $base.$imgPath;
         if (! file_exists($imgPath)) {
             exit('no file: '.$imgPath);
         }
@@ -29,7 +29,6 @@ class ImageHelperService
 
         return $base64;
     }
-
 
     /**
      * Save original image and all configured thumbnails.

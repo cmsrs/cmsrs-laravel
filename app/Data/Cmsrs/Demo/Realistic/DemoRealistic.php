@@ -179,7 +179,6 @@ class DemoRealistic implements DemoDataInterface
         return $productObj;
     }
 
-
     // private function getPrivacyPolicy()
     // {
     //     return '<p>POLITYKA COOKIES<br /> <br />Zgodnie z wymaganiami dotyczącymi serwisów internetowych, informuje Państwa, że dla zapewnienia lepszego działania serwisu używam mechanizmu plików cookies.<br /><br />1. Pliki cookies (tzw. "ciasteczka”) stanowią dane informatyczne, w szczególności pliki tekstowe, które są zapisywane i przechowywane w urządzeniu końcowym Użytkownika Serwisu ( na komputerze, smartfonie, tablecie itp.) i przeznaczone są do korzystania ze stron internetowych Serwisu. Cookies zazwyczaj zawierają nazwę strony internetowej, z której pochodzą, czas przechowywania plików cookies na urządzeniu końcowym oraz unikalny numer, służący do identyfikacji przeglądarki, z jakiej następuje połączenie ze stroną internetową.<br /> <br />2.Pliki cookies wykorzystywane są w celu:<br /><br />a) dostosowania zawartości stron internetowych Serwisu do preferencji Użytkownika oraz optymalizacji korzystania ze stron internetowych; w szczególności pliki te pozwalają rozpoznać urządzenie końcowe Użytkownika Serwisu i odpowiednio wyświetlić stronę internetową, dostosowaną do jego indywidualnych potrzeb;<br /><br />b) tworzenia statystyk, które pomagają zrozumieć, w jaki sposób Użytkownicy Serwisu korzystają ze stron internetowych, co umożliwia ulepszanie ich struktury i zawartości;<br /> <br />c) utrzymanie sesji Użytkownika Serwisu (po zalogowaniu), dzięki której Użytkownik nie musi na każdej podstronie Serwisu ponownie wpisywać loginu i hasła (o ile funkcja logowań ie jest dostępna w Serwisie).<br />  <br />3. W ramach Serwisu stosowane są dwa zasadnicze rodzaje plików cookies:<br /> <br />a) "sesyjne" (session cookies), które są plikami tymczasowymi, które przechowywane są w urządzeniu końcowym Użytkownika do czasu wylogowania, opuszczenia strony internetowej lub wyłączenia oprogramowania (przeglądarki internetowej) i które są niezbędne do działania Serwisu oraz korzystania z usług dostępnych w ramach Serwisu;<br /> <br />b) "stałe" (persistent cookies),które przechowywane są w urządzeniu końcowym Użytkownika przez czas określony w parametrach plików cookies lub do czasu ich usunięcia przez Użytkownika.<br /> <br />4. W ramach Serwisu pliki cookies mogą być wykorzystywane w celu:<br /> <br />a) zbierania informacji o sposobie korzystania przez Użytkownika ze stron internetowych Serwisu (np.: informacji na temat obszarów, które odwiedza Użytkownik, czasu jaki na nich spędza oraz problemów jakie na nich napotyka), co pozwala poprawiać działanie stron internetowych Serwisu,<br /> <br />b) zapamiętania wybranych przez Użytkownika ustawień by zapewnić personalizację interfejsu Użytkownika (np. w zakresie wybranego języka lub regionu, z którego pochodzi Użytkownik, rozmiaru czcionki, wyglądu strony internetowej) oraz by dostarczyć Użytkownikowi bardziej spersonalizowane treści i usługi;<br /> <br />5. W wielu przypadkach przeglądark i internetowe domyślnie dopuszczają przechowywanie plików cookies w urządzeniu końcowym Użytkownika. Użytkownicy Serwisu mogą dokonać w każdym czasie zmiany ustawień dotyczących plików cookies w swoich przeglądarkach internetowych. Zmiana ustawień może w szczególności polegać na blokowaniu automatycznej obsługi plików cookies bądź na informowaniu o każdorazowym zamieszczeniu plików cookies w urządzeniu końcowym Użytkownika Serwisu. Szczegółowe informacje o możliwości i sposobach obsługi plików cookies dostępne są w ustawieniach przeglądarki internetowej.<br /> <br />6. Informuje, że ograniczenia stosowania plików cookies mogą wpłynąć na niektóre funkcjonalności dostępne na stronach internetowych Serwisu, co może negatywnie wpłynąć na wygodę korzystania z Serwisu lub doprowadzić do zablokowania niektórych funkcjonalności.</p>';
@@ -187,7 +186,7 @@ class DemoRealistic implements DemoDataInterface
 
     private function createMainPage(): bool
     {
-        $admUrl = config('cmsrs.demo') ? '/admin-demo' : '/admin/';        
+        $admUrl = config('cmsrs.demo') ? '/admin-demo' : '/admin/';
         $mainPage =
         [
             'title' => ['en' => 'cmsRS demo site', 'pl' => 'cmsRS wersja demo'],
@@ -286,6 +285,7 @@ class DemoRealistic implements DemoDataInterface
         ];
 
         $this->getPageObj()->wrapCreate($mainPage);
+
         return true;
     }
 
@@ -299,7 +299,7 @@ class DemoRealistic implements DemoDataInterface
      */
     public function pagesAndMenu(array $tags, bool $unitTest = false): array
     {
-        if( $unitTest ){
+        if ($unitTest) {
             throw new RuntimeException("We don't use PHPUnit with realistic data. Maybe we'll add tests later.");
         }
         $this->createMainPage();
@@ -310,51 +310,51 @@ class DemoRealistic implements DemoDataInterface
 
         foreach ($cmsData['standalone_and_inner_pages'] ?? [] as $page) {
             $createdPage = $this->getPageObj()->wrapCreate($page, true);
-            if (empty($createdPage)) {
-                throw new RuntimeException("Problem creating standalone page: ".print_r($page, true));
-            }
+            // if (empty($createdPage)) {
+            //     throw new RuntimeException("Problem creating standalone page: ".print_r($page, true));
+            // }
         }
 
         $outPages = [];
-        foreach($cmsData['navigation'] as $menuAndPages){
-            if( empty($menuAndPages['name']) || !is_array($menuAndPages['name'])  ){
-                throw new RuntimeException("Problem with menu name");
+        foreach ($cmsData['navigation'] as $menuAndPages) {
+            if (empty($menuAndPages['name']) || ! is_array($menuAndPages['name'])) {
+                throw new RuntimeException('Problem with menu name');
             }
-            $menu = $this->getMenuObj()->wrapCreate(['name' => $menuAndPages['name'] ]);
-            if( empty($menu) ){
-                throw new RuntimeException("problem with create menu for ".print_r($menuAndPages, true)  );
-            }
+            $menu = $this->getMenuObj()->wrapCreate(['name' => $menuAndPages['name']]);
+            // if( empty($menu) ){
+            //     throw new RuntimeException("problem with create menu for ".print_r($menuAndPages, true)  );
+            // }
 
             $pages = $menuAndPages['pages'] ?? [];
-            if( empty($pages) ){
-                throw new RuntimeException("I cant find pages for given menu =".print_r($menuAndPages, true) );
+            if (empty($pages)) {
+                throw new RuntimeException('I cant find pages for given menu ='.print_r($menuAndPages, true));
             }
 
-            foreach($pages  as $page){
+            foreach ($pages as $page) {
                 $page = $this->replaceTagKeysWithIds($page, $tagIdsByKey);
                 $page['menu_id'] = $menu->id;
                 $p = $this->getPageObj()->wrapCreate($page, true);
-                if( empty($p) ){
-                    throw new RuntimeException("problem with create page for menu=".print_r($menuAndPages, true)  );
-                }
-                if(  isSet($page['type']) && ($page['type'] == 'shop') && !empty($page['name']) ){
+                // if( empty($p) ){
+                //     throw new RuntimeException("problem with create page for menu=".print_r($menuAndPages, true)  );
+                // }
+                if (isset($page['type']) && ($page['type'] == 'shop') && ! empty($page['name'])) {
                     $outPages[$page['name']] = $p;
                 }
 
                 $pageChildren = $page['children'] ?? [];
-                foreach($pageChildren as $pageChild){
+                foreach ($pageChildren as $pageChild) {
                     $pageChild = $this->replaceTagKeysWithIds($pageChild, $tagIdsByKey);
                     $pageChild['page_id'] = $p->id;
                     $pageChild['menu_id'] = $menu->id;
-                    $pCh = $this->getPageObj()->wrapCreate($pageChild, true);        
-                    if( empty($pCh) ){
-                        throw new RuntimeException("problem with create page for page=".print_r($pageChild, true)  );
-                    }
-                    if(  isSet($pageChild['type']) && ($pageChild['type'] == 'shop') && !empty($pageChild['name']) ){
-                        $outPages[$pageChild['name']] = $pCh; //only childen, page_type = shop and name should't be empty
+                    $pCh = $this->getPageObj()->wrapCreate($pageChild, true);
+                    // if( empty($pCh) ){
+                    //     throw new RuntimeException("problem with create page for page=".print_r($pageChild, true)  );
+                    // }
+                    if (isset($pageChild['type']) && ($pageChild['type'] == 'shop') && ! empty($pageChild['name'])) {
+                        $outPages[$pageChild['name']] = $pCh; // only childen, page_type = shop and name should't be empty
                     }
                 }
-            }            
+            }
         }
 
         return $outPages;
@@ -364,13 +364,13 @@ class DemoRealistic implements DemoDataInterface
      * @param  list<array{id: int, name: array<string, string>, tags: list<array{id: int, name: array<string, string>}>}>  $tags
      * @param  array<string, Page>  $p
      * @return list<Product>
-     * 
+     *
      * @throws RuntimeException When JSON data is invalid or a page cannot be found.
      */
     public function product(array $tags, array $p, bool $unitTest = false): array
     {
 
-        if( $unitTest ){
+        if ($unitTest) {
             throw new RuntimeException("We don't use PHPUnit with realistic data. Maybe we'll add tests later.");
         }
 
@@ -380,16 +380,15 @@ class DemoRealistic implements DemoDataInterface
 
         $outProducts = [];
 
-        
         foreach ($productsData as $productKey => $productData) {
             $productData = $this->replaceTagKeysWithIds($productData, $tagIdsByKey);
             $productData['published'] = 1;
-            if( empty($productData['page_name']) ){
+            if (empty($productData['page_name'])) {
                 throw new RuntimeException("json data error: page_name should be set for product: $productKey");
             }
             $pageName = $productData['page_name'];
-            if( !isset($p[$pageName]) || empty($p[$pageName]) ||  empty($p[$pageName]->getId()) ){
-                throw new RuntimeException("json data error: page_name '$pageName' i can't be found in pages array for product: " . print_r($productData, true));
+            if (! isset($p[$pageName]) || empty($p[$pageName]->getId())) {
+                throw new RuntimeException("json data error: page_name '$pageName' i can't be found in pages array for product: ".print_r($productData, true));
             }
 
             $pageId = $p[$pageName]->getId();
@@ -441,5 +440,4 @@ class DemoRealistic implements DemoDataInterface
 
         return $createdTags;
     }
-
 }

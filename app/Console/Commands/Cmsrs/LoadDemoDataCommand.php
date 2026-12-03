@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Console\Commands\Cmsrs;
 
-use App\Enums\Cmsrs\Tag\TagCategoryType;
 use App\Data\Cmsrs\Demo\Realistic\DemoRealistic;
 use App\Data\Cmsrs\Demo\Simple\Demo;
+use App\Enums\Cmsrs\Tag\TagCategoryType;
 use App\Models\Cmsrs\Cms\Comment;
 use App\Models\Cmsrs\Shop\Product;
 use App\Models\User;
@@ -145,14 +145,13 @@ class LoadDemoDataCommand extends Command
         /* --------------------- */
         /* --- comments -------- */
         /* --------------------- */
-        if (!empty($p['p2'])) { // use in simple mode only
+        if (! empty($p['p2'])) { // use in simple mode only
             Comment::create(['page_id' => $p['p2']->id,  'content' => 'First test comment - test1']);
             Comment::create(['page_id' => $p['p2']->id,  'content' => 'Second test comment - test2']);
         }
 
         return $products;
     }
-
 
     /**
      * Execute the console command.
@@ -162,10 +161,10 @@ class LoadDemoDataCommand extends Command
         ini_set('memory_limit', '1028M');
 
         /* ----------------------- */
-        /* --- tags  - optional -- */        
+        /* --- tags  - optional -- */
         /* --- menu -------------- */
         /* --- products----------- */
-        /* - comments - optional --*/                
+        /* - comments - optional -- */
         /* ----------------------- */
         $products = $this->MenusPagesProducts();
 

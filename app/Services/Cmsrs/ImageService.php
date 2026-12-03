@@ -214,8 +214,8 @@ class ImageService
         $allowedExtensions = $this->configService->arrAllowedUploadFileExt();  // ['jpg', 'jpeg', 'png', 'gif']; //, 'bmp', 'svg', 'webp'];
         foreach ($images as $key => $image) {
 
-            if(empty($image['name'])){
-                throw new \Exception('Wrong - empty file name for ='. print_r($image, true));
+            if (empty($image['name'])) {
+                throw new \Exception('Wrong - empty file name for ='.print_r($image, true));
             }
             $basename = pathinfo($image['name'], PATHINFO_FILENAME);
 
@@ -250,11 +250,11 @@ class ImageService
             }
             $alt = ! empty($image['alt']) ? $image['alt'] : null;
 
-            if( $cli && empty($image['data']) && !empty($image['file']) ){
+            if ($cli && empty($image['data']) && ! empty($image['file'])) {
                 $image['data'] = ImageHelperService::getImageAsBase64FromPath($image['file']);
             }
 
-            if( empty($image['data']) ){
+            if (empty($image['data'])) {
                 throw new \Exception('No data in image');
             }
             $data = $image['data'];

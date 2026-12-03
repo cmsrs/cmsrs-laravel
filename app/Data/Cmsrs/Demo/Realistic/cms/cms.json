@@ -1,17 +1,32 @@
 {
   "config": {
     "name": "cmsRS Demo",
-    "languages": ["en", "pl"],
+    "languages": [
+      "en",
+      "pl"
+    ],
     "default_language": "en"
   },
   "standalone_and_inner_pages": [
     {
       "type": "inner",
       "published": true,
-      "title": { "en": "Box1 test en", "pl": "Box1 test pl" },
-      "url_slug": { "en": "main_page_box1", "pl": "inner url_slug pl" },
-      "h1": { "en": "Box1 test en", "pl": "Box1 test pl" },
-      "short_title": { "en": "main_page_box1", "pl": "inner short_title pl" },
+      "title": {
+        "en": "Box1 test en",
+        "pl": "Box1 test pl"
+      },
+      "url_slug": {
+        "en": "main_page_box1",
+        "pl": "inner url_slug pl"
+      },
+      "h1": {
+        "en": "Box1 test en",
+        "pl": "Box1 test pl"
+      },
+      "short_title": {
+        "en": "main_page_box1",
+        "pl": "inner short_title pl"
+      },
       "content": {
         "en": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
         "pl": "<b>Lorem Ipsum</b> jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMaker"
@@ -20,10 +35,22 @@
     {
       "type": "inner",
       "published": true,
-      "title": { "en": "Box2 test en", "pl": "Box2 test pl" },
-      "url_slug": { "en": "main_page_box2", "pl": "inner url_slug pl" },
-      "h1": { "en": "Box2 test en", "pl": "Box2 test pl" },
-      "short_title": { "en": "main_page_box2", "pl": "inner short_title pl" },
+      "title": {
+        "en": "Box2 test en",
+        "pl": "Box2 test pl"
+      },
+      "url_slug": {
+        "en": "main_page_box2",
+        "pl": "inner url_slug pl"
+      },
+      "h1": {
+        "en": "Box2 test en",
+        "pl": "Box2 test pl"
+      },
+      "short_title": {
+        "en": "main_page_box2",
+        "pl": "inner short_title pl"
+      },
       "content": {
         "en": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
         "pl": "<b>Lorem Ipsum</b> jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMaker"
@@ -32,10 +59,22 @@
     {
       "type": "inner",
       "published": true,
-      "title": { "en": "Box3 test en", "pl": "Box3 test pl" },
-      "url_slug": { "en": "main_page_box3", "pl": "inner url_slug pl" },
-      "h1": { "en": "Box3 test en", "pl": "Box3 test pl" },
-      "short_title": { "en": "main_page_box3", "pl": "inner short_title pl" },
+      "title": {
+        "en": "Box3 test en",
+        "pl": "Box3 test pl"
+      },
+      "url_slug": {
+        "en": "main_page_box3",
+        "pl": "inner url_slug pl"
+      },
+      "h1": {
+        "en": "Box3 test en",
+        "pl": "Box3 test pl"
+      },
+      "short_title": {
+        "en": "main_page_box3",
+        "pl": "inner short_title pl"
+      },
       "content": {
         "en": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
         "pl": "<b>Lorem Ipsum</b> jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMaker"
@@ -44,10 +83,22 @@
     {
       "type": "inner",
       "published": true,
-      "title": { "en": "Company data", "pl": "Dane firmy" },
-      "url_slug": { "en": "company_data", "pl": "company_data" },
-      "h1": { "en": "Company data", "pl": "Dane firmy" },
-      "short_title": { "en": "company_data", "pl": "company_data" },
+      "title": {
+        "en": "Company data",
+        "pl": "Dane firmy"
+      },
+      "url_slug": {
+        "en": "company_data",
+        "pl": "company_data"
+      },
+      "h1": {
+        "en": "Company data",
+        "pl": "Dane firmy"
+      },
+      "short_title": {
+        "en": "company_data",
+        "pl": "company_data"
+      },
       "content": {
         "en": "<b>Company Data:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warsaw<br>Poland",
         "pl": "<b>Siedziba firmy:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warszawa<br>Polska"
@@ -57,11 +108,26 @@
       "type": "privacy_policy",
       "published": true,
       "commented": false,
-      "title": { "en": "Privacy policy", "pl": "Polityka prywatności" },
-      "url_slug": { "en": "privacy-policy", "pl": "polityka-prywatnosci" },
-      "h1": { "en": "Privacy policy", "pl": "Polityka prywatności" },
-      "short_title": { "en": "Privacy policy", "pl": "Polityka prywatności" },
-      "description": { "en": "Description... Needed for google", "pl": "Opis..... Potrzebne dla googla" },
+      "title": {
+        "en": "Privacy policy",
+        "pl": "Polityka prywatności"
+      },
+      "url_slug": {
+        "en": "privacy-policy",
+        "pl": "polityka-prywatnosci"
+      },
+      "h1": {
+        "en": "Privacy policy",
+        "pl": "Polityka prywatności"
+      },
+      "short_title": {
+        "en": "Privacy policy",
+        "pl": "Polityka prywatności"
+      },
+      "description": {
+        "en": "Description... Needed for google",
+        "pl": "Opis..... Potrzebne dla googla"
+      },
       "content": {
         "en": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
         "pl": "<b>Lorem Ipsum</b> jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMaker"
@@ -71,13 +137,39 @@
     {
       "type": "inner",
       "published": true,
-      "title": { "en": "Slider", "pl": "Slider pl" },
-      "url_slug": { "en": "main_page_slider", "pl": "main_page_slider" },
-      "h1": { "en": "Slider", "pl": "Slider pl" },
-      "short_title": { "en": "main_page_slider", "pl": "main_page_slider" },
+      "title": {
+        "en": "Slider",
+        "pl": "Slider pl"
+      },
+      "url_slug": {
+        "en": "main_page_slider",
+        "pl": "main_page_slider"
+      },
+      "h1": {
+        "en": "Slider",
+        "pl": "Slider pl"
+      },
+      "short_title": {
+        "en": "main_page_slider",
+        "pl": "main_page_slider"
+      },
       "images": [
-        { "name": "s1.png", "file": "rs/demo_data/img/clothes/sox.jpg", "alt": { "en": "slider1", "pl": "pl_slider1" } },
-        { "name": "s3.png", "file": "rs/demo_data/img/books/java_01.jpg", "alt": { "en": "slider2", "pl": "pl_slider2" } }
+        {
+          "name": "s1.png",
+          "file": "rs/demo_data/img/clothes/sox.jpg",
+          "alt": {
+            "en": "slider1",
+            "pl": "pl_slider1"
+          }
+        },
+        {
+          "name": "s3.png",
+          "file": "rs/demo_data/img/books/java_01.jpg",
+          "alt": {
+            "en": "slider2",
+            "pl": "pl_slider2"
+          }
+        }
       ]
     }
   ],
@@ -195,8 +287,8 @@
             "pl": "Artykuły dotyczące tworzenia stron internetowych."
           },
           "content": {
-            "en": "<p>Web development is a constantly evolving field that combines programming, design and problem-solving. Modern websites need to be functional, accessible, responsive and easy to use.</p><p>In this section, you will find tutorials, practical examples and articles about technologies used to build websites and web applications. Whether you are just starting out or already have some experience, you can find useful information to help you improve your skills.</p>",
-            "pl": "<p>Tworzenie stron internetowych to stale rozwijająca się dziedzina, która łączy programowanie, projektowanie i rozwiązywanie problemów. Nowoczesne strony powinny być funkcjonalne, dostępne, responsywne i wygodne w obsłudze.</p><p>W tej sekcji znajdziesz poradniki, praktyczne przykłady i artykuły dotyczące technologii wykorzystywanych do budowania stron oraz aplikacji internetowych. Niezależnie od tego, czy dopiero zaczynasz naukę, czy masz już doświadczenie, znajdziesz tu informacje pomagające rozwijać swoje umiejętności.</p>"
+            "en": "<p>Web development is a constantly evolving field that combines programming, design and problem-solving. Modern websites need to be functional, accessible, responsive and easy to use.</p><p>In this section, you will find tutorials, practical examples and articles about technologies used to build websites and web applications. Whether you are just starting out or already have some experience, you can find useful information to help you improve your skills.</p><h2>Keep in mind</h2><p>A successful website starts with a clear purpose and an understanding of its audience. Plan the navigation and content before choosing implementation details. Accessibility, responsive layouts and performance all affect whether visitors can find information and complete their tasks. Test the site on different screens and improve it based on real feedback.</p>",
+            "pl": "<p>Tworzenie stron internetowych to stale rozwijająca się dziedzina, która łączy programowanie, projektowanie i rozwiązywanie problemów. Nowoczesne strony powinny być funkcjonalne, dostępne, responsywne i wygodne w obsłudze.</p><p>W tej sekcji znajdziesz poradniki, praktyczne przykłady i artykuły dotyczące technologii wykorzystywanych do budowania stron oraz aplikacji internetowych. Niezależnie od tego, czy dopiero zaczynasz naukę, czy masz już doświadczenie, znajdziesz tu informacje pomagające rozwijać swoje umiejętności.</p><h2>Warto pamiętać</h2><p>Planowanie struktury, dostępność, responsywny układ i szybkość działania mają bezpośredni wpływ na to, czy użytkownik sprawnie znajdzie potrzebne informacje. Przed rozpoczęciem prac warto określić cel strony, grupę odbiorców i najważniejsze zadania, które serwis ma ułatwiać. Następnie można rozpisać menu, zaplanować treści i przygotować makietę.</p>"
           }
         },
         {
@@ -224,8 +316,8 @@
             "pl": "Aktualności i artykuły dotyczące tworzenia oprogramowania."
           },
           "content": {
-            "en": "<p>Software development involves designing, building, testing and maintaining applications that solve real-world problems. It covers many technologies, programming languages, frameworks and development practices.</p><p>Here you can read about software development tools, new framework releases, useful programming techniques and changes in the technology landscape. The goal is to make complex topics easier to understand and provide practical knowledge for developers.</p>",
-            "pl": "<p>Tworzenie oprogramowania obejmuje projektowanie, budowanie, testowanie i utrzymywanie aplikacji rozwiązujących konkretne problemy. Jest to szeroka dziedzina wykorzystująca wiele technologii, języków programowania, frameworków i dobrych praktyk.</p><p>W tej sekcji znajdziesz informacje o narzędziach programistycznych, nowych wersjach frameworków, przydatnych technikach programowania oraz zmianach w świecie technologii. Celem jest przedstawianie złożonych zagadnień w przystępny sposób i dostarczanie praktycznej wiedzy programistom.</p>"
+            "en": "<p>Software development involves designing, building, testing and maintaining applications that solve real-world problems. It covers many technologies, programming languages, frameworks and development practices.</p><p>Here you can read about software development tools, new framework releases, useful programming techniques and changes in the technology landscape. The goal is to make complex topics easier to understand and provide practical knowledge for developers.</p><h2>Keep in mind</h2><p>Software development also means making choices that keep future changes manageable. Clear responsibilities, version control and tests help a team evolve an application without losing track of how it works. Deliver small, verifiable increments, gather feedback and refine the solution instead of spending too long on an untested plan.</p>",
+            "pl": "<p>Tworzenie oprogramowania obejmuje projektowanie, budowanie, testowanie i utrzymywanie aplikacji rozwiązujących konkretne problemy. Jest to szeroka dziedzina wykorzystująca wiele technologii, języków programowania, frameworków i dobrych praktyk.</p><p>W tej sekcji znajdziesz informacje o narzędziach programistycznych, nowych wersjach frameworków, przydatnych technikach programowania oraz zmianach w świecie technologii. Celem jest przedstawianie złożonych zagadnień w przystępny sposób i dostarczanie praktycznej wiedzy programistom.</p><h2>Warto pamiętać</h2><p>Tworzenie aplikacji to także podejmowanie decyzji, które ułatwiają późniejsze zmiany. Czytelny podział odpowiedzialności, kontrola wersji i testy pomagają rozwijać projekt bez utraty wiedzy o tym, jak działa. Warto dostarczać małe, sprawdzalne fragmenty funkcjonalności, zbierać informacje zwrotne i poprawiać rozwiązanie zamiast długo pracować nad niezweryfikowanym planem.</p>"
           }
         },
         {
@@ -253,8 +345,8 @@
             "pl": "Poradniki dotyczące baz danych i ich optymalizacji."
           },
           "content": {
-            "en": "<p>Databases are an essential part of most modern applications. They make it possible to store, organize and retrieve information efficiently and reliably.</p><p>This section focuses on database management, SQL queries, data organization, security and performance optimization. You will find practical tips that can help you design better databases and improve the performance of your applications.</p>",
-            "pl": "<p>Bazy danych są nieodłącznym elementem większości nowoczesnych aplikacji. Umożliwiają przechowywanie, organizowanie i pobieranie informacji w sposób wydajny oraz niezawodny.</p><p>Ta sekcja poświęcona jest zarządzaniu bazami danych, zapytaniom SQL, organizacji danych, bezpieczeństwu i optymalizacji wydajności. Znajdziesz tu praktyczne wskazówki, które pomogą Ci projektować lepsze bazy danych i poprawiać działanie aplikacji.</p>"
+            "en": "<p>Databases are an essential part of most modern applications. They make it possible to store, organize and retrieve information efficiently and reliably.</p><p>This section focuses on database management, SQL queries, data organization, security and performance optimization. You will find practical tips that can help you design better databases and improve the performance of your applications.</p><h2>Keep in mind</h2><p>Begin database design by identifying entities, relationships and rules that must always hold. Suitable data types and keys reduce errors and help preserve consistency. Reliable backups, access control and a tested recovery process are also essential parts of day-to-day maintenance.</p>",
+            "pl": "<p>Bazy danych są nieodłącznym elementem większości nowoczesnych aplikacji. Umożliwiają przechowywanie, organizowanie i pobieranie informacji w sposób wydajny oraz niezawodny.</p><p>Ta sekcja poświęcona jest zarządzaniu bazami danych, zapytaniom SQL, organizacji danych, bezpieczeństwu i optymalizacji wydajności. Znajdziesz tu praktyczne wskazówki, które pomogą Ci projektować lepsze bazy danych i poprawiać działanie aplikacji.</p><h2>Warto pamiętać</h2><p>Projekt bazy warto zacząć od opisania encji, relacji i reguł, które muszą być zawsze spełnione. Odpowiednie typy danych oraz klucze ograniczają błędy i pomagają zachować spójność. W codziennym utrzymaniu ważne są także kopie zapasowe, kontrola uprawnień i sprawdzona procedura odtwarzania danych.</p>"
           }
         },
         {
@@ -282,8 +374,8 @@
             "pl": "Artykuły o zarządzaniu projektami."
           },
           "content": {
-            "en": "<p>Successful project management requires good planning, clear communication and effective organization. Every project has its own goals, resources, deadlines and challenges.</p><p>In this section, you will find articles about planning tasks, setting priorities, managing time, working with teams and monitoring project progress. These ideas can be useful both in professional projects and in everyday activities.</p>",
-            "pl": "<p>Skuteczne zarządzanie projektami wymaga dobrego planowania, jasnej komunikacji i sprawnej organizacji. Każdy projekt ma swoje cele, zasoby, terminy i wyzwania.</p><p>W tej sekcji znajdziesz artykuły dotyczące planowania zadań, ustalania priorytetów, zarządzania czasem, pracy zespołowej i monitorowania postępów. Przedstawione wskazówki mogą być przydatne zarówno w projektach zawodowych, jak i w codziennych działaniach.</p>"
+            "en": "<p>Successful project management requires good planning, clear communication and effective organization. Every project has its own goals, resources, deadlines and challenges.</p><p>In this section, you will find articles about planning tasks, setting priorities, managing time, working with teams and monitoring project progress. These ideas can be useful both in professional projects and in everyday activities.</p><h2>Keep in mind</h2><p>Projects are easier to guide when goals are specific and tasks have clear owners and outcomes. Regular reviews help uncover risks, dependencies and delays early. When requirements change, assess the impact on scope and timing together, then agree on updated priorities.</p>",
+            "pl": "<p>Skuteczne zarządzanie projektami wymaga dobrego planowania, jasnej komunikacji i sprawnej organizacji. Każdy projekt ma swoje cele, zasoby, terminy i wyzwania.</p><p>W tej sekcji znajdziesz artykuły dotyczące planowania zadań, ustalania priorytetów, zarządzania czasem, pracy zespołowej i monitorowania postępów. Przedstawione wskazówki mogą być przydatne zarówno w projektach zawodowych, jak i w codziennych działaniach.</p><h2>Warto pamiętać</h2><p>Projekt łatwiej prowadzić, gdy cele są konkretne, a zadania mają właścicieli i jasno określone rezultaty. Regularne przeglądy pomagają zauważyć ryzyko, zależności oraz opóźnienia na wczesnym etapie. Gdy zmieniają się wymagania, zespół powinien wspólnie ocenić wpływ na zakres i terminy, a następnie ustalić nowe priorytety.</p>"
           }
         },
         {
@@ -311,8 +403,8 @@
             "pl": "Porady i artykuły dotyczące nauki języków."
           },
           "content": {
-            "en": "<p>Learning a foreign language is a process that requires regular practice, patience and motivation. Even a few minutes of learning every day can bring noticeable results over time.</p><p>This section contains practical tips, learning methods and ideas for improving vocabulary, grammar, listening and speaking skills. The articles are intended for people who want to learn more effectively and make language learning part of their daily routine.</p>",
-            "pl": "<p>Nauka języka obcego to proces wymagający regularnych ćwiczeń, cierpliwości i motywacji. Nawet kilka minut nauki dziennie może z czasem przynieść zauważalne efekty.</p><p>W tej sekcji znajdziesz praktyczne porady, metody nauki i pomysły na rozwijanie słownictwa, gramatyki, rozumienia ze słuchu oraz umiejętności mówienia. Artykuły są przeznaczone dla osób, które chcą uczyć się skuteczniej i włączyć naukę języków do codziennej rutyny.</p>"
+            "en": "<p>Learning a foreign language is a process that requires regular practice, patience and motivation. Even a few minutes of learning every day can bring noticeable results over time.</p><p>This section contains practical tips, learning methods and ideas for improving vocabulary, grammar, listening and speaking skills. The articles are intended for people who want to learn more effectively and make language learning part of their daily routine.</p><h2>Keep in mind</h2><p>Language learning improves through regular exposure and active recall. Instead of memorizing isolated words, save useful phrases with an example sentence. Read, listen, write and speak: these activities reinforce one another. Small daily steps are easier to maintain than occasional long study sessions.</p>",
+            "pl": "<p>Nauka języka obcego to proces wymagający regularnych ćwiczeń, cierpliwości i motywacji. Nawet kilka minut nauki dziennie może z czasem przynieść zauważalne efekty.</p><p>W tej sekcji znajdziesz praktyczne porady, metody nauki i pomysły na rozwijanie słownictwa, gramatyki, rozumienia ze słuchu oraz umiejętności mówienia. Artykuły są przeznaczone dla osób, które chcą uczyć się skuteczniej i włączyć naukę języków do codziennej rutyny.</p><h2>Warto pamiętać</h2><p>Skuteczna nauka opiera się na regularnym kontakcie z językiem i aktywnym przypominaniu sobie materiału. Zamiast zapamiętywać oderwane słówka, zapisuj całe zwroty wraz z przykładowym zdaniem. Czytaj, słuchaj, pisz i mów — różne formy ćwiczeń wzajemnie się uzupełniają. Małe, codzienne postępy są łatwiejsze do utrzymania niż sporadyczne długie sesje.</p>"
           }
         },
         {
@@ -342,8 +434,8 @@
             "pl": "Poznaj podstawy programowania w PHP."
           },
           "content": {
-            "en": "<p>PHP is a popular server-side programming language used to build dynamic websites and web applications. It works particularly well with HTML and databases, making it a useful technology for creating everything from simple websites to complex content management systems.</p><h2>What do you need to get started?</h2><p>To begin programming in PHP, you need a PHP interpreter and a code editor. You can install a local development environment on your computer or use a ready-made development package. A local server makes it possible to run PHP scripts and test your code before publishing a website.</p><h2>Learn the basic syntax</h2><p>Start with variables, data types, conditions, loops and functions. These concepts are the foundation of almost every PHP application. Once you understand them, try working with arrays, forms and basic file operations.</p><h2>Practice with a small project</h2><p>A good way to learn PHP is to build something practical. You could create a simple contact form, a small calculator or a basic application that stores information in a database. Working on a real project helps you understand how individual programming concepts fit together.</p><p>Remember to write readable code, test your solutions and consult the official documentation whenever you need help. Regular practice is the best way to develop your programming skills.</p>",
-            "pl": "<p>PHP to popularny język programowania działający po stronie serwera, wykorzystywany do tworzenia dynamicznych stron internetowych i aplikacji webowych. Bardzo dobrze współpracuje z HTML i bazami danych, dzięki czemu można w nim budować zarówno proste strony, jak i rozbudowane systemy zarządzania treścią.</p><h2>Czego potrzebujesz na początek?</h2><p>Aby rozpocząć programowanie w PHP, potrzebujesz interpretera PHP oraz edytora kodu. Możesz zainstalować lokalne środowisko programistyczne na swoim komputerze albo skorzystać z gotowego pakietu. Lokalny serwer pozwala uruchamiać skrypty PHP i testować kod przed opublikowaniem strony.</p><h2>Poznaj podstawową składnię</h2><p>Na początku warto nauczyć się zmiennych, typów danych, instrukcji warunkowych, pętli i funkcji. Są to podstawowe elementy niemal każdej aplikacji PHP. Gdy je opanujesz, możesz przejść do tablic, obsługi formularzy i podstawowych operacji na plikach.</p><h2>Ćwicz na małym projekcie</h2><p>Dobrym sposobem nauki PHP jest stworzenie czegoś praktycznego. Możesz przygotować prosty formularz kontaktowy, niewielki kalkulator albo podstawową aplikację zapisującą dane w bazie danych. Praca nad rzeczywistym projektem pomaga zrozumieć, jak poszczególne elementy programowania współpracują ze sobą.</p><p>Pamiętaj o czytelnym kodzie, testowaniu swoich rozwiązań i korzystaniu z oficjalnej dokumentacji. Regularna praktyka to najlepszy sposób na rozwijanie umiejętności programistycznych.</p>"
+            "en": "<p>PHP is a popular server-side programming language used to build dynamic websites and web applications. It works particularly well with HTML and databases, making it a useful technology for creating everything from simple websites to complex content management systems.</p><h2>What do you need to get started?</h2><p>To begin programming in PHP, you need a PHP interpreter and a code editor. You can install a local development environment on your computer or use a ready-made development package. A local server makes it possible to run PHP scripts and test your code before publishing a website.</p><h2>Learn the basic syntax</h2><p>Start with variables, data types, conditions, loops and functions. These concepts are the foundation of almost every PHP application. Once you understand them, try working with arrays, forms and basic file operations.</p><h2>Practice with a small project</h2><p>A good way to learn PHP is to build something practical. You could create a simple contact form, a small calculator or a basic application that stores information in a database. Working on a real project helps you understand how individual programming concepts fit together.</p><p>Remember to write readable code, test your solutions and consult the official documentation whenever you need help. Regular practice is the best way to develop your programming skills.</p><h2>Keep in mind</h2><p>Once you know the basics, organize code into functions and files, then explore Composer and Git. Build small projects, such as a contact form with validation and data storage. Always validate user input on the server and use safe database queries. The official PHP documentation is a useful reference for language features and examples.</p>",
+            "pl": "<p>PHP to popularny język programowania działający po stronie serwera, wykorzystywany do tworzenia dynamicznych stron internetowych i aplikacji webowych. Bardzo dobrze współpracuje z HTML i bazami danych, dzięki czemu można w nim budować zarówno proste strony, jak i rozbudowane systemy zarządzania treścią.</p><h2>Czego potrzebujesz na początek?</h2><p>Aby rozpocząć programowanie w PHP, potrzebujesz interpretera PHP oraz edytora kodu. Możesz zainstalować lokalne środowisko programistyczne na swoim komputerze albo skorzystać z gotowego pakietu. Lokalny serwer pozwala uruchamiać skrypty PHP i testować kod przed opublikowaniem strony.</p><h2>Poznaj podstawową składnię</h2><p>Na początku warto nauczyć się zmiennych, typów danych, instrukcji warunkowych, pętli i funkcji. Są to podstawowe elementy niemal każdej aplikacji PHP. Gdy je opanujesz, możesz przejść do tablic, obsługi formularzy i podstawowych operacji na plikach.</p><h2>Ćwicz na małym projekcie</h2><p>Dobrym sposobem nauki PHP jest stworzenie czegoś praktycznego. Możesz przygotować prosty formularz kontaktowy, niewielki kalkulator albo podstawową aplikację zapisującą dane w bazie danych. Praca nad rzeczywistym projektem pomaga zrozumieć, jak poszczególne elementy programowania współpracują ze sobą.</p><p>Pamiętaj o czytelnym kodzie, testowaniu swoich rozwiązań i korzystaniu z oficjalnej dokumentacji. Regularna praktyka to najlepszy sposób na rozwijanie umiejętności programistycznych.</p><h2>Warto pamiętać</h2><p>Kiedy poznasz podstawy, zacznij porządkować kod w osobne pliki i funkcje, a następnie poznaj Composer oraz Git. Buduj małe projekty, na przykład formularz kontaktowy z walidacją i zapisem danych. Pamiętaj, że dane od użytkownika trzeba sprawdzać po stronie serwera, a zapytania do bazy wykonywać bezpiecznie. Oficjalna dokumentacja PHP jest dobrym miejscem do sprawdzania składni i dostępnych funkcji.</p>"
           }
         },
         {
@@ -373,8 +465,8 @@
             "pl": "Poznaj nowe funkcje Laravel 13."
           },
           "content": {
-            "en": "<p>Laravel is a popular PHP framework designed to make web application development more efficient and enjoyable. It provides a clear structure, useful built-in tools and a large ecosystem of packages that help developers build and maintain modern applications.</p><h2>What should you look for in a new Laravel release?</h2><p>When a new major version is introduced, developers usually pay attention to framework performance, security improvements, updated dependencies and changes to the development experience. These areas can influence how applications are built, maintained and upgraded.</p><h2>Preparing an existing application</h2><p>Before upgrading a project, review the official release notes and upgrade guide. Check the PHP version requirements, update dependencies and identify any deprecated features used by your application. It is also important to run automated tests after making changes.</p><h2>Keeping your projects up to date</h2><p>Regular framework updates help keep applications secure and compatible with modern development tools. However, every upgrade should be planned and tested carefully, especially when working with production systems.</p><p>For the most accurate information about Laravel 13 features and compatibility, always consult the official Laravel documentation and release announcements.</p>",
-            "pl": "<p>Laravel to popularny framework PHP, którego celem jest ułatwienie i usprawnienie tworzenia aplikacji internetowych. Oferuje przejrzystą strukturę, wiele przydatnych narzędzi oraz rozbudowany ekosystem pakietów, które pomagają programistom budować i utrzymywać nowoczesne aplikacje.</p><h2>Na co zwracać uwagę w nowej wersji Laravel?</h2><p>Przy premierze nowej głównej wersji frameworka programiści zazwyczaj zwracają uwagę na wydajność, poprawki bezpieczeństwa, aktualizacje zależności oraz zmiany wpływające na komfort pracy. Wszystkie te elementy mogą mieć znaczenie dla sposobu tworzenia, utrzymywania i aktualizowania aplikacji.</p><h2>Przygotowanie istniejącej aplikacji</h2><p>Przed aktualizacją projektu warto zapoznać się z oficjalną listą zmian oraz instrukcją migracji. Należy sprawdzić wymagania dotyczące wersji PHP, zaktualizować zależności i zidentyfikować funkcje oznaczone jako przestarzałe. Po wprowadzeniu zmian ważne jest również uruchomienie testów automatycznych.</p><h2>Aktualizowanie projektów</h2><p>Regularne aktualizacje frameworka pomagają utrzymać aplikacje w dobrym stanie, zwiększają bezpieczeństwo i zapewniają zgodność z nowoczesnymi narzędziami programistycznymi. Każdą aktualizację należy jednak odpowiednio zaplanować i przetestować, szczególnie w przypadku systemów produkcyjnych.</p><p>Najbardziej aktualnych informacji o funkcjach i wymaganiach Laravel 13 należy szukać w oficjalnej dokumentacji oraz komunikatach dotyczących wydań frameworka.</p>"
+            "en": "<p>Laravel is a popular PHP framework designed to make web application development more efficient and enjoyable. It provides a clear structure, useful built-in tools and a large ecosystem of packages that help developers build and maintain modern applications.</p><h2>What should you look for in a new Laravel release?</h2><p>When a new major version is introduced, developers usually pay attention to framework performance, security improvements, updated dependencies and changes to the development experience. These areas can influence how applications are built, maintained and upgraded.</p><h2>Preparing an existing application</h2><p>Before upgrading a project, review the official release notes and upgrade guide. Check the PHP version requirements, update dependencies and identify any deprecated features used by your application. It is also important to run automated tests after making changes.</p><h2>Keeping your projects up to date</h2><p>Regular framework updates help keep applications secure and compatible with modern development tools. However, every upgrade should be planned and tested carefully, especially when working with production systems.</p><p>For the most accurate information about Laravel 13 features and compatibility, always consult the official Laravel documentation and release announcements.</p><h2>Keep in mind</h2><p>Before upgrading an application, review the official upgrade guide, PHP requirements and dependency compatibility. Make the change on a separate branch and verify key application flows, including authentication, forms, queues and integrations. Release details can change, so confirm version-specific features in the Laravel documentation.</p>",
+            "pl": "<p>Laravel to popularny framework PHP, którego celem jest ułatwienie i usprawnienie tworzenia aplikacji internetowych. Oferuje przejrzystą strukturę, wiele przydatnych narzędzi oraz rozbudowany ekosystem pakietów, które pomagają programistom budować i utrzymywać nowoczesne aplikacje.</p><h2>Na co zwracać uwagę w nowej wersji Laravel?</h2><p>Przy premierze nowej głównej wersji frameworka programiści zazwyczaj zwracają uwagę na wydajność, poprawki bezpieczeństwa, aktualizacje zależności oraz zmiany wpływające na komfort pracy. Wszystkie te elementy mogą mieć znaczenie dla sposobu tworzenia, utrzymywania i aktualizowania aplikacji.</p><h2>Przygotowanie istniejącej aplikacji</h2><p>Przed aktualizacją projektu warto zapoznać się z oficjalną listą zmian oraz instrukcją migracji. Należy sprawdzić wymagania dotyczące wersji PHP, zaktualizować zależności i zidentyfikować funkcje oznaczone jako przestarzałe. Po wprowadzeniu zmian ważne jest również uruchomienie testów automatycznych.</p><h2>Aktualizowanie projektów</h2><p>Regularne aktualizacje frameworka pomagają utrzymać aplikacje w dobrym stanie, zwiększają bezpieczeństwo i zapewniają zgodność z nowoczesnymi narzędziami programistycznymi. Każdą aktualizację należy jednak odpowiednio zaplanować i przetestować, szczególnie w przypadku systemów produkcyjnych.</p><p>Najbardziej aktualnych informacji o funkcjach i wymaganiach Laravel 13 należy szukać w oficjalnej dokumentacji oraz komunikatach dotyczących wydań frameworka.</p><h2>Warto pamiętać</h2><p>Przed aktualizacją aplikacji sprawdź oficjalny przewodnik migracji, wymagania wersji PHP oraz zgodność zależności. Wprowadź zmianę na osobnej gałęzi i zweryfikuj kluczowe funkcje aplikacji, w tym logowanie, formularze, kolejki i integracje. Informacje o nowościach mogą się zmieniać wraz z wydaniami, dlatego konkretne funkcje i daty należy potwierdzić w dokumentacji Laravel.</p>"
           }
         },
         {
@@ -404,8 +496,8 @@
             "pl": "Dowiedz się, jak poprawić wydajność baz danych MySQL."
           },
           "content": {
-            "en": "<p>Database optimization is essential for fast and reliable applications. As a database grows, queries may take longer to execute and the application may become less responsive. Fortunately, a few good practices can make a significant difference.</p><h2>Use indexes wisely</h2><p>Indexes help MySQL find records without scanning an entire table. They are particularly useful for columns frequently used in WHERE conditions, JOIN operations and sorting. However, too many indexes can slow down INSERT, UPDATE and DELETE operations, so they should be selected carefully.</p><h2>Analyze your SQL queries</h2><p>The EXPLAIN statement helps you understand how MySQL executes a query. It can show which indexes are used and whether the database needs to examine a large number of rows. Reviewing slow queries is a good starting point when investigating performance problems.</p><h2>Keep your database structure organized</h2><p>Choose appropriate data types, define primary and foreign keys and avoid storing unnecessary duplicate information. A well-designed database structure makes data easier to manage and can improve application performance.</p><p>Database optimization is an ongoing process. Monitor your application, measure query performance and make changes based on real results rather than assumptions.</p>",
-            "pl": "<p>Optymalizacja baz danych jest bardzo ważna dla szybkiego i niezawodnego działania aplikacji. Wraz ze wzrostem ilości danych zapytania mogą wykonywać się coraz dłużej, a aplikacja może reagować wolniej. Na szczęście zastosowanie kilku dobrych praktyk potrafi znacząco poprawić wydajność.</p><h2>Rozsądnie korzystaj z indeksów</h2><p>Indeksy pomagają MySQL odnajdywać rekordy bez konieczności przeszukiwania całej tabeli. Są szczególnie przydatne dla kolumn często wykorzystywanych w warunkach WHERE, operacjach JOIN i sortowaniu. Zbyt duża liczba indeksów może jednak spowalniać operacje INSERT, UPDATE i DELETE, dlatego należy dobierać je świadomie.</p><h2>Analizuj zapytania SQL</h2><p>Instrukcja EXPLAIN pozwala sprawdzić, w jaki sposób MySQL wykonuje dane zapytanie. Można dzięki niej zobaczyć, z których indeksów korzysta baza oraz czy musi analizować dużą liczbę rekordów. Przegląd wolno działających zapytań to dobry punkt wyjścia do rozwiązywania problemów z wydajnością.</p><h2>Dbaj o strukturę bazy danych</h2><p>Wybieraj odpowiednie typy danych, definiuj klucze główne i obce oraz unikaj niepotrzebnego powielania informacji. Dobrze zaprojektowana struktura ułatwia zarządzanie danymi i może pozytywnie wpłynąć na wydajność aplikacji.</p><p>Optymalizacja bazy danych jest procesem ciągłym. Monitoruj działanie aplikacji, mierz czas wykonywania zapytań i wprowadzaj zmiany na podstawie rzeczywistych wyników, a nie przypuszczeń.</p>"
+            "en": "<p>Database optimization is essential for fast and reliable applications. As a database grows, queries may take longer to execute and the application may become less responsive. Fortunately, a few good practices can make a significant difference.</p><h2>Use indexes wisely</h2><p>Indexes help MySQL find records without scanning an entire table. They are particularly useful for columns frequently used in WHERE conditions, JOIN operations and sorting. However, too many indexes can slow down INSERT, UPDATE and DELETE operations, so they should be selected carefully.</p><h2>Analyze your SQL queries</h2><p>The EXPLAIN statement helps you understand how MySQL executes a query. It can show which indexes are used and whether the database needs to examine a large number of rows. Reviewing slow queries is a good starting point when investigating performance problems.</p><h2>Keep your database structure organized</h2><p>Choose appropriate data types, define primary and foreign keys and avoid storing unnecessary duplicate information. A well-designed database structure makes data easier to manage and can improve application performance.</p><p>Database optimization is an ongoing process. Monitor your application, measure query performance and make changes based on real results rather than assumptions.</p><h2>Keep in mind</h2><p>Start optimization with measurements: the slow query log and EXPLAIN help identify queries worth investigating. Choose indexes for real queries, remembering that they speed up reads but add storage and write costs. Select only required columns, paginate results and compare performance before and after each change.</p>",
+            "pl": "<p>Optymalizacja baz danych jest bardzo ważna dla szybkiego i niezawodnego działania aplikacji. Wraz ze wzrostem ilości danych zapytania mogą wykonywać się coraz dłużej, a aplikacja może reagować wolniej. Na szczęście zastosowanie kilku dobrych praktyk potrafi znacząco poprawić wydajność.</p><h2>Rozsądnie korzystaj z indeksów</h2><p>Indeksy pomagają MySQL odnajdywać rekordy bez konieczności przeszukiwania całej tabeli. Są szczególnie przydatne dla kolumn często wykorzystywanych w warunkach WHERE, operacjach JOIN i sortowaniu. Zbyt duża liczba indeksów może jednak spowalniać operacje INSERT, UPDATE i DELETE, dlatego należy dobierać je świadomie.</p><h2>Analizuj zapytania SQL</h2><p>Instrukcja EXPLAIN pozwala sprawdzić, w jaki sposób MySQL wykonuje dane zapytanie. Można dzięki niej zobaczyć, z których indeksów korzysta baza oraz czy musi analizować dużą liczbę rekordów. Przegląd wolno działających zapytań to dobry punkt wyjścia do rozwiązywania problemów z wydajnością.</p><h2>Dbaj o strukturę bazy danych</h2><p>Wybieraj odpowiednie typy danych, definiuj klucze główne i obce oraz unikaj niepotrzebnego powielania informacji. Dobrze zaprojektowana struktura ułatwia zarządzanie danymi i może pozytywnie wpłynąć na wydajność aplikacji.</p><p>Optymalizacja bazy danych jest procesem ciągłym. Monitoruj działanie aplikacji, mierz czas wykonywania zapytań i wprowadzaj zmiany na podstawie rzeczywistych wyników, a nie przypuszczeń.</p><h2>Warto pamiętać</h2><p>Optymalizację rozpocznij od pomiaru: dziennik wolnych zapytań i EXPLAIN pomagają wskazać operacje wymagające uwagi. Indeksy dobieraj do rzeczywistych zapytań, pamiętając, że przyspieszają odczyt, ale zwiększają koszt zapisu i zajmują miejsce. Pobieraj tylko potrzebne kolumny, ograniczaj wyniki paginacją i porównuj czas działania przed oraz po zmianach.</p>"
           }
         },
         {
@@ -435,8 +527,8 @@
             "pl": "Wprowadzenie do zarządzania projektami."
           },
           "content": {
-            "en": "<p>Project management is the process of planning, organizing and coordinating work to achieve a specific goal. It helps teams use their time and resources effectively while keeping activities focused on the expected results.</p><h2>Define the project goals</h2><p>Every project should start with a clear description of what needs to be achieved. Define the expected results, scope and main requirements. Clear goals make it easier to plan activities and evaluate progress.</p><h2>Break work into smaller tasks</h2><p>Large projects can feel difficult to manage. Dividing them into smaller tasks makes the work more predictable and easier to monitor. Assign responsibilities, estimate the time required and identify important deadlines.</p><h2>Communicate and monitor progress</h2><p>Regular communication helps team members understand priorities and identify problems early. Track completed tasks, discuss potential risks and adjust the plan when circumstances change.</p><p>Good project management does not require complicated tools. A clear plan, realistic deadlines and consistent communication are often enough to make a project run more smoothly.</p>",
-            "pl": "<p>Zarządzanie projektami to proces planowania, organizowania i koordynowania pracy w celu osiągnięcia określonego rezultatu. Pomaga zespołom efektywnie wykorzystywać czas i zasoby oraz koncentrować działania na wyznaczonych celach.</p><h2>Określ cele projektu</h2><p>Każdy projekt powinien rozpoczynać się od jasnego określenia tego, co ma zostać osiągnięte. Warto zdefiniować oczekiwane rezultaty, zakres prac i najważniejsze wymagania. Konkretne cele ułatwiają planowanie działań i ocenę postępów.</p><h2>Podziel pracę na mniejsze zadania</h2><p>Duże projekty mogą wydawać się trudne do kontrolowania. Podzielenie ich na mniejsze zadania sprawia, że praca staje się bardziej przewidywalna i łatwiejsza do monitorowania. Przydziel odpowiedzialności, oszacuj potrzebny czas i określ najważniejsze terminy.</p><h2>Komunikuj się i kontroluj postępy</h2><p>Regularna komunikacja pomaga członkom zespołu rozumieć priorytety i odpowiednio wcześnie identyfikować problemy. Monitoruj wykonane zadania, omawiaj potencjalne ryzyka i dostosowuj plan, gdy zmieniają się okoliczności.</p><p>Dobre zarządzanie projektem nie wymaga skomplikowanych narzędzi. Przejrzysty plan, realistyczne terminy i systematyczna komunikacja często wystarczą, aby projekt przebiegał sprawniej.</p>"
+            "en": "<p>Project management is the process of planning, organizing and coordinating work to achieve a specific goal. It helps teams use their time and resources effectively while keeping activities focused on the expected results.</p><h2>Define the project goals</h2><p>Every project should start with a clear description of what needs to be achieved. Define the expected results, scope and main requirements. Clear goals make it easier to plan activities and evaluate progress.</p><h2>Break work into smaller tasks</h2><p>Large projects can feel difficult to manage. Dividing them into smaller tasks makes the work more predictable and easier to monitor. Assign responsibilities, estimate the time required and identify important deadlines.</p><h2>Communicate and monitor progress</h2><p>Regular communication helps team members understand priorities and identify problems early. Track completed tasks, discuss potential risks and adjust the plan when circumstances change.</p><p>Good project management does not require complicated tools. A clear plan, realistic deadlines and consistent communication are often enough to make a project run more smoothly.</p><h2>Keep in mind</h2><p>Agree on scope, roles and decision-making before work gets underway. Break large goals into smaller tasks and review progress and blockers regularly. At the end of each stage, discuss what worked and what should change. These lessons improve future planning and help prevent recurring problems.</p>",
+            "pl": "<p>Zarządzanie projektami to proces planowania, organizowania i koordynowania pracy w celu osiągnięcia określonego rezultatu. Pomaga zespołom efektywnie wykorzystywać czas i zasoby oraz koncentrować działania na wyznaczonych celach.</p><h2>Określ cele projektu</h2><p>Każdy projekt powinien rozpoczynać się od jasnego określenia tego, co ma zostać osiągnięte. Warto zdefiniować oczekiwane rezultaty, zakres prac i najważniejsze wymagania. Konkretne cele ułatwiają planowanie działań i ocenę postępów.</p><h2>Podziel pracę na mniejsze zadania</h2><p>Duże projekty mogą wydawać się trudne do kontrolowania. Podzielenie ich na mniejsze zadania sprawia, że praca staje się bardziej przewidywalna i łatwiejsza do monitorowania. Przydziel odpowiedzialności, oszacuj potrzebny czas i określ najważniejsze terminy.</p><h2>Komunikuj się i kontroluj postępy</h2><p>Regularna komunikacja pomaga członkom zespołu rozumieć priorytety i odpowiednio wcześnie identyfikować problemy. Monitoruj wykonane zadania, omawiaj potencjalne ryzyka i dostosowuj plan, gdy zmieniają się okoliczności.</p><p>Dobre zarządzanie projektem nie wymaga skomplikowanych narzędzi. Przejrzysty plan, realistyczne terminy i systematyczna komunikacja często wystarczą, aby projekt przebiegał sprawniej.</p><h2>Warto pamiętać</h2><p>Ustal zakres, role i sposób podejmowania decyzji, zanim praca nabierze tempa. Rozbij duże cele na mniejsze zadania i regularnie omawiaj postępy oraz przeszkody. Po zakończeniu etapu podsumuj, co się sprawdziło, a co wymaga zmiany. Taka informacja pomaga lepiej planować kolejne działania i ogranicza powtarzanie tych samych problemów.</p>"
           }
         },
         {
@@ -444,7 +536,9 @@
           "key": "improve-english-vocabulary",
           "published": true,
           "category": "language_learning",
-          "tags": ["tutorials"],
+          "tags": [
+            "tutorials"
+          ],
           "title": {
             "en": "How to Improve English Vocabulary",
             "pl": "Jak rozwijać angielskie słownictwo"
@@ -466,8 +560,8 @@
             "pl": "Praktyczne porady dotyczące nauki angielskiego słownictwa."
           },
           "content": {
-            "en": "<p>Building a strong English vocabulary takes time and regular practice. Learning individual words from a list can be useful, but it is usually easier to remember new vocabulary when you see it in context and use it in everyday situations.</p><h2>Learn words in context</h2><p>Instead of memorizing isolated words, try learning complete phrases and example sentences. This helps you understand how a word is used and which other words commonly appear with it. Reading articles, books and short stories is a great way to discover vocabulary naturally.</p><h2>Review new vocabulary regularly</h2><p>Repetition is important for long-term memory. Keep a notebook or use a vocabulary application to collect new words. Review them regularly and return to older material so that you do not forget what you have already learned.</p><h2>Use new words actively</h2><p>Try writing short sentences, keeping a journal or describing your day in English. Speaking practice is also important because it helps you recall words more quickly during real conversations.</p><p>Set a realistic daily goal, for example learning five new words and reviewing previously learned vocabulary. Small, consistent steps can lead to significant progress over time.</p>",
-            "pl": "<p>Rozwijanie angielskiego słownictwa wymaga czasu i regularnej praktyki. Nauka pojedynczych słów z listy może być przydatna, ale zazwyczaj łatwiej zapamiętać nowe wyrażenia, gdy poznajemy je w kontekście i wykorzystujemy w codziennych sytuacjach.</p><h2>Ucz się słów w kontekście</h2><p>Zamiast zapamiętywać wyłącznie pojedyncze słowa, spróbuj uczyć się całych zwrotów i przykładowych zdań. Dzięki temu lepiej zrozumiesz, w jaki sposób używa się danego wyrazu i jakie inne słowa często występują razem z nim. Czytanie artykułów, książek i krótkich opowiadań to dobry sposób na naturalne poznawanie nowego słownictwa.</p><h2>Regularnie powtarzaj materiał</h2><p>Powtórki mają duże znaczenie dla trwałego zapamiętywania. Prowadź zeszyt ze słówkami albo korzystaj z aplikacji do nauki języków. Wracaj do zapisanych wyrażeń i regularnie powtarzaj również starszy materiał, aby nie zapominać wcześniej poznanych słów.</p><h2>Aktywnie wykorzystuj nowe słownictwo</h2><p>Staraj się układać krótkie zdania, prowadzić dziennik lub opisywać swój dzień po angielsku. Ważne są również ćwiczenia mówienia, ponieważ pomagają szybciej przypominać sobie słowa podczas prawdziwych rozmów.</p><p>Ustal realistyczny cel na każdy dzień, na przykład naukę pięciu nowych słów i powtórzenie wcześniej poznanego słownictwa. Małe, systematyczne kroki mogą z czasem przynieść bardzo dobre rezultaty.</p>"
+            "en": "<p>Building a strong English vocabulary takes time and regular practice. Learning individual words from a list can be useful, but it is usually easier to remember new vocabulary when you see it in context and use it in everyday situations.</p><h2>Learn words in context</h2><p>Instead of memorizing isolated words, try learning complete phrases and example sentences. This helps you understand how a word is used and which other words commonly appear with it. Reading articles, books and short stories is a great way to discover vocabulary naturally.</p><h2>Review new vocabulary regularly</h2><p>Repetition is important for long-term memory. Keep a notebook or use a vocabulary application to collect new words. Review them regularly and return to older material so that you do not forget what you have already learned.</p><h2>Use new words actively</h2><p>Try writing short sentences, keeping a journal or describing your day in English. Speaking practice is also important because it helps you recall words more quickly during real conversations.</p><p>Set a realistic daily goal, for example learning five new words and reviewing previously learned vocabulary. Small, consistent steps can lead to significant progress over time.</p><h2>Keep in mind</h2><p>Choose words and phrases that are useful for your conversations, work or interests. Record context, pronunciation and your own example, then review the notes at intervals. Flashcards can support revision, but try to recall meaning before revealing it. New vocabulary sticks when you use it in speech and writing.</p>",
+            "pl": "<p>Rozwijanie angielskiego słownictwa wymaga czasu i regularnej praktyki. Nauka pojedynczych słów z listy może być przydatna, ale zazwyczaj łatwiej zapamiętać nowe wyrażenia, gdy poznajemy je w kontekście i wykorzystujemy w codziennych sytuacjach.</p><h2>Ucz się słów w kontekście</h2><p>Zamiast zapamiętywać wyłącznie pojedyncze słowa, spróbuj uczyć się całych zwrotów i przykładowych zdań. Dzięki temu lepiej zrozumiesz, w jaki sposób używa się danego wyrazu i jakie inne słowa często występują razem z nim. Czytanie artykułów, książek i krótkich opowiadań to dobry sposób na naturalne poznawanie nowego słownictwa.</p><h2>Regularnie powtarzaj materiał</h2><p>Powtórki mają duże znaczenie dla trwałego zapamiętywania. Prowadź zeszyt ze słówkami albo korzystaj z aplikacji do nauki języków. Wracaj do zapisanych wyrażeń i regularnie powtarzaj również starszy materiał, aby nie zapominać wcześniej poznanych słów.</p><h2>Aktywnie wykorzystuj nowe słownictwo</h2><p>Staraj się układać krótkie zdania, prowadzić dziennik lub opisywać swój dzień po angielsku. Ważne są również ćwiczenia mówienia, ponieważ pomagają szybciej przypominać sobie słowa podczas prawdziwych rozmów.</p><p>Ustal realistyczny cel na każdy dzień, na przykład naukę pięciu nowych słów i powtórzenie wcześniej poznanego słownictwa. Małe, systematyczne kroki mogą z czasem przynieść bardzo dobre rezultaty.</p><h2>Warto pamiętać</h2><p>Wybieraj słowa i wyrażenia, które przydadzą Ci się w rozmowach, pracy lub zainteresowaniach. Zapisuj kontekst, wymowę i własny przykład, a potem wracaj do notatek w odstępach czasu. Fiszki mogą wspierać powtórki, ale staraj się samodzielnie przypomnieć sobie znaczenie. Nowe słownictwo utrwala się najlepiej, gdy wykorzystujesz je w wypowiedziach i tekstach.</p>"
           }
         },
         {
@@ -540,166 +634,166 @@
           },
           "images": [
             {
-                "name": "img1.jpg",
-                "file": "rs/demo_data/img/gallery/img1.jpg",
-                "alt": {
+              "name": "img1.jpg",
+              "file": "rs/demo_data/img/gallery/img1.jpg",
+              "alt": {
                 "en": "Poland landscape 1",
                 "pl": "Krajobraz Polski 1"
-                }
+              }
             },
             {
-                "name": "img2.jpg",
-                "file": "rs/demo_data/img/gallery/img2.jpg",
-                "alt": {
+              "name": "img2.jpg",
+              "file": "rs/demo_data/img/gallery/img2.jpg",
+              "alt": {
                 "en": "Poland landscape 2",
                 "pl": "Krajobraz Polski 2"
-                }
+              }
             },
             {
-                "name": "img3.jpg",
-                "file": "rs/demo_data/img/gallery/img3.jpg",
-                "alt": {
+              "name": "img3.jpg",
+              "file": "rs/demo_data/img/gallery/img3.jpg",
+              "alt": {
                 "en": "Poland landscape 3",
                 "pl": "Krajobraz Polski 3"
-                }
+              }
             },
             {
-                "name": "img4.jpg",
-                "file": "rs/demo_data/img/gallery/img4.jpg",
-                "alt": {
+              "name": "img4.jpg",
+              "file": "rs/demo_data/img/gallery/img4.jpg",
+              "alt": {
                 "en": "Poland landscape 4",
                 "pl": "Krajobraz Polski 4"
-                }
+              }
             },
             {
-                "name": "imgb1.jpg",
-                "file": "rs/demo_data/img/gallery/imgb1.jpg",
-                "alt": {
+              "name": "imgb1.jpg",
+              "file": "rs/demo_data/img/gallery/imgb1.jpg",
+              "alt": {
                 "en": "Poland photo 5",
                 "pl": "Zdjęcie z Polski 5"
-                }
+              }
             },
             {
-                "name": "imgb2.jpg",
-                "file": "rs/demo_data/img/gallery/imgb2.jpg",
-                "alt": {
+              "name": "imgb2.jpg",
+              "file": "rs/demo_data/img/gallery/imgb2.jpg",
+              "alt": {
                 "en": "Poland photo 6",
                 "pl": "Zdjęcie z Polski 6"
-                }
+              }
             },
             {
-                "name": "imgb3.jpg",
-                "file": "rs/demo_data/img/gallery/imgb3.jpg",
-                "alt": {
+              "name": "imgb3.jpg",
+              "file": "rs/demo_data/img/gallery/imgb3.jpg",
+              "alt": {
                 "en": "Poland photo 7",
                 "pl": "Zdjęcie z Polski 7"
-                }
+              }
             },
             {
-                "name": "imgb4.jpg",
-                "file": "rs/demo_data/img/gallery/imgb4.jpg",
-                "alt": {
+              "name": "imgb4.jpg",
+              "file": "rs/demo_data/img/gallery/imgb4.jpg",
+              "alt": {
                 "en": "Poland photo 8",
                 "pl": "Zdjęcie z Polski 8"
-                }
+              }
             },
             {
-                "name": "imgc1.jpg",
-                "file": "rs/demo_data/img/gallery/imgc1.jpg",
-                "alt": {
+              "name": "imgc1.jpg",
+              "file": "rs/demo_data/img/gallery/imgc1.jpg",
+              "alt": {
                 "en": "Poland photo 9",
                 "pl": "Zdjęcie z Polski 9"
-                }
+              }
             },
             {
-                "name": "imgc2.jpg",
-                "file": "rs/demo_data/img/gallery/imgc2.jpg",
-                "alt": {
+              "name": "imgc2.jpg",
+              "file": "rs/demo_data/img/gallery/imgc2.jpg",
+              "alt": {
                 "en": "Poland photo 10",
                 "pl": "Zdjęcie z Polski 10"
-                }
+              }
             },
             {
-                "name": "imgc3.jpg",
-                "file": "rs/demo_data/img/gallery/imgc3.jpg",
-                "alt": {
+              "name": "imgc3.jpg",
+              "file": "rs/demo_data/img/gallery/imgc3.jpg",
+              "alt": {
                 "en": "Poland photo 11",
                 "pl": "Zdjęcie z Polski 11"
-                }
+              }
             },
             {
-                "name": "imgc4.jpg",
-                "file": "rs/demo_data/img/gallery/imgc4.jpg",
-                "alt": {
+              "name": "imgc4.jpg",
+              "file": "rs/demo_data/img/gallery/imgc4.jpg",
+              "alt": {
                 "en": "Poland photo 12",
                 "pl": "Zdjęcie z Polski 12"
-                }
+              }
             },
             {
-                "name": "imgc5.jpg",
-                "file": "rs/demo_data/img/gallery/imgc5.jpg",
-                "alt": {
+              "name": "imgc5.jpg",
+              "file": "rs/demo_data/img/gallery/imgc5.jpg",
+              "alt": {
                 "en": "Poland photo 13",
                 "pl": "Zdjęcie z Polski 13"
-                }
+              }
             },
             {
-                "name": "imgc6.jpg",
-                "file": "rs/demo_data/img/gallery/imgc6.jpg",
-                "alt": {
+              "name": "imgc6.jpg",
+              "file": "rs/demo_data/img/gallery/imgc6.jpg",
+              "alt": {
                 "en": "Poland photo 14",
                 "pl": "Zdjęcie z Polski 14"
-                }
+              }
             },
             {
-                "name": "imgc7.jpg",
-                "file": "rs/demo_data/img/gallery/imgc7.jpg",
-                "alt": {
+              "name": "imgc7.jpg",
+              "file": "rs/demo_data/img/gallery/imgc7.jpg",
+              "alt": {
                 "en": "Poland photo 15",
                 "pl": "Zdjęcie z Polski 15"
-                }
+              }
             },
             {
-                "name": "imgc8.jpg",
-                "file": "rs/demo_data/img/gallery/imgc8.jpg",
-                "alt": {
+              "name": "imgc8.jpg",
+              "file": "rs/demo_data/img/gallery/imgc8.jpg",
+              "alt": {
                 "en": "Poland photo 16",
                 "pl": "Zdjęcie z Polski 16"
-                }
+              }
             },
             {
-                "name": "imgc9.jpg",
-                "file": "rs/demo_data/img/gallery/imgc9.jpg",
-                "alt": {
+              "name": "imgc9.jpg",
+              "file": "rs/demo_data/img/gallery/imgc9.jpg",
+              "alt": {
                 "en": "Poland photo 17",
                 "pl": "Zdjęcie z Polski 17"
-                }
+              }
             },
             {
-                "name": "imgc10.jpg",
-                "file": "rs/demo_data/img/gallery/imgc10.jpg",
-                "alt": {
+              "name": "imgc10.jpg",
+              "file": "rs/demo_data/img/gallery/imgc10.jpg",
+              "alt": {
                 "en": "Poland photo 18",
                 "pl": "Zdjęcie z Polski 18"
-                }
+              }
             },
             {
-                "name": "imgc11.jpg",
-                "file": "rs/demo_data/img/gallery/imgc11.jpg",
-                "alt": {
+              "name": "imgc11.jpg",
+              "file": "rs/demo_data/img/gallery/imgc11.jpg",
+              "alt": {
                 "en": "Poland photo 19",
                 "pl": "Zdjęcie z Polski 19"
-                }
+              }
             },
             {
-                "name": "imgc12.jpg",
-                "file": "rs/demo_data/img/gallery/imgc12.jpg",
-                "alt": {
+              "name": "imgc12.jpg",
+              "file": "rs/demo_data/img/gallery/imgc12.jpg",
+              "alt": {
                 "en": "Poland photo 20",
                 "pl": "Zdjęcie z Polski 20"
-                }
+              }
             }
-        ]
+          ]
         },
         {
           "type": "gallery",
@@ -730,22 +824,22 @@
             "pl": "<p>Zdjęcia z moich podróży po Grecji.</p>"
           },
           "images": [
-                {
-                    "name": "imggreece1.jpg",
-                    "file": "rs/demo_data/img/gallery/greece/imggreece1.jpg",
-                    "alt": {
-                    "en": "Greece landscape 1",
-                    "pl": "Krajobraz Grecji 1"
-                    }
-                },
-                {
-                    "name": "imggreece2.jpg",
-                    "file": "rs/demo_data/img/gallery/greece/imggreece2.jpg",
-                    "alt": {
-                    "en": "Greece landscape 2",
-                    "pl": "Krajobraz Grecji 2"
-                    }
-                }
+            {
+              "name": "imggreece1.jpg",
+              "file": "rs/demo_data/img/gallery/greece/imggreece1.jpg",
+              "alt": {
+                "en": "Greece landscape 1",
+                "pl": "Krajobraz Grecji 1"
+              }
+            },
+            {
+              "name": "imggreece2.jpg",
+              "file": "rs/demo_data/img/gallery/greece/imggreece2.jpg",
+              "alt": {
+                "en": "Greece landscape 2",
+                "pl": "Krajobraz Grecji 2"
+              }
+            }
           ]
         }
       ]

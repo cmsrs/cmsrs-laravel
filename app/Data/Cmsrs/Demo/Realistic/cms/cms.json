@@ -86,8 +86,8 @@
       "type": "menu",
       "key": "about",
       "name": {
-        "en": "About",
-        "pl": "O mnie"
+        "en": "Cmsrs",
+        "pl": "Cmsrs"
       },
       "pages": [
         {
@@ -108,7 +108,7 @@
           },
           "url_slug": {
             "en": "about",
-            "pl": "o-mnie"
+            "pl": "o-projekcie"
           },
           "description": {
             "en": "Learn more about me and my work.",
@@ -939,8 +939,8 @@
             "pl": "Skontaktuj się ze mną"
           },
           "url_slug": {
-            "en": "contact",
-            "pl": "kontakt"
+            "en": "get-in-touch",
+            "pl": "napisz-do-nas"
           },
           "description": {
             "en": "Contact information.",

@@ -9,8 +9,8 @@ php artisan migrate:fresh
 php artisan db:seed
 
 #without demo data - start (comment  this line)
-#php artisan cmsrs:load-demo-data
-php artisan cmsrs:load-demo-data simple
+php artisan cmsrs:load-demo-data
+#php artisan cmsrs:load-demo-data simple
 #without demo data - stop
 
 php artisan cache:clear

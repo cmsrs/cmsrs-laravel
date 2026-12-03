@@ -17,7 +17,7 @@ class SiteMapService
     ) {}
 
     /**
-     * we dot put login and rwgister pages in sitemap, because they are not indexed by search engines - they have got 302 status
+     * we dont put login and rwgister pages in sitemap, because they are not indexed by search engines - they have got 302 status
      *
      * @return list<string>
      */

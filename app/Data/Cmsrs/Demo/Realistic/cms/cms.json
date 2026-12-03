@@ -536,9 +536,7 @@
           "key": "improve-english-vocabulary",
           "published": true,
           "category": "language_learning",
-          "tags": [
-            "tutorials"
-          ],
+          "tags": ["tutorials"],
           "title": {
             "en": "How to Improve English Vocabulary",
             "pl": "Jak rozwijać angielskie słownictwo"

@@ -527,8 +527,8 @@
             "pl": "Zdjęcia z Polski"
           },
           "url_slug": {
-            "en": "gallery/poland",
-            "pl": "galeria/polska"
+            "en": "poland",
+            "pl": "polska"
           },
           "description": {
             "en": "Photos from Poland.",
@@ -718,8 +718,8 @@
             "pl": "Zdjęcia z Grecji"
           },
           "url_slug": {
-            "en": "gallery/greece",
-            "pl": "galeria/grecja"
+            "en": "greece",
+            "pl": "grecja"
           },
           "description": {
             "en": "Photos from Greece.",
@@ -775,8 +775,8 @@
             "pl": "Książki"
           },
           "url_slug": {
-            "en": "shop/books",
-            "pl": "sklep/ksiazki"
+            "en": "books",
+            "pl": "ksiazki"
           },
           "description": {
             "en": "Browse our books.",
@@ -800,8 +800,8 @@
                 "pl": "Książki informatyczne"
               },
               "url_slug": {
-                "en": "shop/books/it-books",
-                "pl": "sklep/ksiazki/ksiazki-it"
+                "en": "it-books",
+                "pl": "ksiazki-it"
               },
               "description": {
                 "en": "Books about programming and IT.",
@@ -825,8 +825,8 @@
                 "pl": "Materiały edukacyjne"
               },
               "url_slug": {
-                "en": "shop/books/education",
-                "pl": "sklep/ksiazki/edukacja"
+                "en": "education",
+                "pl": "edukacja"
               },
               "description": {
                 "en": "Educational books and materials.",
@@ -852,8 +852,8 @@
             "pl": "Produkty cyfrowe"
           },
           "url_slug": {
-            "en": "shop/digital-products",
-            "pl": "sklep/produkty-cyfrowe"
+            "en": "digital-products",
+            "pl": "produkty-cyfrowe"
           },
           "description": {
             "en": "Digital products available in our shop.",
@@ -877,8 +877,8 @@
                 "pl": "E-booki"
               },
               "url_slug": {
-                "en": "shop/digital-products/e-books",
-                "pl": "sklep/produkty-cyfrowe/e-booki"
+                "en": "e-books",
+                "pl": "e-booki"
               },
               "description": {
                 "en": "Browse our e-books.",
@@ -902,8 +902,8 @@
                 "pl": "Materiały PDF"
               },
               "url_slug": {
-                "en": "shop/digital-products/pdf-materials",
-                "pl": "sklep/produkty-cyfrowe/materialy-pdf"
+                "en": "pdf-materials",
+                "pl": "materialy-pdf"
               },
               "description": {
                 "en": "Downloadable PDF materials.",

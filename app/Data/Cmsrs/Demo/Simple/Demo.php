@@ -170,7 +170,7 @@ class Demo implements DemoDataInterface
                 ],
 
                 'product10' => [
-                    ['name' => 'eng5.jpg', 'data' => $this->getTestPhoto('books/php_01.jpg'), 'alt' => ['en' => 'php5 frameworks', 'pl' => 'php5 frameworks']],
+                    ['name' => 'php_03.jpg', 'data' => $this->getTestPhoto('books/php_03.jpg'), 'alt' => ['en' => 'php5 frameworks', 'pl' => 'php5 frameworks']],
                 ],
 
                 'product11' => [

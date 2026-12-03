@@ -192,7 +192,23 @@ class ProductDataService
      */
     private function getDataProductsWithImagesByPage(int $pageId): Collection
     {
-        return Product::with(['translates', 'contents'])->where('page_id', $pageId)->orderBy('id', 'asc')->where('published', '=', 1)->get(); // ->toArray();
+        $pageIds = [$pageId];
+
+        $pageType = Page::query()->whereKey($pageId)->value('type');
+        if ($pageType === 'shop') {
+            $childPageIds = Page::query()
+                ->where('page_id', $pageId)
+                ->where('type', 'shop')
+                ->pluck('id')
+                ->all();
+
+            $pageIds = array_merge($pageIds, $childPageIds);
+        }
+
+        return Product::with(['translates', 'contents'])
+            ->whereIn('page_id', $pageIds)
+            ->orderBy('id', 'asc')->where('published', '=', 1)
+            ->get(); // ->toArray();
     }
 
     /**

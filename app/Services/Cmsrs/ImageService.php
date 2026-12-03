@@ -205,7 +205,7 @@ class ImageService
     }
 
     /**
-     * @param  array<int, array{ name: string, data: string, alt?: array<string, string> }>  $images
+     * @param  array<int, array{ name: string, data: string, alt?: array<string, string>, file?: string }>  $images
      * @return array<int, string>
      */
     private function sanitizeNameImages(array $images): array
@@ -236,7 +236,7 @@ class ImageService
     }
 
     /**
-     * @param  array<int, array{ name: string, data: string, alt?: array<string, string> }>  $images
+     * @param  array<int, array{ name: string, data: string, alt?: array<string, string>, file?: string }>  $images
      * @return array<int, Image>
      */
     public function createImages(array $images, string $type, int $refId, bool $cli = false): array

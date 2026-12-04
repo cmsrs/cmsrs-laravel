@@ -156,7 +156,7 @@
       "images": [
         {
           "name": "s1.png",
-          "file": "rs/demo_data/img/clothes/sox.jpg",
+          "file": "rs/demo_data/img/books/php_01.jpg",
           "alt": {
             "en": "slider1",
             "pl": "pl_slider1"
@@ -191,8 +191,8 @@
             "pl": "O cmsRS"
           },
           "short_title": {
-            "en": "about",
-            "pl": "o-projekcie"
+            "en": "About",
+            "pl": "O-projekcie"
           },
           "h1": {
             "en": "About cmsRS",

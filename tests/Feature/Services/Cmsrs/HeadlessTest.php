@@ -188,6 +188,71 @@ class HeadlessTest extends Base
         $this->assertEquals(self::STR_DESC_IMG1, $data->data->products[0]->images[0]->alt);
     }
 
+    public function test_shop_page_returns_its_and_direct_child_products_without_changing_child_counts()
+    {
+        $lang = 'en';
+        $pageService = app(PageService::class);
+        $productService = app(ProductService::class);
+
+        $createShopPage = static function (string $name, ?int $parentId = null) use ($pageService) {
+            return $pageService->wrapCreate([
+                'title' => ['en' => $name.' title'],
+                'url_slug' => ['en' => $name.'-title'],
+                'short_title' => ['en' => $name],
+                'published' => 1,
+                'type' => 'shop',
+                'page_id' => $parentId,
+                'content' => ['en' => $name.' content'],
+                'description' => ['en' => $name.' description'],
+            ]);
+        };
+
+        $parent = $createShopPage('shop-parent');
+        $child1 = $createShopPage('shop-child1', $parent->id);
+        $child2 = $createShopPage('shop-child2', $parent->id);
+
+        $createProducts = static function (string $prefix, int $count, int $pageId) use ($productService): void {
+            for ($i = 1; $i <= $count; $i++) {
+                $productService->wrapCreate([
+                    'product_name' => ['en' => $prefix.' product '.$i],
+                    'sku' => $prefix.'-'.$i,
+                    'price' => 100 * $i,
+                    'published' => 1,
+                    'product_description' => ['en' => $prefix.' description '.$i],
+                    'page_id' => $pageId,
+                ]);
+            }
+        };
+
+        $createProducts('parent', 1, $parent->id);
+        $createProducts('child1', 2, $child1->id);
+        $createProducts('child2', 3, $child2->id);
+
+        $parentData = $this->get('api/headless/page/'.$parent->id.'/'.$lang)->getData();
+        $child1Data = $this->get('api/headless/page/'.$child1->id.'/'.$lang)->getData();
+        $child2Data = $this->get('api/headless/page/'.$child2->id.'/'.$lang)->getData();
+
+        $this->assertTrue($parentData->success);
+        $this->assertTrue($child1Data->success);
+        $this->assertTrue($child2Data->success);
+
+        // Parent returns its own product plus products from both direct children: 1 + 2 + 3 = 6.
+        $this->assertCount(6, $parentData->data->products);
+        $this->assertCount(2, $child1Data->data->products);
+        $this->assertCount(3, $child2Data->data->products);
+
+        $parentProductPageIds = array_count_values(array_map(
+            static fn (object $product): int => $product->page_id,
+            $parentData->data->products,
+        ));
+
+        $this->assertSame([
+            $parent->id => 1,
+            $child1->id => 2,
+            $child2->id => 3,
+        ], $parentProductPageIds);
+    }
+
     public function test_it_will_get_one_page_by_lang_without_auth_service()
     {
         $testData =

@@ -128,9 +128,10 @@ class CheckoutService
 
         foreach ($baskets as $basket) {
             // $product = Product::with(['translates'])->where('id', $basket['product_id'])->first(); //i don't want sql in foreach
-            if (empty($product = $products[$basket['product_id']])) {
+            if (empty($products[$basket['product_id']])) {
                 throw new \Exception("can't find product id =".$basket['product_id']);
             }
+            $product = $products[$basket['product_id']];
             $productName = $this->productService->getDefaultProductName($product->translates, $lang);
             $out[$j]['qty'] = $basket->qty;
 

@@ -155,19 +155,19 @@
       },
       "images": [
         {
-          "name": "s1.png",
-          "file": "rs/demo_data/img/books/php_01.jpg",
-          "alt": {
-            "en": "slider1",
-            "pl": "pl_slider1"
-          }
-        },
-        {
-          "name": "s3.png",
+          "name": "java_01.jpg",
           "file": "rs/demo_data/img/books/java_01.jpg",
           "alt": {
-            "en": "slider2",
-            "pl": "pl_slider2"
+            "en": "Software development news and articles.",
+            "pl": "Aktualności i artykuły dotyczące tworzenia oprogramowania."
+          }
+        },        
+        {
+          "name": "php_01.jpg",
+          "file": "rs/demo_data/img/books/php_01.jpg",
+          "alt": {
+            "en": "PHP development news and articles.",
+            "pl": "Aktualności i artykuły dotyczące programowania w PHP."
           }
         }
       ]

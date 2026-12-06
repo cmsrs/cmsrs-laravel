@@ -19,6 +19,44 @@ use Illuminate\Console\Command;
 class LoadDemoDataCommand extends Command
 {
     /**
+     * @var list<array{name: string, email: string}>
+     */
+    private const DEMO_CLIENTS = [
+        ['name' => 'Anna Nowak', 'email' => 'anna.nowak@example.com'],
+        ['name' => 'Piotr Kowalski', 'email' => 'piotr.kowalski@example.com'],
+        ['name' => 'Katarzyna Wisniewska', 'email' => 'katarzyna.wisniewska@example.com'],
+        ['name' => 'Michal Wojcik', 'email' => 'michal.wojcik@example.com'],
+        ['name' => 'Agnieszka Kaminska', 'email' => 'agnieszka.kaminska@example.com'],
+        ['name' => 'Tomasz Lewandowski', 'email' => 'tomasz.lewandowski@example.com'],
+        ['name' => 'Malgorzata Zielinska', 'email' => 'malgorzata.zielinska@example.com'],
+        ['name' => 'Pawel Szymanski', 'email' => 'pawel.szymanski@example.com'],
+        ['name' => 'Joanna Woźniak', 'email' => 'joanna.wozniak@example.com'],
+        ['name' => 'Marcin Dabrowski', 'email' => 'marcin.dabrowski@example.com'],
+        ['name' => 'Aleksandra Kozlowska', 'email' => 'aleksandra.kozlowska@example.com'],
+        ['name' => 'Jakub Jankowski', 'email' => 'jakub.jankowski@example.com'],
+        ['name' => 'Natalia Mazur', 'email' => 'natalia.mazur@example.com'],
+        ['name' => 'Lukasz Krawczyk', 'email' => 'lukasz.krawczyk@example.com'],
+        ['name' => 'Ewa Piotrowska', 'email' => 'ewa.piotrowska@example.com'],
+        ['name' => 'Krzysztof Grabowski', 'email' => 'krzysztof.grabowski@example.com'],
+        ['name' => 'Magdalena Pawlowska', 'email' => 'magdalena.pawlowska@example.com'],
+        ['name' => 'Adam Michalski', 'email' => 'adam.michalski@example.com'],
+        ['name' => 'Monika Król', 'email' => 'monika.krol@example.com'],
+        ['name' => 'Paweł Wieczorek', 'email' => 'pawel.wieczorek@example.com'],
+        ['name' => 'Karolina Jablonska', 'email' => 'karolina.jablonska@example.com'],
+        ['name' => 'Dawid Wrobel', 'email' => 'dawid.wrobel@example.com'],
+        ['name' => 'Barbara Nowicka', 'email' => 'barbara.nowicka@example.com'],
+        ['name' => 'Mateusz Majewski', 'email' => 'mateusz.majewski@example.com'],
+        ['name' => 'Julia Olszewska', 'email' => 'julia.olszewska@example.com'],
+        ['name' => 'Rafal Stepien', 'email' => 'rafal.stepien@example.com'],
+        ['name' => 'Marta Malinowska', 'email' => 'marta.malinowska@example.com'],
+        ['name' => 'Szymon Adamczyk', 'email' => 'szymon.adamczyk@example.com'],
+        ['name' => 'Weronika Dudek', 'email' => 'weronika.dudek@example.com'],
+        ['name' => 'Grzegorz Zajac', 'email' => 'grzegorz.zajac@example.com'],
+        ['name' => 'Iwona Wieczorek', 'email' => 'iwona.wieczorek@example.com'],
+        ['name' => 'Filip Pawlak', 'email' => 'filip.pawlak@example.com'],
+    ];
+
+    /**
      * The name and signature of the console command.
      *
      * @var string
@@ -44,11 +82,10 @@ class LoadDemoDataCommand extends Command
 
     private function wrapSaveUser(int $i): int
     {
-        $name = 'client'.$i;
-        $emailClient = $name.'@cmsrs.pl';
+        $client = self::DEMO_CLIENTS[$i - 1];
         $user = new User([
-            'name' => $name,
-            'email' => $emailClient,
+            'name' => $client['name'],
+            'email' => $client['email'],
             'role' => User::$role_dict['client'],
         ]);
         $user->password = 'cmsrs456';
@@ -75,8 +112,8 @@ class LoadDemoDataCommand extends Command
             exit('product id not occur');
         }
 
-        $name = 'client'.$i;
-        $emailClient = $name.'@cmsrs.pl';
+        $client = self::DEMO_CLIENTS[$i - 1];
+        [$firstName, $lastName] = explode(' ', $client['name'], 2);
 
         $data =
 
@@ -102,9 +139,9 @@ class LoadDemoDataCommand extends Command
 
             ],
             'lang' => 'en',
-            'email' => $emailClient,
-            'first_name' => $name,
-            'last_name' => 'Kowalski',
+            'email' => $client['email'],
+            'first_name' => $firstName,
+            'last_name' => $lastName,
             'address' => "ul. Kolejowa $i m 2",
             'country' => 'Polska',
             'city' => 'Warszawa',
@@ -185,7 +222,7 @@ class LoadDemoDataCommand extends Command
         /* ---checkout--------- */
         /* --------------------- */
 
-        $numberOfFakeUsers = 32;
+        $numberOfFakeUsers = count(self::DEMO_CLIENTS);
         for ($i = 1; $i <= $numberOfFakeUsers; $i++) {
             $userId = $this->wrapSaveUser($i);
             if (empty($userId)) {

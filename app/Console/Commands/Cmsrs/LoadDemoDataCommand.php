@@ -57,6 +57,44 @@ class LoadDemoDataCommand extends Command
     ];
 
     /**
+     * @var list<array{email: string, message: string}>
+     */
+    private const DEMO_CONTACTS = [
+        ['email' => 'oliver.bennett@example.com', 'message' => 'Could you tell me when the blue wool sweater will be back in stock?'],
+        ['email' => 'sophie.turner@example.com', 'message' => 'I placed an order yesterday but have not received a confirmation email. Could you check it for me?'],
+        ['email' => 'jack.morris@example.com', 'message' => 'Do you offer gift wrapping for online orders?'],
+        ['email' => 'emily.parker@example.com', 'message' => 'I would like to know how long delivery usually takes to Bristol.'],
+        ['email' => 'harry.collins@example.com', 'message' => 'Can I change the delivery address after placing an order?'],
+        ['email' => 'amelia.reed@example.com', 'message' => 'The size guide is not loading on the product page. Is there another way to view it?'],
+        ['email' => 'george.bailey@example.com', 'message' => 'I received the wrong color. Please let me know how to arrange an exchange.'],
+        ['email' => 'isla.cook@example.com', 'message' => 'Do you have more photos of the oak desk from the side?'],
+        ['email' => 'charlie.hughes@example.com', 'message' => 'Is the ceramic mug safe to use in a dishwasher?'],
+        ['email' => 'grace.ward@example.com', 'message' => 'I cannot apply my discount code at checkout. Could you help?'],
+        ['email' => 'thomas.brooks@example.com', 'message' => 'Please send me a VAT invoice for my recent purchase.'],
+        ['email' => 'lily.gray@example.com', 'message' => 'Can I return an item that was bought as a gift?'],
+        ['email' => 'oscar.wood@example.com', 'message' => 'The tracking link says my parcel was delivered, but I cannot find it.'],
+        ['email' => 'ella.hill@example.com', 'message' => 'Are the cotton towels available in a larger bath sheet size?'],
+        ['email' => 'noah.green@example.com', 'message' => 'I would like to cancel my order if it has not shipped yet.'],
+        ['email' => 'freya.adams@example.com', 'message' => 'Could you confirm whether this lamp includes a light bulb?'],
+        ['email' => 'archie.nelson@example.com', 'message' => 'The package arrived with damaged corners. What is the best way to report this?'],
+        ['email' => 'ivy.carter@example.com', 'message' => 'Do you ship to Ireland, and are there any extra delivery charges?'],
+        ['email' => 'theo.mitchell@example.com', 'message' => 'I forgot my account password and the reset email has not arrived.'],
+        ['email' => 'poppy.roberts@example.com', 'message' => 'Could you recommend a cleaning product for the leather bag?'],
+        ['email' => 'alfie.phillips@example.com', 'message' => 'Will the current sale prices be available through the weekend?'],
+        ['email' => 'ruby.evans@example.com', 'message' => 'I entered the wrong email address on my order. Can it be updated?'],
+        ['email' => 'freddie.edwards@example.com', 'message' => 'The checkout page keeps refreshing when I select card payment.'],
+        ['email' => 'daisy.bell@example.com', 'message' => 'Are replacement lids available for the glass storage jars?'],
+        ['email' => 'arthur.cooper@example.com', 'message' => 'Can two orders placed today be shipped together?'],
+        ['email' => 'florence.richardson@example.com', 'message' => 'Please let me know the dimensions of the small wall mirror.'],
+        ['email' => 'henry.cox@example.com', 'message' => 'My refund has not appeared on my card yet. Could you check its status?'],
+        ['email' => 'evie.howard@example.com', 'message' => 'Is the linen tablecloth available in a darker shade of green?'],
+        ['email' => 'archie.ward@example.com', 'message' => 'I am having trouble creating an account on your website.'],
+        ['email' => 'mila.taylor@example.com', 'message' => 'Could you tell me if the backpack has a padded laptop compartment?'],
+        ['email' => 'sebastian.lee@example.com', 'message' => 'The parcel arrived a day later than expected. Can the delivery fee be refunded?'],
+        ['email' => 'chloe.walker@example.com', 'message' => 'I would like to update my newsletter preferences.'],
+    ];
+
+    /**
      * The name and signature of the console command.
      *
      * @var string
@@ -208,8 +246,8 @@ class LoadDemoDataCommand extends Command
         /* --------------------- */
         /* --- contacts -------- */
         /* --------------------- */
-        for ($ii = 1; $ii <= 32; $ii++) {
-            (new ContactService)->wrapCreate(['email' => "tt$ii@cmsrs.pl", 'message' => "test contact message$ii"]);
+        foreach (self::DEMO_CONTACTS as $contact) {
+            (new ContactService)->wrapCreate($contact);
         }
 
         /* --------------------- */

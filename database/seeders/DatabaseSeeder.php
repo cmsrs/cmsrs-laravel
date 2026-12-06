@@ -29,10 +29,12 @@ class DatabaseSeeder extends Seeder
         $emailClient = config('cmsrs.client.email');  // env('CLIENT_EMAIL', 'client@cmsrs.pl');
         $passClient = config('cmsrs.client.password'); // env('CLIENT_PASS', 'cmsrs456');
         DB::table('users')->insert([
-            'name' => 'client',
+            'name' => 'Client Test',
             'email' => $emailClient,
             'password' => Hash::make($passClient),
             'role' => 'client',
+            'created_at' => '2023-01-15 12:00:00',
+            'updated_at' => '2023-02-25 12:00:00',
         ]);
 
     }

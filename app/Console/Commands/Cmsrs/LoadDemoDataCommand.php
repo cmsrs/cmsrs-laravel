@@ -15,6 +15,7 @@ use App\Services\Cmsrs\Shop\DeliverService;
 use App\Services\Cmsrs\Shop\PaymentService;
 use App\Services\Cmsrs\Shop\Product\ProductService;
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 
 class LoadDemoDataCommand extends Command
 {
@@ -30,7 +31,7 @@ class LoadDemoDataCommand extends Command
         ['name' => 'Tomasz Lewandowski', 'email' => 'tomasz.lewandowski@example.com'],
         ['name' => 'Malgorzata Zielinska', 'email' => 'malgorzata.zielinska@example.com'],
         ['name' => 'Pawel Szymanski', 'email' => 'pawel.szymanski@example.com'],
-        ['name' => 'Joanna Woźniak', 'email' => 'joanna.wozniak@example.com'],
+        ['name' => 'Joanna Wozniak', 'email' => 'joanna.wozniak@example.com'],
         ['name' => 'Marcin Dabrowski', 'email' => 'marcin.dabrowski@example.com'],
         ['name' => 'Aleksandra Kozlowska', 'email' => 'aleksandra.kozlowska@example.com'],
         ['name' => 'Jakub Jankowski', 'email' => 'jakub.jankowski@example.com'],
@@ -40,7 +41,7 @@ class LoadDemoDataCommand extends Command
         ['name' => 'Krzysztof Grabowski', 'email' => 'krzysztof.grabowski@example.com'],
         ['name' => 'Magdalena Pawlowska', 'email' => 'magdalena.pawlowska@example.com'],
         ['name' => 'Adam Michalski', 'email' => 'adam.michalski@example.com'],
-        ['name' => 'Monika Król', 'email' => 'monika.krol@example.com'],
+        ['name' => 'Monika Gut', 'email' => 'monika.gut@example.com'],
         ['name' => 'Paweł Wieczorek', 'email' => 'pawel.wieczorek@example.com'],
         ['name' => 'Karolina Jablonska', 'email' => 'karolina.jablonska@example.com'],
         ['name' => 'Dawid Wrobel', 'email' => 'dawid.wrobel@example.com'],
@@ -118,6 +119,21 @@ class LoadDemoDataCommand extends Command
         parent::__construct();
     }
 
+    /**
+     * @return array{created_at: Carbon, updated_at: Carbon}
+     */
+    private function demoTimestamps(string $startDate, int $index): array
+    {
+        $createdAt = Carbon::parse($startDate)
+            ->addDays($index * 20)
+            ->addHours($index % 8);
+
+        return [
+            'created_at' => $createdAt,
+            'updated_at' => $createdAt->copy()->addDays(($index % 10) + 1),
+        ];
+    }
+
     private function wrapSaveUser(int $i): int
     {
         $client = self::DEMO_CLIENTS[$i - 1];
@@ -126,6 +142,9 @@ class LoadDemoDataCommand extends Command
             'email' => $client['email'],
             'role' => User::$role_dict['client'],
         ]);
+        $timestamps = $this->demoTimestamps('2021-01-01 09:00:00', $i - 1);
+        $user->created_at = $timestamps['created_at'];
+        $user->updated_at = $timestamps['updated_at'];
         $user->password = 'cmsrs456';
         $user->save();
         if (empty($user->id)) {
@@ -246,7 +265,11 @@ class LoadDemoDataCommand extends Command
         /* --------------------- */
         /* --- contacts -------- */
         /* --------------------- */
-        foreach (self::DEMO_CONTACTS as $contact) {
+        foreach (self::DEMO_CONTACTS as $i => $contact) {
+            $contact = array_merge(
+                $contact,
+                $this->demoTimestamps('2021-02-01 10:00:00', $i),
+            );
             (new ContactService)->wrapCreate($contact);
         }
 

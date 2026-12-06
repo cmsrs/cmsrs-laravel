@@ -45,11 +45,16 @@ class ContactService
     }
 
     /**
-     * @param  array<string, string>  $data
-     *                                       only for demo purpose
+     * @param  array<string, mixed>  $data
+     *                                      only for demo purpose
      */
     public function wrapCreate(array $data): Contact
     {
-        return Contact::create($data);
+        $contact = new Contact($data);
+        $contact->created_at = $data['created_at'] ?? null;
+        $contact->updated_at = $data['updated_at'] ?? null;
+        $contact->save();
+
+        return $contact;
     }
 }

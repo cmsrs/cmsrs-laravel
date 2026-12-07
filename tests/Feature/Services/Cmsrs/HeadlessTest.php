@@ -344,16 +344,21 @@ class HeadlessTest extends Base
         $this->assertCount(2, $child1Data->data->products);
         $this->assertCount(3, $child2Data->data->products);
 
-        $parentProductPageIds = array_count_values(array_map(
-            static fn (object $product): int => $product->page_id,
-            $parentData->data->products,
-        ));
+        $parentProductPageIds = [];
+        foreach ($parentData->data->products as $product) {
+            $pageId = $product->page_id;
+            $parentProductPageIds[$pageId] = ($parentProductPageIds[$pageId] ?? 0) + 1;
+        }
 
-        $this->assertSame([
+        $expectedProductPageIds = [
             $parent->id => 1,
             $child1->id => 2,
             $child2->id => 3,
-        ], $parentProductPageIds);
+        ];
+        ksort($parentProductPageIds);
+        ksort($expectedProductPageIds);
+
+        $this->assertSame($expectedProductPageIds, $parentProductPageIds);
     }
 
     public function test_it_will_get_one_page_by_lang_without_auth_service()

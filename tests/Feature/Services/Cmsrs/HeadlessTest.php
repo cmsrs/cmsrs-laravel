@@ -331,9 +331,9 @@ class HeadlessTest extends Base
         $createProducts('child1', 2, $child1->id);
         $createProducts('child2', 3, $child2->id);
 
-        $parentData = $this->get('api/headless/page/'.$parent->id.'/'.$lang)->getData();
-        $child1Data = $this->get('api/headless/page/'.$child1->id.'/'.$lang)->getData();
-        $child2Data = $this->get('api/headless/page/'.$child2->id.'/'.$lang)->getData();
+        $parentData = $this->get('api/headless/products/'.$parent->id.'/'.$lang)->getData();
+        $child1Data = $this->get('api/headless/products/'.$child1->id.'/'.$lang)->getData();
+        $child2Data = $this->get('api/headless/products/'.$child2->id.'/'.$lang)->getData();
 
         $this->assertTrue($parentData->success);
         $this->assertTrue($child1Data->success);

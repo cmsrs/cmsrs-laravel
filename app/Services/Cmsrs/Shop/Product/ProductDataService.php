@@ -164,7 +164,7 @@ class ProductDataService
         $sortDirection = strtolower($sortDirection) === 'asc' ? 'asc' : 'desc';
 
         $query = Product::query()
-            ->where('page_id', $pageId);
+            ->whereIn('page_id', $this->getPageIdsWithShopChildren($pageId));
 
 
         $total = $query->count();
@@ -269,8 +269,18 @@ class ProductDataService
      */
     private function getDataProductsWithImagesByPage(int $pageId): Collection
     {
-        $pageIds = [$pageId];
+        return Product::with(['translates', 'contents'])
+            ->whereIn('page_id', $this->getPageIdsWithShopChildren($pageId))
+            ->orderBy('id', 'asc')->where('published', '=', 1)
+            ->get(); // ->toArray();
+    }
 
+    /**
+     * @return array<int, int>
+     */
+    private function getPageIdsWithShopChildren(int $pageId): array
+    {
+        $pageIds = [$pageId];
         $pageType = Page::query()->whereKey($pageId)->value('type');
         if ($pageType === 'shop') {
             $childPageIds = Page::query()
@@ -282,10 +292,7 @@ class ProductDataService
             $pageIds = array_merge($pageIds, $childPageIds);
         }
 
-        return Product::with(['translates', 'contents'])
-            ->whereIn('page_id', $pageIds)
-            ->orderBy('id', 'asc')->where('published', '=', 1)
-            ->get(); // ->toArray();
+        return $pageIds;
     }
 
     /**

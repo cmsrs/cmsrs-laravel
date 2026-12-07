@@ -23,7 +23,13 @@ class CreateTranslatesTable extends Migration
             // $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
             $table->foreignId('product_id')->nullable()->constrained()->cascadeOnDelete();
 
-            $table->unique(['lang', 'column', 'menu_id', 'page_id', 'image_id', 'product_id'], 'translates_index_unique');
+            //$table->unique(['lang', 'column', 'menu_id', 'page_id', 'image_id', 'product_id'], 'translates_index_unique');
+            // 261207 - changed unique index to separate unique indexes for each foreign key to avoid conflicts when multiple foreign keys are null
+            $table->unique(['lang', 'column', 'menu_id'], 'translates_unique_menu');
+            $table->unique(['lang', 'column', 'page_id'], 'translates_unique_page');
+            $table->unique(['lang', 'column', 'image_id'], 'translates_unique_image');
+            $table->unique(['lang', 'column', 'product_id'], 'translates_unique_product');            
+
 
             // $table->dropUnique('translates_lang_column_menu_id_page_id_image_id_unique');
 

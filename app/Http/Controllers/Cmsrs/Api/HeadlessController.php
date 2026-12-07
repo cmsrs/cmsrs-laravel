@@ -86,7 +86,15 @@ class HeadlessController extends Controller
         }
 
         $page = max(1, $request->integer('page', 1));
-        $result = $this->productDataService->getPaginatedProductsWithImagesByPageId($pageId->id, $lang, $page);
+        $sortBy = (string) $request->query('sort_by', 'created_at');
+        $sortDirection = (string) $request->query('sort_direction', 'desc');
+        $result = $this->productDataService->getPaginatedProductsWithImagesByPageId(
+            $pageId->id,
+            $lang,
+            $page,
+            $sortBy,
+            $sortDirection
+        );
 
         return response()->json([
             'success' => true,

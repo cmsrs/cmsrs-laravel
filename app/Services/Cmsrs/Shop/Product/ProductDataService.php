@@ -155,11 +155,12 @@ class ProductDataService
         $allowedSortColumns = [
             'created_at' => 'created_at',
             'updated_at' => 'updated_at',
-            'name' => 'name',
+            'name' => 'product_name',
             'price' => 'price',
         ];
 
-        $sortColumn = $allowedSortColumns[$sortBy] ?? 'created_at';
+        $sortBy = array_key_exists($sortBy, $allowedSortColumns) ? $sortBy : 'created_at';
+        $sortColumn = $allowedSortColumns[$sortBy];
         $sortDirection = strtolower($sortDirection) === 'asc' ? 'asc' : 'desc';
 
         $query = Product::query()
@@ -173,8 +174,20 @@ class ProductDataService
         $lastPage = max(1, (int) ceil($total / $perPage));
         $page = min(max(1, $page), $lastPage);
 
+        if ($sortColumn === 'product_name') {
+            $nameSubquery = \Illuminate\Support\Facades\DB::table('translates')
+                ->select('value')
+                ->whereColumn('translates.product_id', 'products.id')
+                ->where('column', 'product_name')
+                ->where('lang', $lang)
+                ->limit(1);
+
+            $query->orderBy($nameSubquery, $sortDirection);
+        } else {
+            $query->orderBy($sortColumn, $sortDirection);
+        }
+
         $products = $query
-            ->orderBy($sortColumn, $sortDirection)
             ->orderBy('id', 'asc')
             ->offset(($page - 1) * $perPage)
             ->limit($perPage)
@@ -191,7 +204,7 @@ class ProductDataService
                 'per_page' => $perPage,
                 'total' => $total,
                 'last_page' => $lastPage,
-                'sort_by' => $sortColumn,
+                'sort_by' => $sortBy,
                 'sort_direction' => $sortDirection,
             ],
         ];

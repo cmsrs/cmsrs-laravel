@@ -4,6 +4,7 @@ namespace Tests\Feature\Services\Cmsrs;
 
 use App\Data\Cmsrs\Demo\Simple\Demo;
 use App\Models\Cmsrs\Cms\Page;
+use App\Models\Cmsrs\Shop\Product;
 use App\Services\Cmsrs\Cms\Page\PageService;
 use App\Services\Cmsrs\ConfigService;
 use App\Services\Cmsrs\HeadlessService;
@@ -132,7 +133,7 @@ class HeadlessTest extends Base
         $this->assertTrue(! property_exists($data->data, 'products'));  // because it is not shop page, so products is empty  (type => inner)
     }
 
-    public function test_it_will_get_one_page_by_lang_with_products_without_auth_docs()
+    public function test_it_will_get_one_shop_page_by_lang_without_products_without_auth_docs()
     {
         // h1 i url_slug przetestowac
         $images = $this->prepareTestImages();
@@ -152,19 +153,6 @@ class HeadlessTest extends Base
         $objPage = (app(PageService::class))->wrapCreate($testData);
         $this->assertNotEmpty($objPage->id);
 
-        $testProduct = [
-            'product_name' => ['en' => 'sportline socks'],
-            'sku' => '1/234/100',
-            'price' => 500,
-            'published' => 1,
-            'product_description' => ['en' => 'socks', 'pl' => 'skarpety'],
-            'page_id' => $objPage->id,
-            'images' => $images,
-        ];
-
-        $objProduct = app(ProductService::class)->wrapCreate($testProduct);
-        $this->assertNotEmpty($objProduct->id);
-
         $res = $this->get('api/headless/page/'.$objPage->id.'/'.$lang);
         $data = $res->getData();
 
@@ -176,16 +164,131 @@ class HeadlessTest extends Base
         );
 
         $this->assertTrue($data->success);
-        $this->assertTrue(property_exists($data->data, 'products'));
-        $this->assertNotEmpty($data->data->products);
-        $this->assertNotEmpty($data->data->products[0]);
-        $this->assertEquals($testProduct['product_name']['en'], $data->data->products[0]->product_name);
-        $this->assertEquals($testProduct['product_description']['en'], $data->data->products[0]->product_description);
-        $this->assertEquals('sportline-socks', $data->data->products[0]->product_name_slug);
-        $this->assertEquals($testProduct['price'], $data->data->products[0]->price);
-        $this->assertEquals($testProduct['sku'], $data->data->products[0]->sku);
+        $this->assertFalse(property_exists($data->data, 'products'));
         $this->assertEquals(self::STR_DESC_IMG1, $data->data->images[0]->alt);
-        $this->assertEquals(self::STR_DESC_IMG1, $data->data->products[0]->images[0]->alt);
+    }
+
+    public function test_it_returns_paginated_products_for_a_page_and_language()
+    {
+        config(['cmsrs.pagination_front' => 1]);
+
+        $page = app(PageService::class)->wrapCreate([
+            'title' => ['en' => 'Shop title'],
+            'url_slug' => ['en' => 'shop-title'],
+            'short_title' => ['en' => 'shop'],
+            'published' => 1,
+            'type' => 'shop',
+            'content' => ['en' => 'Shop content'],
+            'description' => ['en' => 'Shop description'],
+        ]);
+
+        $productService = app(ProductService::class);
+        foreach ([
+            ['name' => 'sportline socks', 'sku' => 'SOCKS-1'],
+            ['name' => 'sportline shoes', 'sku' => 'SHOES-1'],
+        ] as $productData) {
+            $productService->wrapCreate([
+                'product_name' => ['en' => $productData['name']],
+                'product_description' => ['en' => $productData['name'].' description'],
+                'sku' => $productData['sku'],
+                'price' => 500,
+                'published' => 1,
+                'page_id' => $page->id,
+            ]);
+        }
+
+        $firstPageResponse = $this->get('api/headless/products/'.$page->id.'/en?page=1&sort_by=price&sort_direction=asc');
+        $firstPageResponse->assertOk();
+        $firstPage = $firstPageResponse->getData();
+
+        $this->assertTrue($firstPage->success);
+        $this->assertCount(1, $firstPage->data->products);
+        $this->assertSame('sportline socks', $firstPage->data->products[0]->product_name);
+        $this->assertSame('sportline socks description', $firstPage->data->products[0]->product_description);
+        $this->assertSame('SOCKS-1', $firstPage->data->products[0]->sku);
+        $this->assertSame(1, $firstPage->data->pagination->current_page);
+        $this->assertSame(1, $firstPage->data->pagination->per_page);
+        $this->assertSame(2, $firstPage->data->pagination->total);
+        $this->assertSame(2, $firstPage->data->pagination->last_page);
+
+        $secondPageResponse = $this->get('api/headless/products/'.$page->id.'/en?page=2&sort_by=price&sort_direction=asc');
+        $secondPageResponse->assertOk();
+        $secondPage = $secondPageResponse->getData();
+
+        $this->assertTrue($secondPage->success);
+        $this->assertCount(1, $secondPage->data->products);
+        $this->assertSame('sportline shoes', $secondPage->data->products[0]->product_name);
+        $this->assertSame(2, $secondPage->data->pagination->current_page);
+    }
+
+    public function test_it_sorts_headless_products_by_supported_columns()
+    {
+        config(['cmsrs.pagination_front' => 10]);
+
+        $page = app(PageService::class)->wrapCreate([
+            'title' => ['en' => 'Sorting shop'],
+            'url_slug' => ['en' => 'sorting-shop'],
+            'short_title' => ['en' => 'sorting-shop'],
+            'published' => 1,
+            'type' => 'shop',
+        ]);
+
+        $productService = app(ProductService::class);
+        $products = [];
+        foreach ([
+            ['name' => 'Gamma', 'sku' => 'SORT-A', 'price' => 300],
+            ['name' => 'Alpha', 'sku' => 'SORT-B', 'price' => 100],
+            ['name' => 'Beta', 'sku' => 'SORT-C', 'price' => 200],
+        ] as $productData) {
+            $products[$productData['sku']] = $productService->wrapCreate([
+                'product_name' => ['en' => $productData['name']],
+                'sku' => $productData['sku'],
+                'price' => $productData['price'],
+                'published' => 1,
+                'page_id' => $page->id,
+            ]);
+        }
+
+        $timestamps = [
+            'SORT-A' => ['created_at' => '2024-01-03 00:00:00', 'updated_at' => '2024-01-01 00:00:00'],
+            'SORT-B' => ['created_at' => '2024-01-01 00:00:00', 'updated_at' => '2024-01-03 00:00:00'],
+            'SORT-C' => ['created_at' => '2024-01-02 00:00:00', 'updated_at' => '2024-01-02 00:00:00'],
+        ];
+        foreach ($timestamps as $sku => $values) {
+            Product::query()->whereKey($products[$sku]->id)->update($values);
+        }
+
+        $expectedOrderByColumn = [
+            'created_at' => ['SORT-B', 'SORT-C', 'SORT-A'],
+            'updated_at' => ['SORT-A', 'SORT-C', 'SORT-B'],
+            'name' => ['SORT-B', 'SORT-C', 'SORT-A'],
+            'price' => ['SORT-B', 'SORT-C', 'SORT-A'],
+        ];
+
+        foreach ($expectedOrderByColumn as $column => $expectedSkus) {
+            $response = $this->get('api/headless/products/'.$page->id.'/en?page=1&sort_by='.$column.'&sort_direction=asc');
+            $response->assertOk();
+            $result = $response->getData()->data;
+
+            $this->assertTrue($response->getData()->success);
+
+            $actualSkus = [];
+            foreach ($result->products as $product) {
+                $actualSkus[] = $product->sku;
+            }
+            $this->assertSame(
+                $expectedSkus,
+                $actualSkus,
+                'Unexpected order when sorting by '.$column
+            );
+
+            // $this->assertSame($expectedSkus, array_map( // short version
+            //     static fn ($product) => $product->sku,
+            //     $result->products
+            // ), 'Unexpected order when sorting by '.$column);
+            $this->assertSame($column, $result->pagination->sort_by);
+            $this->assertSame('asc', $result->pagination->sort_direction);
+        }
     }
 
     public function test_shop_page_returns_its_and_direct_child_products_without_changing_child_counts()

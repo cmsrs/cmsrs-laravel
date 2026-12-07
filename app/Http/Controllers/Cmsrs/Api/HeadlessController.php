@@ -67,7 +67,6 @@ class HeadlessController extends Controller
 
         $onePage = $this->headlessService->getAllPagesWithImagesOneItemByLang($page, $lang);
 
-
         return response()->json(['success' => true, 'data' => $onePage], 200);
     }
 
@@ -98,7 +97,7 @@ class HeadlessController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $result
+            'data' => $result,
         ], 200);
     }
 

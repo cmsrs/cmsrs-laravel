@@ -14,6 +14,7 @@ use App\Services\Cmsrs\ImageService;
 use App\Services\Cmsrs\Navigation\UrlService;
 use App\Services\Cmsrs\Tag\TaggableService;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class ProductDataService
@@ -123,14 +124,14 @@ class ProductDataService
         return $out;
     }
 
-    /** 
+    /**
      * todo sprawdzic indexy dla:
      * page_id
      * created_at
      * updated_at
      * price
      * wykorzystaj: EXPLAIN
-     * 
+     *
      * @return array{
      *     products: array<int, array<string, mixed>>,
      *     pagination: array{
@@ -166,16 +167,15 @@ class ProductDataService
         $query = Product::query()
             ->whereIn('page_id', $this->getPageIdsWithShopChildren($pageId));
 
-
         $total = $query->count();
 
-        //moze sprawdzic w testach -- co sie stanie jak nie bedzie produktow
+        // moze sprawdzic w testach -- co sie stanie jak nie bedzie produktow
 
         $lastPage = max(1, (int) ceil($total / $perPage));
         $page = min(max(1, $page), $lastPage);
 
         if ($sortColumn === 'product_name') {
-            $nameSubquery = \Illuminate\Support\Facades\DB::table('translates')
+            $nameSubquery = DB::table('translates')
                 ->select('value')
                 ->whereColumn('translates.product_id', 'products.id')
                 ->where('column', 'product_name')

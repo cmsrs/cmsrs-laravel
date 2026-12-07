@@ -42,6 +42,7 @@ if (config('cmsrs.is_headless')) {
     Route::get('headless/pages-short-title/{shortTitle}', [HeadlessController::class, 'getPagesByShortTitle']);
     Route::get('headless/pages-type/{type}', [HeadlessController::class, 'getAllPagesByType']);
     Route::get('headless/page/{page}/{lang}', [HeadlessController::class, 'onePageItemByLang'])->whereNumber('page');
+    Route::get('headless/products/{pageId}/{lang}', [HeadlessController::class, 'productsByPageAndLang'])->whereNumber('pageId');
     Route::get('headless/menus', [HeadlessController::class, 'getMenus']);
     Route::get('headless/config', [HeadlessController::class, 'config']);
 }

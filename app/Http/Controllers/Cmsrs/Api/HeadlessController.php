@@ -67,11 +67,31 @@ class HeadlessController extends Controller
 
         $onePage = $this->headlessService->getAllPagesWithImagesOneItemByLang($page, $lang);
 
-        if ($onePage['type'] == 'shop') {
-            $onePage['products'] = $this->productDataService->getGivenProductsWithImagesByPageId($page->id, false, $lang);
-        }
 
         return response()->json(['success' => true, 'data' => $onePage], 200);
+    }
+
+    public function productsByPageAndLang(Request $request, Page $pageId, string $lang): JsonResponse
+    {
+        if (! in_array($lang, ConfigService::arrGetLangsEnv())) {
+            return response()->json(['success' => false, 'error' => 'wrong lang'], 200);
+        }
+
+        if ($pageId->after_login) {
+            return response()->json(['success' => false, 'error' => 'Unauthorized access'], 403);
+        }
+
+        if (! $pageId->published) {
+            return response()->json(['success' => false, 'error' => 'Page not published'], 403);
+        }
+
+        $page = max(1, $request->integer('page', 1));
+        $result = $this->productDataService->getPaginatedProductsWithImagesByPageId($pageId->id, $lang, $page);
+
+        return response()->json([
+            'success' => true,
+            'data' => $result
+        ], 200);
     }
 
     public function getMenus(Request $request): JsonResponse

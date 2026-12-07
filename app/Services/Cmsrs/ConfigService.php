@@ -16,6 +16,8 @@ class ConfigService
 
     const PAGINATION_DEFAULT = 10;
 
+    const PAGINATION_FRONT_DEFAULT = 12;
+
     const SORT_ASC = 'asc';
 
     const SORT_DESC = 'desc';
@@ -134,6 +136,11 @@ class ConfigService
     public static function getPagination(): int
     {
         return config('cmsrs.pagination'); // env('PAGINATION', ConfigService::PAGINATION_DEFAULT);
+    }
+
+    public static function getPaginationFront(): int
+    {
+        return (int) config('cmsrs.pagination_front', self::PAGINATION_FRONT_DEFAULT);
     }
 
     public static function getPageTypes(): string

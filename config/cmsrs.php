@@ -171,6 +171,15 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Frontend Product Pagination Limit
+    |--------------------------------------------------------------------------
+    | Controls how many products are returned per page by the headless API.
+    | Default is 12.
+    */
+    'pagination_front' => env('PAGINATION_FRONT', ConfigService::PAGINATION_FRONT_DEFAULT),
+
+    /*
+    |--------------------------------------------------------------------------
     | File-Based Cache Toggle
     |--------------------------------------------------------------------------
     | Enables or disables file-based caching for selected operations (e.g. page data).

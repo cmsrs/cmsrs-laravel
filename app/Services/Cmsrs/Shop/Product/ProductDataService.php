@@ -123,14 +123,78 @@ class ProductDataService
         return $out;
     }
 
-    /**
-     * @return array<int, mixed>
+    /** 
+     * todo sprawdzic indexy dla:
+     * page_id
+     * created_at
+     * updated_at
+     * price
+     * wykorzystaj: EXPLAIN
+     * 
+     * @return array{
+     *     products: array<int, array<string, mixed>>,
+     *     pagination: array{
+     *         current_page: int,
+     *         per_page: int,
+     *         total: int,
+     *         last_page: int,
+     *         sort_by: string,
+     *         sort_direction: string
+     *     }
+     * }
      */
-    public function getGivenProductsWithImagesByPageId(int $pageId, bool $withUrls = false, ?string $lang = null): array
-    {
-        $products = $this->getDataProductsWithImagesByPage($pageId);
+    public function getPaginatedProductsWithImagesByPageId(
+        int $pageId,
+        string $lang,
+        int $page,
+        string $sortBy = 'created_at',
+        string $sortDirection = 'desc'
+    ): array {
+        $perPage = max(1, ConfigService::getPaginationFront());
 
-        return $this->getAllProductsWithImagesArr($products, $withUrls, $lang);
+        $allowedSortColumns = [
+            'created_at' => 'created_at',
+            'updated_at' => 'updated_at',
+            'name' => 'name',
+            'price' => 'price',
+        ];
+
+        $sortColumn = $allowedSortColumns[$sortBy] ?? 'created_at';
+        $sortDirection = strtolower($sortDirection) === 'asc' ? 'asc' : 'desc';
+
+        $query = Product::query()
+            ->where('page_id', $pageId);
+
+
+        $total = $query->count();
+
+        //moze sprawdzic w testach -- co sie stanie jak nie bedzie produktow
+
+        $lastPage = max(1, (int) ceil($total / $perPage));
+        $page = min(max(1, $page), $lastPage);
+
+        $products = $query
+            ->orderBy($sortColumn, $sortDirection)
+            ->orderBy('id', 'asc')
+            ->offset(($page - 1) * $perPage)
+            ->limit($perPage)
+            ->get();
+
+        return [
+            'products' => $this->getAllProductsWithImagesArr(
+                $products,
+                false,
+                $lang
+            ),
+            'pagination' => [
+                'current_page' => $page,
+                'per_page' => $perPage,
+                'total' => $total,
+                'last_page' => $lastPage,
+                'sort_by' => $sortColumn,
+                'sort_direction' => $sortDirection,
+            ],
+        ];
     }
 
     /**

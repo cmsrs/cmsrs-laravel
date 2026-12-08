@@ -221,6 +221,64 @@ class HeadlessTest extends Base
         $this->assertSame(2, $secondPage->data->pagination->current_page);
     }
 
+    public function test_it_returns_an_empty_product_list_for_a_shop_page_without_products()
+    {
+        $page = app(PageService::class)->wrapCreate([
+            'title' => ['en' => 'Empty shop'],
+            'url_slug' => ['en' => 'empty-shop'],
+            'short_title' => ['en' => 'empty-shop'],
+            'published' => 1,
+            'type' => 'shop',
+        ]);
+
+        $response = $this->get('api/headless/products/'.$page->id.'/en');
+        $response->assertOk();
+
+        $data = $response->getData();
+
+        $this->assertTrue($data->success);
+        $this->assertSame([], $data->data->products);
+        $this->assertSame(1, $data->data->pagination->current_page);
+        $this->assertSame(0, $data->data->pagination->total);
+        $this->assertSame(1, $data->data->pagination->last_page);
+    }
+
+    public function test_it_returns_products_for_a_shop_page_docs()
+    {
+        $lang = 'en';
+        $objPage = app(PageService::class)->wrapCreate([
+            'title' => ['en' => 'Documented shop'],
+            'url_slug' => ['en' => 'documented-shop'],
+            'short_title' => ['en' => 'documented-shop'],
+            'published' => 1,
+            'type' => 'shop',
+        ]);
+
+        app(ProductService::class)->wrapCreate([
+            'product_name' => ['en' => 'Documented product'],
+            'product_description' => ['en' => 'Product description'],
+            'sku' => 'DOC-PRODUCT-1',
+            'price' => 125,
+            'published' => 1,
+            'page_id' => $objPage->id,
+        ]);
+
+        $firstPageResponse = $this->get('api/headless/products/'.$objPage->id.'/'.$lang);
+        $firstPageResponse->assertOk();
+        $data = $firstPageResponse->getData();
+
+        $this->restDoc->add(
+            'GET',
+            'api/headless/products/'.$objPage->id.'/'.$lang,
+            null,
+            $data,
+        );
+
+        $this->assertTrue($data->success);
+        $this->assertCount(1, $data->data->products);
+        $this->assertSame('Documented product', $data->data->products[0]->product_name);
+    }
+
     public function test_it_sorts_headless_products_by_supported_columns()
     {
         config(['cmsrs.pagination_front' => 10]);

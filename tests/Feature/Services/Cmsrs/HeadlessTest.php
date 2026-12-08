@@ -66,7 +66,7 @@ class HeadlessTest extends Base
 
         $this->restDoc->add(
             'GET',
-            'api/headless/pages-short-title/'.$shortTitle,
+            'api/headless/pages-short-title/$shortTitle',
             null,
             $data,
         );
@@ -90,7 +90,7 @@ class HeadlessTest extends Base
 
         $this->restDoc->add(
             'GET',
-            'api/headless/pages-type/'.$type,
+            'api/headless/pages-type/$type',
             null,
             $data,
         );
@@ -158,7 +158,7 @@ class HeadlessTest extends Base
 
         $this->restDoc->add(
             'GET',
-            'api/headless/page/'.$objPage->id.'/'.$lang,
+            'api/headless/page/$pageId/$lang',
             null,
             $data,
         );
@@ -269,7 +269,7 @@ class HeadlessTest extends Base
 
         $this->restDoc->add(
             'GET',
-            'api/headless/products/'.$objPage->id.'/'.$lang,
+            'api/headless/products/$pageId/$lang',
             null,
             $data,
         );

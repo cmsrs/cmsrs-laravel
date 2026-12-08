@@ -175,20 +175,29 @@ class ProductDataService
         $page = min(max(1, $page), $lastPage);
 
         if ($sortColumn === 'product_name') {
-            $nameSubquery = DB::table('translates')
-                ->select('value')
-                ->whereColumn('translates.product_id', 'products.id')
-                ->where('column', 'product_name')
-                ->where('lang', $lang)
-                ->limit(1);
+            // Wariant z subquery:
+            // $nameSubquery = DB::table('translates')
+            //     ->select('value')
+            //     ->whereColumn('translates.product_id', 'products.id')
+            //     ->where('column', 'product_name')
+            //     ->where('lang', $lang)
+            //     ->limit(1);
+            // $query->orderBy($nameSubquery, $sortDirection);
 
-            $query->orderBy($nameSubquery, $sortDirection);
+            $query
+                ->select('products.*')            
+                ->leftJoin('translates', function ($join) use ($lang): void {
+                    $join->on('translates.product_id', '=', 'products.id')
+                        ->where('translates.column', '=', 'product_name')
+                        ->where('translates.lang', '=', $lang);
+                })
+                ->orderBy('translates.value', $sortDirection);
         } else {
             $query->orderBy($sortColumn, $sortDirection);
         }
 
         $products = $query
-            ->orderBy('id', 'asc')
+            ->orderBy('products.id', 'asc')
             ->offset(($page - 1) * $perPage)
             ->limit($perPage)
             ->get();

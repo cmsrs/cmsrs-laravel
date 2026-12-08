@@ -165,7 +165,7 @@ class ProductDataService
         $sortDirection = strtolower($sortDirection) === 'asc' ? 'asc' : 'desc';
 
         $query = Product::query()
-            ->whereIn('page_id', $this->getPageIdsWithShopChildren($pageId));
+            ->whereIn('products.page_id', $this->getPageIdsWithShopChildren($pageId));
 
         $total = $query->count();
 
@@ -185,7 +185,7 @@ class ProductDataService
             // $query->orderBy($nameSubquery, $sortDirection);
 
             $query
-                ->select('products.*')            
+                ->select('products.*')
                 ->leftJoin('translates', function ($join) use ($lang): void {
                     $join->on('translates.product_id', '=', 'products.id')
                         ->where('translates.column', '=', 'product_name')

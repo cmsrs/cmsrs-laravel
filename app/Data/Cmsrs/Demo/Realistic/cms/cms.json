@@ -100,8 +100,8 @@
         "pl": "company_data"
       },
       "content": {
-        "en": "<b>Company Data:</b><br><br> 1/1000 Kolejowa St.<br>00-123 Warsaw<br>Poland",
-        "pl": "<b>Siedziba firmy:</b><br><br> ul. Kolejowa 1/1000<br>00-123 Warszawa<br>Polska"
+        "en": "<b>Company Data:</b><br><br> Test St. 1/1000<br>00-123 Warsaw<br>Poland",
+        "pl": "<b>Siedziba firmy:</b><br><br> ul. Test 1/1000<br>00-123 Warszawa<br>Polska"
       }
     },
     {

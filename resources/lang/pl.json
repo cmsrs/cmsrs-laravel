@@ -74,5 +74,14 @@
     "Send Password Reset Link" : "Wyślij link do zmiany hasła",
     "The login details you entered are incorrect." : "Podane dane logowania są nieprawidłowe.",
     "Shopping Success": "Zakupy zakończone sukcesem",
-    "Test Product" : "Produkt testowy"
+    "Test Product" : "Produkt testowy",
+    "Sort by" : "Sortuj według",
+    "Created at" : "Data utworzenia",
+    "Updated at" : "Data aktualizacji",
+    "Sort direction" : "Kierunek sortowania",
+    "Ascending" : "Rosnąco",
+    "Descending" : "Malejąco",
+    "Previous" : "Poprzednia",
+    "Next" : "Następna",
+    "Product pagination" : "Paginacja produktów"
 }

@@ -8,7 +8,6 @@ use App\Models\Cmsrs\Cms\Page;
 use App\Services\Cmsrs\ConfigService;
 use App\Services\Cmsrs\ImageService;
 use App\Services\Cmsrs\Navigation\UrlService;
-use App\Services\Cmsrs\Shop\Product\ProductDataService;
 use App\Services\Cmsrs\Translation\TranslationReader;
 
 class PageViewService
@@ -16,7 +15,6 @@ class PageViewService
     public function __construct(
         private PageDataService $pageDataService,
         private UrlService $urlService,
-        private ProductDataService $productDataService,
         private ImageService $imageService,
         private ConfigService $configService,
         private TranslationReader $translationReader
@@ -33,10 +31,6 @@ class PageViewService
         }
         $lang = $dataIn['lang'];
 
-        $products = null;
-        if ($mPage->type === 'shop') {
-            $products = $this->productDataService->getProductsWithImagesByPage($mPage->id);
-        }
         $langs = $dataIn['langs'];
         $view = $this->getViewNameByType($mPage);
         $dataDependOnView = $this->getDataDependOnView($mPage, $view, $lang);
@@ -51,7 +45,7 @@ class PageViewService
                 ?? config('app.name', 'cmsRS'),
             'content' => $this->translationReader->translatesByColumnAndLang($mPage, 'content', $lang),
             'seo_description' => $this->translationReader->translatesByColumnAndLang($mPage, 'description', $lang) ?? config('app.name', 'cmsRS'),
-            'products' => $products,
+            'products' => null,
             'lang' => $lang,
             'langs' => $langs,
             're_public' => config('cmsrs.recaptcha.public'),  // env('GOOGLE_RECAPTCHA_PUBLIC', ''),

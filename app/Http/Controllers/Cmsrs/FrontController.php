@@ -18,6 +18,7 @@ use App\Services\Cmsrs\Helpers\PriceHelperService;
 use App\Services\Cmsrs\Navigation\UrlService;
 use App\Services\Cmsrs\Shop\DeliverService;
 use App\Services\Cmsrs\Shop\PaymentService;
+use App\Services\Cmsrs\Shop\Product\ProductDataService;
 use App\Services\Cmsrs\Shop\Product\ProductService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
@@ -49,6 +50,7 @@ class FrontController extends Controller
         protected PageDataService $pageDataService,
         protected PaymentService $paymentService,
         protected ProductService $productService,
+        protected ProductDataService $productDataService,
         protected PriceHelperService $priceHelperService,
         protected PageViewService $pageViewService,
         protected UrlService $urlService
@@ -306,6 +308,33 @@ class FrontController extends Controller
     }
 
     /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function addPaginatedShopProducts(array $data, Request $request): array
+    {
+        /** @var Page $page */
+        $page = $data['page'];
+        /** @var string $lang */
+        $lang = $data['lang'];
+        $result = $this->productDataService->getPaginatedProductsWithImagesByPageId(
+            $page->id,
+            $lang,
+            max(1, $request->integer('page', 1)),
+            (string) $request->query('sort_by', 'created_at'),
+            (string) $request->query('sort_direction', 'desc'),
+            true
+        );
+
+        $data['products'] = $result['products'];
+        $data['productPagination'] = $result['pagination'];
+        $data['productSortBy'] = $result['pagination']['sort_by'];
+        $data['productSortDirection'] = $result['pagination']['sort_direction'];
+
+        return $data;
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function getSeparatePageData(string $lang, string $pageSlug): array
@@ -328,6 +357,10 @@ class FrontController extends Controller
         $lang = $this->validateLangs($lang);
         $data = $this->getPageData($lang, $menuSlug, $pageSlug, $productSlug);
 
+        if ($productSlug === null && $data['page']->type === 'shop') {
+            $data = $this->addPaginatedShopProducts($data, request());
+        }
+
         if (! isset($data['view'])) {
             abort(500, 'array key view is not set in data to view');
         }
@@ -341,6 +374,10 @@ class FrontController extends Controller
         $lang = $this->validateLangs();
         $data = $this->getPageData($lang, $menuSlug, $pageSlug, $productSlug);
 
+        if ($productSlug === null && $data['page']->type === 'shop') {
+            $data = $this->addPaginatedShopProducts($data, request());
+        }
+
         if (! isset($data['view'])) {
             abort(500, 'array key view is not set in data to view');
         }
@@ -353,6 +390,10 @@ class FrontController extends Controller
         $lang = $this->validateLangs($lang);
         $data = $this->getSeparatePageData($lang, $pageSlug);
 
+        if ($data['page']->type === 'shop') {
+            $data = $this->addPaginatedShopProducts($data, request());
+        }
+
         if (! isset($data['view'])) {
             abort(500, 'array key view is not set in data to view');
         }
@@ -364,6 +405,10 @@ class FrontController extends Controller
     {
         $lang = $this->validateLangs();
         $data = $this->getSeparatePageData($lang, $pageSlug);
+
+        if ($data['page']->type === 'shop') {
+            $data = $this->addPaginatedShopProducts($data, request());
+        }
 
         if (! isset($data['view'])) {
             abort(500, 'array key view is not set in data to view - langs');

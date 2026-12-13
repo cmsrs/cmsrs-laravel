@@ -14,7 +14,7 @@ use App\Services\Cmsrs\ImageService;
 use App\Services\Cmsrs\Navigation\UrlService;
 use App\Services\Cmsrs\Tag\TaggableService;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
+//use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class ProductDataService
@@ -149,7 +149,8 @@ class ProductDataService
         string $lang,
         int $page,
         string $sortBy = 'created_at',
-        string $sortDirection = 'desc'
+        string $sortDirection = 'desc',
+        bool $withUrls = false
     ): array {
         $perPage = max(1, ConfigService::getPaginationFront());
 
@@ -205,7 +206,7 @@ class ProductDataService
         return [
             'products' => $this->getAllProductsWithImagesArr(
                 $products,
-                false,
+                $withUrls,
                 $lang
             ),
             'pagination' => [

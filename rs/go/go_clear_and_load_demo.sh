@@ -8,6 +8,9 @@ sudo rm -rf public/images/product
 php artisan migrate:fresh
 php artisan db:seed
 
+# generate imgs products
+php artisan cmsrs:generate-realistic-products
+
 #without demo data - start (comment  this line)
 php artisan cmsrs:load-demo-data
 #php artisan cmsrs:load-demo-data simple

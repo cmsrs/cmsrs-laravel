@@ -14,6 +14,12 @@ rm -rf public/images/product
 ./rs/go/go_clear_all_cache_server.sh
 php85 artisan migrate:fresh
 php85 artisan db:seed
+
+
+# generate imgs products
+#php artisan cmsrs:generate-realistic-products
+
+
 php85 artisan cmsrs:load-demo-data
 
 php85 artisan cache:clear

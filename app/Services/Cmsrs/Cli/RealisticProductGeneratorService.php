@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Services\Cmsrs\Cli;
 
 use Illuminate\Support\Facades\File;
-use Symfony\Component\Process\Process;
 use RuntimeException;
+use Symfony\Component\Process\Process;
 
 class RealisticProductGeneratorService
 {
@@ -58,18 +58,10 @@ class RealisticProductGeneratorService
         15 => [9, 1], 16 => [9, 2], 17 => [9, 3], 18 => [9, 3], 19 => [9, 3],
     ];
 
-    private const TAG_NAMES = [
-        1 => 'Primary School', 2 => 'High School', 3 => 'University', 4 => 'Self-study',
-        5 => 'Programming', 6 => 'Databases', 7 => 'Graphic Design', 8 => 'Project Management',
-        9 => 'English Learning', 10 => 'PHP', 11 => 'Java', 12 => 'C++', 13 => 'Python',
-        14 => 'JavaScript', 15 => 'A1 - Beginner', 16 => 'A2 - Elementary',
-        17 => 'B1 - Intermediate', 18 => 'B2 - Upper Intermediate', 19 => 'C1 - Advanced',
-    ];
-
     public function defaultOutputDirectory(): string
     {
         return storage_path('app/demo/realistic/products');
-    }    
+    }
 
     public function directoryProductJson(): string
     {
@@ -82,7 +74,7 @@ class RealisticProductGeneratorService
      *
      * @return array{products: int, categories: array<string, int>, output: string}
      */
-    public function generate(?string $outputDirectory = null): array
+    public function generate(?string $outputDirectory = null, ?int $count = null): array
     {
         $catalogPath = $this->directoryProductJson().'/products.json';
         if (! is_file($catalogPath)) {
@@ -92,6 +84,15 @@ class RealisticProductGeneratorService
         $rows = json_decode((string) file_get_contents($catalogPath), true, 512, JSON_THROW_ON_ERROR);
         if (! is_array($rows)) {
             throw new RuntimeException('Product metadata catalog must contain a JSON array.');
+        }
+        if ($count !== null && $count < 1) {
+            throw new RuntimeException('Product count must be greater than zero.');
+        }
+        if ($count !== null && $count > count($rows)) {
+            throw new RuntimeException(sprintf('Product count cannot exceed the catalog size (%d).', count($rows)));
+        }
+        if ($count !== null) {
+            $rows = array_slice($rows, 0, $count);
         }
 
         $outputRoot = $outputDirectory === null || trim($outputDirectory) === ''
@@ -113,7 +114,7 @@ class RealisticProductGeneratorService
             }
 
             [$topCategory, $leafCategory] = self::CATEGORIES[$pageName];
-            $assignedIds = array_merge([$tagId], self::RELATED_TAGS[$tagId] ?? []);
+            $assignedIds = array_merge([$tagId], self::RELATED_TAGS[$tagId]);
             $tagSuffix = implode('_', array_map(static fn (int $id): string => sprintf('%02d', $id), $assignedIds));
             $filename = sprintf('photo_%03d_%s', $number, $tagSuffix);
             $folder = $outputRoot.'/'.$topCategory.'/'.$leafCategory;
@@ -131,7 +132,11 @@ class RealisticProductGeneratorService
                 $number,
                 self::PALETTES[($number - 1) % count(self::PALETTES)],
             ));
-            $this->convertSvgToJpeg($svgPath, $jpgPath);
+            try {
+                $this->convertSvgToJpeg($svgPath, $jpgPath);
+            } finally {
+                File::delete($svgPath);
+            }
 
             $row['images'] = [[
                 'name' => basename($jpgPath),
@@ -141,11 +146,6 @@ class RealisticProductGeneratorService
             $categoryCounts[$pageName]++;
         }
         unset($row);
-
-        file_put_contents(
-            $outputRoot.'/products.json',
-            json_encode($rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n",
-        );
 
         return [
             'products' => count($rows),
@@ -169,7 +169,10 @@ class RealisticProductGeneratorService
         }
     }
 
-    /** @param list<string> $tagNames @param array{0: string, 1: string, 2: string} $palette */
+    /**
+     * @param  list<string>  $tagNames
+     * @param  array{0: string, 1: string, 2: string}  $palette
+     */
     private function makeSvg(string $title, string $category, array $tagNames, int $number, array $palette): string
     {
         [$dark, $accent, $light] = $palette;

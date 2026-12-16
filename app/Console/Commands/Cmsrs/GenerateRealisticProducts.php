@@ -10,14 +10,22 @@ use Throwable;
 
 class GenerateRealisticProducts extends Command
 {
-    protected $signature = 'cmsrs:generate-realistic-products {--output= : Directory where generated product files will be saved}';
+    protected $signature = 'cmsrs:generate-realistic-products {--output= : Directory where generated product files will be saved} {--count= : Number of products to generate (default: all)}';
 
-    protected $description = 'Generate the realistic demo product covers and products.json catalog';
+    protected $description = 'Generate realistic demo product cover images';
 
     public function handle(RealisticProductGeneratorService $generator): int
     {
+        $countOption = $this->option('count');
+        $count = $countOption === null ? null : filter_var($countOption, FILTER_VALIDATE_INT);
+        if ($countOption !== null && ($count === false || $count < 1)) {
+            $this->error('The --count option must be a positive integer.');
+
+            return self::FAILURE;
+        }
+
         try {
-            $result = $generator->generate($this->option('output'));
+            $result = $generator->generate($this->option('output'), $count);
         } catch (Throwable $exception) {
             $this->error($exception->getMessage());
 
@@ -26,9 +34,7 @@ class GenerateRealisticProducts extends Command
 
         $this->newLine();
         $this->info('PRODUCT GENERATOR FINISHED');
-        $this->line('Products generated: '.$result['products']);
-        $this->line('SVG files:          '.$result['products']);
-        $this->line('JPG files:          '.$result['products']);
+        $this->line('JPG files generated: '.$result['products']);
         $this->newLine();
         $this->line('CATEGORY SUMMARY:');
 
@@ -42,7 +48,6 @@ class GenerateRealisticProducts extends Command
 
         $this->newLine();
         $this->line('Output directory: '.$result['output']);
-        $this->line('JSON file:        '.$result['output'].'/products.json');
 
         return self::SUCCESS;
     }

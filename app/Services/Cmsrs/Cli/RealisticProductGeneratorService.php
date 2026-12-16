@@ -58,46 +58,108 @@ class RealisticProductGeneratorService
         15 => [9, 1], 16 => [9, 2], 17 => [9, 3], 18 => [9, 3], 19 => [9, 3],
     ];
 
+    private const PRODUCT_TEMPLATES = [
+        'it_books' => [
+            'topics' => [
+                ['en' => 'PHP', 'pl' => 'PHP'], ['en' => 'Python', 'pl' => 'Python'],
+                ['en' => 'JavaScript', 'pl' => 'JavaScript'], ['en' => 'Java', 'pl' => 'Java'],
+                ['en' => 'C++', 'pl' => 'C++'], ['en' => 'Databases', 'pl' => 'Bazy danych'],
+                ['en' => 'Web Development', 'pl' => 'Tworzenie stron internetowych'],
+                ['en' => 'Software Design', 'pl' => 'Projektowanie oprogramowania'],
+            ],
+            'formats' => [
+                ['en' => 'Programming Handbook', 'pl' => 'Podręcznik programowania'],
+                ['en' => 'Practical Guide', 'pl' => 'Praktyczny przewodnik'],
+                ['en' => 'Developer Workbook', 'pl' => 'Zeszyt ćwiczeń programisty'],
+                ['en' => 'Complete Course', 'pl' => 'Kompletny kurs'],
+            ],
+            'description' => [
+                'en' => '{title} introduces {topic} through practical examples, clear explanations and guided exercises. Readers can build useful skills step by step, apply each idea in realistic projects and return to concise references while learning.',
+                'pl' => '{title} przedstawia zagadnienia związane z tematem {topic} za pomocą praktycznych przykładów, jasnych wyjaśnień i ćwiczeń. Czytelnicy rozwijają przydatne umiejętności krok po kroku, wykorzystują wiedzę w realistycznych projektach i mogą wracać do zwięzłych podsumowań.',
+            ],
+            'tags' => ['Programming', 'PHP'],
+        ],
+        'education' => [
+            'topics' => [
+                ['en' => 'Mathematics', 'pl' => 'matematyki'], ['en' => 'Science', 'pl' => 'nauk przyrodniczych'],
+                ['en' => 'English', 'pl' => 'języka angielskiego'], ['en' => 'Reading', 'pl' => 'czytania'],
+                ['en' => 'Creative Writing', 'pl' => 'kreatywnego pisania'], ['en' => 'History', 'pl' => 'historii'],
+                ['en' => 'Geography', 'pl' => 'geografii'], ['en' => 'Study Skills', 'pl' => 'technik uczenia się'],
+            ],
+            'formats' => [
+                ['en' => 'Learning Adventures', 'pl' => 'Edukacyjne przygody'],
+                ['en' => 'Activity Workbook', 'pl' => 'Zeszyt ćwiczeń'],
+                ['en' => 'Young Learner Guide', 'pl' => 'Przewodnik młodego ucznia'],
+                ['en' => 'Skills Builder', 'pl' => 'Trening umiejętności'],
+            ],
+            'description' => [
+                'en' => '{title} helps learners explore {topic} with age-appropriate activities, focused examples and friendly explanations. Its clear structure supports classroom learning and independent practice while helping students build confidence step by step.',
+                'pl' => '{title} pomaga poznawać {topic} dzięki ćwiczeniom dopasowanym do wieku, konkretnym przykładom i przystępnym wyjaśnieniom. Przejrzysty układ wspiera naukę w szkole i samodzielne ćwiczenia, pomagając rozwijać pewność siebie krok po kroku.',
+            ],
+            'tags' => ['Primary School', 'English Learning'],
+        ],
+        'e_books' => [
+            'topics' => [
+                ['en' => 'Programming', 'pl' => 'programowania'], ['en' => 'Language Learning', 'pl' => 'nauki języków'],
+                ['en' => 'Personal Development', 'pl' => 'rozwoju osobistego'], ['en' => 'Design', 'pl' => 'projektowania'],
+                ['en' => 'Data Skills', 'pl' => 'pracy z danymi'], ['en' => 'Project Management', 'pl' => 'zarządzania projektami'],
+                ['en' => 'Digital Creativity', 'pl' => 'cyfrowej kreatywności'], ['en' => 'Self-study', 'pl' => 'samodzielnej nauki'],
+            ],
+            'formats' => [
+                ['en' => 'Digital Learning Guide', 'pl' => 'Cyfrowy przewodnik edukacyjny'],
+                ['en' => 'Interactive Study Edition', 'pl' => 'Interaktywne wydanie do nauki'],
+                ['en' => 'Practical eBook', 'pl' => 'Praktyczny e-book'],
+                ['en' => 'Skills Course', 'pl' => 'Kurs rozwijający umiejętności'],
+            ],
+            'description' => [
+                'en' => '{title} is a flexible digital resource for readers developing their knowledge of {topic}. It combines concise lessons, practical examples and review activities, making it easy to study at your own pace and revisit key ideas whenever needed.',
+                'pl' => '{title} to elastyczny materiał cyfrowy dla osób rozwijających wiedzę z zakresu {topic}. Łączy zwięzłe lekcje, praktyczne przykłady i ćwiczenia utrwalające, dzięki czemu można uczyć się we własnym tempie i wracać do ważnych zagadnień.',
+            ],
+            'tags' => ['Self-study', 'University'],
+        ],
+        'pdf_materials' => [
+            'topics' => [
+                ['en' => 'English Vocabulary', 'pl' => 'słownictwa angielskiego'], ['en' => 'Programming Basics', 'pl' => 'podstaw programowania'],
+                ['en' => 'Mathematics', 'pl' => 'matematyki'], ['en' => 'Graphic Design', 'pl' => 'grafiki komputerowej'],
+                ['en' => 'Exam Preparation', 'pl' => 'przygotowania do egzaminów'], ['en' => 'Database Design', 'pl' => 'projektowania baz danych'],
+                ['en' => 'Project Planning', 'pl' => 'planowania projektów'], ['en' => 'Language Practice', 'pl' => 'ćwiczeń językowych'],
+            ],
+            'formats' => [
+                ['en' => 'Printable Practice Pack', 'pl' => 'Pakiet ćwiczeń do druku'],
+                ['en' => 'Focused Study Notes', 'pl' => 'Notatki do nauki'],
+                ['en' => 'Essential Worksheets', 'pl' => 'Niezbędne karty pracy'],
+                ['en' => 'Revision Workbook', 'pl' => 'Zeszyt powtórkowy'],
+            ],
+            'description' => [
+                'en' => '{title} offers a convenient collection of printable material about {topic}. Short explanations, structured worksheets and review prompts help learners practise independently, track their progress and focus on the skills they want to improve.',
+                'pl' => '{title} to wygodny zestaw materiałów do druku poświęconych tematowi {topic}. Krótkie wyjaśnienia, uporządkowane karty pracy i zadania powtórkowe pomagają ćwiczyć samodzielnie, śledzić postępy i rozwijać wybrane umiejętności.',
+            ],
+            'tags' => ['Self-study', 'University'],
+        ],
+    ];
+
     public function defaultOutputDirectory(): string
     {
         return storage_path('app/demo/realistic/products');
     }
 
-    public function directoryProductJson(): string
-    {
-        return app_path('Data/Cmsrs/Demo/Realistic/products');
-    }
-
     /**
-     * Regenerate the catalog assets using the existing product metadata as the source catalog.
-     * The catalog is loaded before writing so the default output directory may also be used.
+     * Generate product metadata and cover images deterministically.
      *
      * @return array{products: int, categories: array<string, int>, output: string}
      */
-    public function generate(?string $outputDirectory = null, ?int $count = null): array
+    public function generate(int $count = 100): array
     {
-        $catalogPath = $this->directoryProductJson().'/products.json';
-        if (! is_file($catalogPath)) {
-            throw new RuntimeException("Product metadata catalog was not found: {$catalogPath}");
-        }
-
-        $rows = json_decode((string) file_get_contents($catalogPath), true, 512, JSON_THROW_ON_ERROR);
-        if (! is_array($rows)) {
-            throw new RuntimeException('Product metadata catalog must contain a JSON array.');
-        }
-        if ($count !== null && $count < 1) {
+        if ($count < 1) {
             throw new RuntimeException('Product count must be greater than zero.');
         }
-        if ($count !== null && $count > count($rows)) {
-            throw new RuntimeException(sprintf('Product count cannot exceed the catalog size (%d).', count($rows)));
-        }
-        if ($count !== null) {
-            $rows = array_slice($rows, 0, $count);
-        }
 
-        $outputRoot = $outputDirectory === null || trim($outputDirectory) === ''
-            ? $this->defaultOutputDirectory()
-            : $this->absolutePath($outputDirectory);
+        $rows = $this->makeProducts($count);
+        $outputRoot = $this->defaultOutputDirectory();
+        foreach (array_unique(array_column(self::CATEGORIES, 0)) as $topCategory) {
+            File::deleteDirectory($outputRoot.'/'.$topCategory);
+        }
+        File::delete($outputRoot.'/products.json');
         File::ensureDirectoryExists($outputRoot);
 
         $categoryCounts = array_fill_keys(array_keys(self::CATEGORIES), 0);
@@ -105,22 +167,20 @@ class RealisticProductGeneratorService
         foreach ($rows as $index => &$row) {
             $number = $index + 1;
             $tags = $row['tags_name'] ?? [];
-            $primaryTag = $tags[0] ?? null;
-            $tagId = self::TAG_IDS[$primaryTag] ?? null;
             $pageName = $row['page_name'] ?? null;
 
-            if ($tagId === null || ! isset(self::CATEGORIES[$pageName])) {
+            if (! isset(self::CATEGORIES[$pageName])) {
                 throw new RuntimeException("Invalid product metadata at row {$number}.");
             }
 
             [$topCategory, $leafCategory] = self::CATEGORIES[$pageName];
-            $assignedIds = array_merge([$tagId], self::RELATED_TAGS[$tagId]);
+            $assignedIds = array_map(static fn (string $tag): int => self::TAG_IDS[$tag], $tags);
             $tagSuffix = implode('_', array_map(static fn (int $id): string => sprintf('%02d', $id), $assignedIds));
-            $filename = sprintf('photo_%03d_%s', $number, $tagSuffix);
+            $filename = sprintf('photo_%05d_%s', $number, $tagSuffix);
             $folder = $outputRoot.'/'.$topCategory.'/'.$leafCategory;
             File::ensureDirectoryExists($folder);
 
-            $title = $row['product_name']['en'] ?? '';
+            $title = $row['product_name']['en'];
             $categoryLabel = $topCategory.' / '.$leafCategory;
             $svgPath = $folder.'/'.$filename.'.svg';
             $jpgPath = $folder.'/'.$filename.'.jpg';
@@ -147,11 +207,60 @@ class RealisticProductGeneratorService
         }
         unset($row);
 
+        $jsonPath = $outputRoot.'/products.json';
+        $json = json_encode($rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        if (file_put_contents($jsonPath, $json.PHP_EOL) === false) {
+            throw new RuntimeException("Unable to write generated product JSON: {$jsonPath}");
+        }
+
         return [
             'products' => count($rows),
             'categories' => $categoryCounts,
             'output' => $outputRoot,
         ];
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function makeProducts(int $count): array
+    {
+        $products = [];
+        $categoryNames = array_keys(self::CATEGORIES);
+        $categoryCount = count($categoryNames);
+
+        for ($index = 0; $index < $count; $index++) {
+            $number = $index + 1;
+            $pageName = $categoryNames[$index % $categoryCount];
+            $template = self::PRODUCT_TEMPLATES[$pageName];
+            $sequence = intdiv($index, $categoryCount);
+            $topic = $template['topics'][$sequence % count($template['topics'])];
+            $format = $template['formats'][intdiv($sequence, count($template['topics'])) % count($template['formats'])];
+            $edition = sprintf('%05d', $number);
+            $name = [
+                'en' => $topic['en'].' '.$format['en'].' '.$edition,
+                'pl' => $format['pl'].': '.$topic['pl'].' '.$edition,
+            ];
+            $description = [
+                'en' => str_replace(['{title}', '{topic}'], [$name['en'], $topic['en']], $template['description']['en']),
+                'pl' => str_replace(['{title}', '{topic}'], [$name['pl'], $topic['pl']], $template['description']['pl']),
+            ];
+            $tags = $template['tags'];
+            $tagId = self::TAG_IDS[$tags[0]];
+            $tagNamesById = array_flip(self::TAG_IDS);
+            $relatedTagNames = array_map(static fn (int $id): string => $tagNamesById[$id], self::RELATED_TAGS[$tagId] ?? []);
+            $tagNames = array_values(array_unique(array_merge($tags, $relatedTagNames)));
+
+            $products[] = [
+                'product_name' => $name,
+                'sku' => sprintf('1/%05d/%02d', $number, ($index % $categoryCount) + 1),
+                'price' => 499 + (($index * 137) % 20000),
+                'product_description' => $description,
+                'page_name' => $pageName,
+                'images' => [],
+                'tags_name' => $tagNames,
+            ];
+        }
+
+        return $products;
     }
 
     private function convertSvgToJpeg(string $svgPath, string $jpgPath): void
@@ -226,15 +335,6 @@ SVG;
     private function escape(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES | ENT_XML1, 'UTF-8');
-    }
-
-    private function absolutePath(string $path): string
-    {
-        if (str_starts_with($path, DIRECTORY_SEPARATOR)) {
-            return rtrim($path, DIRECTORY_SEPARATOR);
-        }
-
-        return base_path($path);
     }
 
     private function relativeToProject(string $path): string

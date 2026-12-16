@@ -10,22 +10,21 @@ use Throwable;
 
 class GenerateRealisticProducts extends Command
 {
-    protected $signature = 'cmsrs:generate-realistic-products {--output= : Directory where generated product files will be saved} {--count= : Number of products to generate (default: all)}';
+    protected $signature = 'cmsrs:generate-realistic-products {count=100 : Number of products to generate}';
 
-    protected $description = 'Generate realistic demo product cover images';
+    protected $description = 'Generate realistic demo products and cover images';
 
     public function handle(RealisticProductGeneratorService $generator): int
     {
-        $countOption = $this->option('count');
-        $count = $countOption === null ? null : filter_var($countOption, FILTER_VALIDATE_INT);
-        if ($countOption !== null && ($count === false || $count < 1)) {
-            $this->error('The --count option must be a positive integer.');
+        $count = filter_var($this->argument('count'), FILTER_VALIDATE_INT);
+        if ($count === false || $count < 1) {
+            $this->error('The product count must be a positive integer.');
 
             return self::FAILURE;
         }
 
         try {
-            $result = $generator->generate($this->option('output'), $count);
+            $result = $generator->generate($count);
         } catch (Throwable $exception) {
             $this->error($exception->getMessage());
 
@@ -48,6 +47,7 @@ class GenerateRealisticProducts extends Command
 
         $this->newLine();
         $this->line('Output directory: '.$result['output']);
+        $this->line('Product JSON: '.$result['output'].'/products.json');
 
         return self::SUCCESS;
     }

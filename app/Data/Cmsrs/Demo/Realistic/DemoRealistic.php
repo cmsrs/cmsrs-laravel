@@ -33,8 +33,9 @@ class DemoRealistic implements DemoDataInterface
         $dataDirectory = __DIR__;
 
         $this->cmsData = $this->loadJsonFile($dataDirectory.'/cms/cms.json');
-        $productsData = $this->loadJsonFile($dataDirectory.'/products/products.json');
-        $this->assertListOfObjects($productsData, $dataDirectory.'/products/products.json');
+        $productsPath = storage_path('app/demo/realistic/products/products.json');
+        $productsData = $this->loadJsonFile($productsPath);
+        $this->assertListOfObjects($productsData, $productsPath);
         $this->productsData = $productsData;
         $this->tagsData = $this->loadJsonFile($dataDirectory.'/tags/tags.json');
     }

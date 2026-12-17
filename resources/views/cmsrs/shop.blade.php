@@ -100,12 +100,12 @@
                   <div class="row mb-5">
                 @endif
                   <div class="col">
-                  <br>
-                  @if( !empty($product['images']) &&  !empty($product['images'][0]) )
-                    <a href="{{$product['url_product'][$lang] }}">
-                      <x-show-image :image="$product['images'][0]" :lang="$lang"  class="m-3"/>
-                    </a>
-                  @endif
+                    <br>
+                    @if( !empty($product['images']) &&  !empty($product['images'][0]) )
+                      <a href="{{$product['url_product'][$lang] }}">
+                        <x-show-image :image="$product['images'][0]" :lang="$lang"  class="m-3"/>
+                      </a>
+                    @endif
                     <ul class="ms-3 list-unstyled">
                       @if( config('cmsrs.demo') )                      
                       <li class="product-test">{{ __('Test Product') }}</li>
@@ -119,7 +119,7 @@
                       $name = $product['product_name'];
                       $price = $product['price'];
                     @endphp
-                    <button v-on:click="addToCart({ id: {{$id}}, name: '{{$name}}', price: {{$price}} })" class="add-to-cart btn">{{ __('Add to Cart') }}</button>
+                    <button v-on:click="addToCart({ id: {{$id}}, name: '{{$name}}', price: {{$price}} })" class="add-to-cart btn ms-3">{{ __('Add to Cart') }}</button>
                   </div>
 
                 @if(!$ifRow)

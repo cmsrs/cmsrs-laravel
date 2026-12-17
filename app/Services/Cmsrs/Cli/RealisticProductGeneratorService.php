@@ -302,10 +302,9 @@ class RealisticProductGeneratorService
             $sequence = intdiv($index, $categoryCount);
             $topic = $template['topics'][$sequence % count($template['topics'])];
             $format = $template['formats'][intdiv($sequence, count($template['topics'])) % count($template['formats'])];
-            $edition = sprintf('%05d', $number);
             $name = [
-                'en' => $topic['en'].' '.$format['en'].' '.$edition,
-                'pl' => $format['pl'].': '.$topic['pl'].' '.$edition,
+                'en' => $topic['en'].' '.$format['en'],
+                'pl' => $format['pl'].': '.$topic['pl'],
             ];
             $descriptionIndex = $sequence % count($template['description']);
             $descriptionTemplate = $template['description'][$descriptionIndex];

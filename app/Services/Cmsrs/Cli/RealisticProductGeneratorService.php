@@ -11,10 +11,8 @@ use Symfony\Component\Process\Process;
 class RealisticProductGeneratorService
 {
     private const CATEGORIES = [
-        'it_books' => ['books', 'it_books'],
-        'education' => ['books', 'education'],
-        'e_books' => ['digital_products', 'e_books'],
-        'pdf_materials' => ['digital_products', 'pdf_materials'],
+        'books' => ['it_books', 'education'],
+        'digital_products' => ['e_books', 'pdf_materials'],
     ];
 
     private const PALETTES = [
@@ -148,35 +146,35 @@ class RealisticProductGeneratorService
      *
      * @return array{products: int, categories: array<string, int>, output: string}
      */
-    public function generate(int $count = 100): array
+    public function generate(int $count = 64): array
     {
         if ($count < 1) {
             throw new RuntimeException('Product count must be greater than zero.');
         }
 
-        $rows = $this->makeProducts($count);
+        $categoryPageNames = $this->categoryPageNames();
+        $rows = $this->makeProducts($count, $categoryPageNames);
         $outputRoot = $this->defaultOutputDirectory();
-        foreach (array_unique(array_column(self::CATEGORIES, 0)) as $topCategory) {
+        foreach (array_keys(self::CATEGORIES) as $topCategory) {
             File::deleteDirectory($outputRoot.'/'.$topCategory);
         }
         File::delete($outputRoot.'/products.json');
         File::ensureDirectoryExists($outputRoot);
 
-        $categoryCounts = array_fill_keys(array_keys(self::CATEGORIES), 0);
+        
+        $categoryCounts = array_fill_keys($categoryPageNames, 0);
 
         foreach ($rows as $index => &$row) {
             $number = $index + 1;
             $tags = $row['tags_name'] ?? [];
             $pageName = $row['page_name'] ?? null;
 
-            if (! isset(self::CATEGORIES[$pageName])) {
+            if (! in_array($pageName, $categoryPageNames, true)) {
                 throw new RuntimeException("Invalid product metadata at row {$number}.");
             }
 
-            [$topCategory, $leafCategory] = self::CATEGORIES[$pageName];
-            $assignedIds = array_map(static fn (string $tag): int => self::TAG_IDS[$tag], $tags);
-            $tagSuffix = implode('_', array_map(static fn (int $id): string => sprintf('%02d', $id), $assignedIds));
-            $filename = sprintf('photo_%05d_%s', $number, $tagSuffix);
+            [$topCategory, $leafCategory] = $this->categoryLocation($pageName);
+            $filename = sprintf('photo_%05d', $number);
             $folder = $outputRoot.'/'.$topCategory.'/'.$leafCategory;
             File::ensureDirectoryExists($folder);
 
@@ -221,10 +219,9 @@ class RealisticProductGeneratorService
     }
 
     /** @return list<array<string, mixed>> */
-    private function makeProducts(int $count): array
+    private function makeProducts(int $count, array $categoryNames ): array
     {
         $products = [];
-        $categoryNames = array_keys(self::CATEGORIES);
         $categoryCount = count($categoryNames);
 
         for ($index = 0; $index < $count; $index++) {
@@ -261,6 +258,24 @@ class RealisticProductGeneratorService
         }
 
         return $products;
+    }
+
+    /** @return list<string> */
+    private function categoryPageNames(): array
+    {
+        return array_merge(...array_values(self::CATEGORIES));
+    }
+
+    /** @return array{0: string, 1: string} */
+    private function categoryLocation(string $pageName): array
+    {
+        foreach (self::CATEGORIES as $topCategory => $pageNames) {
+            if (in_array($pageName, $pageNames, true)) {
+                return [$topCategory, $pageName];
+            }
+        }
+
+        throw new RuntimeException("Unknown product page name: {$pageName}");
     }
 
     private function convertSvgToJpeg(string $svgPath, string $jpgPath): void

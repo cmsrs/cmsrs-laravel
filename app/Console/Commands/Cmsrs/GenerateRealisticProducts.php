@@ -10,7 +10,7 @@ use Throwable;
 
 class GenerateRealisticProducts extends Command
 {
-    protected $signature = 'cmsrs:generate-realistic-products {count=100 : Number of products to generate}';
+    protected $signature = 'cmsrs:generate-realistic-products {count=64 : Number of products to generate}';
 
     protected $description = 'Generate realistic demo products and cover images';
 

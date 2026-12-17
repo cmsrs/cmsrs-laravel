@@ -8,7 +8,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 #[Signature('cmsrs:install')]
-#[Description('Command description')]
+#[Description('Install CMSRS')]
 class CmsrsInstall extends Command
 {
     /**

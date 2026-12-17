@@ -136,10 +136,9 @@ class RealisticProductGeneratorService
         ],
     ];
 
-    public function defaultOutputDirectory(): string
-    {
-        return storage_path('app/demo/realistic/products');
-    }
+    public function __construct(
+        private readonly RealisticProductOutputService $output
+    ) {}
 
     /**
      * Generate product metadata and cover images deterministically.
@@ -154,14 +153,8 @@ class RealisticProductGeneratorService
 
         $categoryPageNames = $this->categoryPageNames();
         $rows = $this->makeProducts($count, $categoryPageNames);
-        $outputRoot = $this->defaultOutputDirectory();
-        foreach (array_keys(self::CATEGORIES) as $topCategory) {
-            File::deleteDirectory($outputRoot.'/'.$topCategory);
-        }
-        File::delete($outputRoot.'/products.json');
-        File::ensureDirectoryExists($outputRoot);
+        $outputRoot = $this->output->clear();
 
-        
         $categoryCounts = array_fill_keys($categoryPageNames, 0);
 
         foreach ($rows as $index => &$row) {
@@ -219,7 +212,7 @@ class RealisticProductGeneratorService
     }
 
     /** @return list<array<string, mixed>> */
-    private function makeProducts(int $count, array $categoryNames ): array
+    private function makeProducts(int $count, array $categoryNames): array
     {
         $products = [];
         $categoryCount = count($categoryNames);

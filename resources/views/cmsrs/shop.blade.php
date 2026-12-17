@@ -12,19 +12,20 @@
               <div class="container">
                 <div class="row">
                   <div class="col">
+                  <div class="mt-3 mb-3">
                   {{ __('Category') }}: <a href="{{ $page_url }}">{{ $h1_title}}</a>
-                  <br>
+                  </div>
                   @if( !empty($product['images']) &&  !empty($product['images'][0]) )
                       <x-show-image :image="$product['images'][0]" :lang="$lang"  />
                   @endif
-                    <ul class="ms-3 list-unstyled">
+                    <ul class="mt-3 mb-3 list-unstyled">
                       @if( config('cmsrs.demo') )
                       <li class="product-test">{{ __('Test Product') }}</li>
                       @endif
                       <li>{{ __('Name') }}: {{$product['product_name'][$lang] }}</li>
                       <li>Sku: {{$product['sku']}}</li>
                       <li>{{ __('Price') }}: <span class="product-price">{{$product['price_description'] }}</span></li>
-                      <li>{{$product['product_description'][$lang] }}</li>
+                      <li class="mt-2 mb-2 text-justify">{{$product['product_description'][$lang] }}</li>
                     </ul>
                     @php
                       $id =  $product['id'];
@@ -99,6 +100,7 @@
                   <div class="row mb-5">
                 @endif
                   <div class="col">
+                  <br>
                   @if( !empty($product['images']) &&  !empty($product['images'][0]) )
                     <a href="{{$product['url_product'][$lang] }}">
                       <x-show-image :image="$product['images'][0]" :lang="$lang"  class="m-3"/>

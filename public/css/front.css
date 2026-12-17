@@ -2,6 +2,12 @@ body {
   padding-top: 5rem;
   line-height: 1.8;
 }
+
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
 .starter-template {
   padding: 3rem 1.5rem;
   text-align: center;

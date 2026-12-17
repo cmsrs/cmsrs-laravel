@@ -17,16 +17,13 @@
                   @if( !empty($product['images']) &&  !empty($product['images'][0]) )
                       <x-show-image :image="$product['images'][0]" :lang="$lang"  />
                   @endif
-
-<!--                  </div>
-                  <div class="col">-->
                     <ul class="ms-3 list-unstyled">
                       @if( config('cmsrs.demo') )
                       <li class="product-test">{{ __('Test Product') }}</li>
                       @endif
                       <li>{{ __('Name') }}: {{$product['product_name'][$lang] }}</li>
                       <li>Sku: {{$product['sku']}}</li>
-                      <li>{{ __('Price') }}: {{$product['price_description'] }} </li>
+                      <li>{{ __('Price') }}: <span class="product-price">{{$product['price_description'] }}</span></li>
                       <li>{{$product['product_description'][$lang] }}</li>
                     </ul>
                     @php
@@ -107,16 +104,13 @@
                       <x-show-image :image="$product['images'][0]" :lang="$lang"  class="m-3"/>
                     </a>
                   @endif
-<!--                  </div>
-                  <div class="col">-->
                     <ul class="ms-3 list-unstyled">
                       @if( config('cmsrs.demo') )                      
                       <li class="product-test">{{ __('Test Product') }}</li>
                       @endif
                       <li>{{ __('Name') }}: <a href="{{$product['url_product'][$lang] }}">{{$product['product_name'] }}</a></li>
                       <li>Sku: {{$product['sku']}}</li>
-                      <li>{{ __('Price') }}: {{$product['price_description'] }} </li>
-                      <li>{{$product['product_description'] }}</li>
+                      <li>{{ __('Price') }}: <span class="product-price">{{$product['price_description'] }}</span></li>
                     </ul>
                     @php
                       $id =  $product['id'];

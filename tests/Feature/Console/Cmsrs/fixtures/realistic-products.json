@@ -1,0 +1,38 @@
+[
+    {
+        "product_name": {"en": "PHP Programming Handbook", "pl": "Podręcznik programowania PHP"},
+        "sku": "TEST-REALISTIC-001",
+        "price": 499,
+        "product_description": {"en": "A practical PHP handbook.", "pl": "Praktyczny podręcznik PHP."},
+        "page_name": "it_books",
+        "images": [],
+        "tags": ["programming", "php"]
+    },
+    {
+        "product_name": {"en": "Primary Mathematics Workbook", "pl": "Zeszyt ćwiczeń z matematyki"},
+        "sku": "TEST-REALISTIC-002",
+        "price": 599,
+        "product_description": {"en": "Mathematics activities for primary school.", "pl": "Ćwiczenia matematyczne dla szkoły podstawowej."},
+        "page_name": "education",
+        "images": [],
+        "tags": ["primary_school", "mathematics"]
+    },
+    {
+        "product_name": {"en": "Digital Programming Guide", "pl": "Cyfrowy przewodnik programowania"},
+        "sku": "TEST-REALISTIC-003",
+        "price": 699,
+        "product_description": {"en": "A digital guide to programming.", "pl": "Cyfrowy przewodnik po programowaniu."},
+        "page_name": "e_books",
+        "images": [],
+        "tags": ["digital_learning", "programming"]
+    },
+    {
+        "product_name": {"en": "English Practice Worksheets", "pl": "Karty pracy z języka angielskiego"},
+        "sku": "TEST-REALISTIC-004",
+        "price": 799,
+        "product_description": {"en": "Printable English practice material.", "pl": "Materiały do ćwiczeń z angielskiego do druku."},
+        "page_name": "pdf_materials",
+        "images": [],
+        "tags": ["study_materials", "english_learning"]
+    }
+]

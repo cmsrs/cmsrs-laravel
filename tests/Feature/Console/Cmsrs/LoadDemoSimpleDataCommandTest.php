@@ -9,11 +9,34 @@ use App\Models\Cmsrs\Cms\Page;
 use App\Models\Cmsrs\Shop\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class LoadDemoSimpleDataCommandTest extends TestCase
 {
     use RefreshDatabase;
+
+    private string $testPublicPath;
+
+    private string $previousPublicPath;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->previousPublicPath = $this->app->publicPath();
+        $this->testPublicPath = sys_get_temp_dir().'/cmsrs-simple-load-public-'.Str::uuid();
+        $this->app->usePublicPath($this->testPublicPath);
+        File::ensureDirectoryExists($this->testPublicPath);
+    }
+
+    protected function tearDown(): void
+    {
+        $this->app->usePublicPath($this->previousPublicPath);
+        File::deleteDirectory($this->testPublicPath);
+        parent::tearDown();
+    }
 
     public function test_load_demo_data_command_runs_successfully(): void
     {

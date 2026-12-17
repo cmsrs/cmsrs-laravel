@@ -9,7 +9,8 @@
                 {"name": {"en": "Primary School", "pl": "Szkoła podstawowa"}},
                 {"name": {"en": "High School", "pl": "Szkoła średnia"}},
                 {"name": {"en": "University", "pl": "Studia wyższe"}},
-                {"name": {"en": "Self-study", "pl": "Samokształcenie"}}
+                {"name": {"en": "Advanced", "pl": "Poziom zaawansowany"}},
+                {"name": {"en": "Business", "pl": "Biznes"}}
             ]
         },
         {
@@ -22,7 +23,41 @@
                 {"name": {"en": "Databases", "pl": "Bazy danych"}},
                 {"name": {"en": "Graphic Design", "pl": "Projektowanie graficzne"}},
                 {"name": {"en": "Project Management", "pl": "Zarządzanie projektami"}},
-                {"name": {"en": "English Learning", "pl": "Nauka języka angielskiego"}}
+                {"name": {"en": "English Learning", "pl": "Nauka języka angielskiego"}},
+                {"name": {"en": "Web Development", "pl": "Tworzenie stron internetowych"}},
+                {"name": {"en": "Software Design", "pl": "Projektowanie oprogramowania"}},
+                {"name": {"en": "Digital Learning", "pl": "Nauka cyfrowa"}},
+                {"name": {"en": "Study Materials", "pl": "Materiały do nauki"}},
+                {"name": {"en": "Educational Resources", "pl": "Materiały edukacyjne"}}
+            ]
+        },
+        {
+            "category_name": {
+                "en": "Education Topics",
+                "pl": "Tematy edukacyjne"
+            },
+            "tags": [
+                {"name": {"en": "Mathematics", "pl": "Matematyka"}},
+                {"name": {"en": "Science", "pl": "Nauki przyrodnicze"}},
+                {"name": {"en": "Reading", "pl": "Czytanie"}},
+                {"name": {"en": "Creative Writing", "pl": "Kreatywne pisanie"}},
+                {"name": {"en": "History", "pl": "Historia"}},
+                {"name": {"en": "Geography", "pl": "Geografia"}},
+                {"name": {"en": "Study Skills", "pl": "Techniki uczenia się"}},
+                {"name": {"en": "Exam Preparation", "pl": "Przygotowanie do egzaminów"}}
+            ]
+        },
+        {
+            "category_name": {
+                "en": "Learning Approach",
+                "pl": "Podejście do nauki"
+            },
+            "tags": [
+                {"name": {"en": "Practical Learning", "pl": "Nauka przez praktykę"}},
+                {"name": {"en": "Step-by-Step Learning", "pl": "Nauka krok po kroku"}},
+                {"name": {"en": "Project-Based Learning", "pl": "Nauka przez projekty"}},
+                {"name": {"en": "Quick Reference", "pl": "Zwięzłe kompendium"}},
+                {"name": {"en": "Self-study", "pl": "Samokształcenie"}}
             ]
         },
         {
@@ -35,20 +70,10 @@
                 {"name": {"en": "Java", "pl": "Java"}},
                 {"name": {"en": "C++", "pl": "C++"}},
                 {"name": {"en": "Python", "pl": "Python"}},
-                {"name": {"en": "JavaScript", "pl": "JavaScript"}}
-            ]
-        },
-        {
-            "category_name": {
-                "en": "Language Level",
-                "pl": "Poziom znajomości języka"
-            },
-            "tags": [
-                {"name": {"en": "A1 - Beginner", "pl": "A1 - Początkujący"}},
-                {"name": {"en": "A2 - Elementary", "pl": "A2 - Podstawowy"}},
-                {"name": {"en": "B1 - Intermediate", "pl": "B1 - Średnio zaawansowany"}},
-                {"name": {"en": "B2 - Upper Intermediate", "pl": "B2 - Wyższy średnio zaawansowany"}},
-                {"name": {"en": "C1 - Advanced", "pl": "C1 - Zaawansowany"}}
+                {"name": {"en": "JavaScript", "pl": "JavaScript"}},
+                {"name": {"en": "Rust", "pl": "Rust"}},
+                {"name": {"en": "Go", "pl": "Go"}},
+                {"name": {"en": "TypeScript", "pl": "TypeScript"}}
             ]
         }
     ],

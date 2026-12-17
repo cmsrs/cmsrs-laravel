@@ -8,8 +8,21 @@ use Illuminate\Support\Facades\File;
 use RuntimeException;
 use Symfony\Component\Process\Process;
 
+/**
+ * @phpstan-type ProductTopic array{en: string, pl: string, tags: list<string>, education_level?: string}
+ * @phpstan-type ProductFormat array{en: string, pl: string}
+ * @phpstan-type ProductDescription array{en: string, pl: string, tags: list<string>}
+ * @phpstan-type ProductTemplate array{
+ *     topics: list<ProductTopic>,
+ *     formats: list<ProductFormat>,
+ *     description: array<int, ProductDescription>,
+ *     category_tags: list<string>
+ * }
+ */
 class RealisticProductGeneratorService
 {
+    private const MIN_PRODUCTS_PER_TAG = 2;
+
     private const CATEGORIES = [
         'books' => ['it_books', 'education'],
         'digital_products' => ['e_books', 'pdf_materials'],
@@ -26,44 +39,21 @@ class RealisticProductGeneratorService
         ['#343A40', '#9BDEAC', '#FFFFFF'],
     ];
 
-    private const TAG_IDS = [
-        'Primary School' => 1,
-        'High School' => 2,
-        'University' => 3,
-        'Self-study' => 4,
-        'Programming' => 5,
-        'Databases' => 6,
-        'Graphic Design' => 7,
-        'Project Management' => 8,
-        'English Learning' => 9,
-        'PHP' => 10,
-        'Java' => 11,
-        'C++' => 12,
-        'Python' => 13,
-        'JavaScript' => 14,
-        'A1 - Beginner' => 15,
-        'A2 - Elementary' => 16,
-        'B1 - Intermediate' => 17,
-        'B2 - Upper Intermediate' => 18,
-        'C1 - Advanced' => 19,
-    ];
-
-    private const RELATED_TAGS = [
-        1 => [9, 15], 2 => [9, 16], 3 => [9, 17], 4 => [9, 15],
-        5 => [13, 14], 6 => [13, 3], 7 => [3, 4], 8 => [3, 4],
-        9 => [15, 16],
-        10 => [5, 3], 11 => [5, 3], 12 => [5, 3], 13 => [5, 3], 14 => [5, 3],
-        15 => [9, 1], 16 => [9, 2], 17 => [9, 3], 18 => [9, 3], 19 => [9, 3],
-    ];
-
+    /** @var array<string, ProductTemplate> */
     private const PRODUCT_TEMPLATES = [
         'it_books' => [
             'topics' => [
-                ['en' => 'PHP', 'pl' => 'PHP'], ['en' => 'Python', 'pl' => 'Python'],
-                ['en' => 'JavaScript', 'pl' => 'JavaScript'], ['en' => 'Java', 'pl' => 'Java'],
-                ['en' => 'C++', 'pl' => 'C++'], ['en' => 'Databases', 'pl' => 'Bazy danych'],
-                ['en' => 'Web Development', 'pl' => 'Tworzenie stron internetowych'],
-                ['en' => 'Software Design', 'pl' => 'Projektowanie oprogramowania'],
+                ['en' => 'PHP', 'pl' => 'PHP', 'tags' => ['PHP'], 'education_level' => 'University'],
+                ['en' => 'Python', 'pl' => 'Python', 'tags' => ['Python'], 'education_level' => 'University'],
+                ['en' => 'JavaScript', 'pl' => 'JavaScript', 'tags' => ['JavaScript'], 'education_level' => 'University'],
+                ['en' => 'Rust', 'pl' => 'Rust', 'tags' => ['Rust'], 'education_level' => 'Advanced'],
+                ['en' => 'Go', 'pl' => 'Go', 'tags' => ['Go'], 'education_level' => 'Advanced'],
+                ['en' => 'TypeScript', 'pl' => 'TypeScript', 'tags' => ['TypeScript'], 'education_level' => 'Advanced'],
+                ['en' => 'Java', 'pl' => 'Java', 'tags' => ['Java'], 'education_level' => 'University'],
+                ['en' => 'C++', 'pl' => 'C++', 'tags' => ['C++'], 'education_level' => 'University'],
+                ['en' => 'Databases', 'pl' => 'Bazy danych', 'tags' => ['Databases'], 'education_level' => 'University'],
+                ['en' => 'Web Development', 'pl' => 'Tworzenie stron internetowych', 'tags' => ['Web Development'], 'education_level' => 'Advanced'],
+                ['en' => 'Software Design', 'pl' => 'Projektowanie oprogramowania', 'tags' => ['Software Design'], 'education_level' => 'Advanced'],
             ],
             'formats' => [
                 ['en' => 'Programming Handbook', 'pl' => 'Podręcznik programowania'],
@@ -72,17 +62,39 @@ class RealisticProductGeneratorService
                 ['en' => 'Complete Course', 'pl' => 'Kompletny kurs'],
             ],
             'description' => [
-                'en' => '{title} introduces {topic} through practical examples, clear explanations and guided exercises. Readers can build useful skills step by step, apply each idea in realistic projects and return to concise references while learning.',
-                'pl' => '{title} przedstawia zagadnienia związane z tematem {topic} za pomocą praktycznych przykładów, jasnych wyjaśnień i ćwiczeń. Czytelnicy rozwijają przydatne umiejętności krok po kroku, wykorzystują wiedzę w realistycznych projektach i mogą wracać do zwięzłych podsumowań.',
+                0 => [
+                    'en' => '{title} introduces {topic} through practical examples and guided exercises. Readers can apply each idea in realistic programming tasks.',
+                    'pl' => '{title} wprowadza w temat {topic} za pomocą praktycznych przykładów i ćwiczeń. Czytelnicy mogą wykorzystać każdą wskazówkę w realistycznych zadaniach programistycznych.',
+                    'tags' => ['Practical Learning'],
+                ],
+                1 => [
+                    'en' => '{title} explains {topic} in clear stages, helping readers build useful skills step by step and understand how each concept fits together.',
+                    'pl' => '{title} wyjaśnia zagadnienia związane z {topic} w kolejnych etapach, pomagając rozwijać umiejętności krok po kroku i zrozumieć powiązania między pojęciami.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                2 => [
+                    'en' => '{title} helps readers learn {topic} by planning and building realistic projects, then reviewing the decisions behind each solution.',
+                    'pl' => '{title} pomaga poznawać {topic} przez planowanie i tworzenie realistycznych projektów oraz analizę decyzji stojących za rozwiązaniami.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                3 => [
+                    'en' => '{title} is a concise reference to {topic}, with focused explanations and examples readers can revisit while working.',
+                    'pl' => '{title} to zwięzłe kompendium wiedzy o {topic}, zawierające konkretne wyjaśnienia i przykłady, do których można wracać podczas pracy.',
+                    'tags' => ['Quick Reference'],
+                ],
             ],
-            'tags' => ['Programming', 'PHP'],
+            'category_tags' => ['Programming'],
         ],
         'education' => [
             'topics' => [
-                ['en' => 'Mathematics', 'pl' => 'matematyki'], ['en' => 'Science', 'pl' => 'nauk przyrodniczych'],
-                ['en' => 'English', 'pl' => 'języka angielskiego'], ['en' => 'Reading', 'pl' => 'czytania'],
-                ['en' => 'Creative Writing', 'pl' => 'kreatywnego pisania'], ['en' => 'History', 'pl' => 'historii'],
-                ['en' => 'Geography', 'pl' => 'geografii'], ['en' => 'Study Skills', 'pl' => 'technik uczenia się'],
+                ['en' => 'Mathematics', 'pl' => 'matematyki', 'tags' => ['Mathematics'], 'education_level' => 'Primary School'],
+                ['en' => 'Science', 'pl' => 'nauk przyrodniczych', 'tags' => ['Science'], 'education_level' => 'High School'],
+                ['en' => 'English', 'pl' => 'języka angielskiego', 'tags' => ['English Learning'], 'education_level' => 'High School'],
+                ['en' => 'Reading', 'pl' => 'czytania', 'tags' => ['Reading'], 'education_level' => 'Primary School'],
+                ['en' => 'Creative Writing', 'pl' => 'kreatywnego pisania', 'tags' => ['Creative Writing'], 'education_level' => 'University'],
+                ['en' => 'History', 'pl' => 'historii', 'tags' => ['History'], 'education_level' => 'University'],
+                ['en' => 'Geography', 'pl' => 'geografii', 'tags' => ['Geography'], 'education_level' => 'High School'],
+                ['en' => 'Study Skills', 'pl' => 'technik uczenia się', 'tags' => ['Study Skills'], 'education_level' => 'Advanced'],
             ],
             'formats' => [
                 ['en' => 'Learning Adventures', 'pl' => 'Edukacyjne przygody'],
@@ -91,17 +103,39 @@ class RealisticProductGeneratorService
                 ['en' => 'Skills Builder', 'pl' => 'Trening umiejętności'],
             ],
             'description' => [
-                'en' => '{title} helps learners explore {topic} with age-appropriate activities, focused examples and friendly explanations. Its clear structure supports classroom learning and independent practice while helping students build confidence step by step.',
-                'pl' => '{title} pomaga poznawać {topic} dzięki ćwiczeniom dopasowanym do wieku, konkretnym przykładom i przystępnym wyjaśnieniom. Przejrzysty układ wspiera naukę w szkole i samodzielne ćwiczenia, pomagając rozwijać pewność siebie krok po kroku.',
+                0 => [
+                    'en' => '{title} introduces {topic} with practical examples and friendly activities that help learners connect new ideas with everyday situations.',
+                    'pl' => '{title} przedstawia zagadnienia związane z {topic} za pomocą praktycznych przykładów i przystępnych ćwiczeń, które łączą nowe pojęcia z codziennymi sytuacjami.',
+                    'tags' => ['Practical Learning'],
+                ],
+                1 => [
+                    'en' => '{title} guides learners through {topic} in small, clear steps, with explanations and activities that build confidence as they progress.',
+                    'pl' => '{title} prowadzi przez zagadnienia związane z {topic} małymi, zrozumiałymi krokami. Wyjaśnienia i ćwiczenia pomagają nabierać pewności w miarę postępów.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                2 => [
+                    'en' => '{title} turns {topic} into engaging activities and small projects that let learners practise ideas and share what they discover.',
+                    'pl' => '{title} zamienia naukę {topic} w ciekawe ćwiczenia i małe projekty, które pozwalają wykorzystać wiedzę i podzielić się odkryciami.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                3 => [
+                    'en' => '{title} offers a clear recap of {topic}, with key facts and examples learners can revisit during lessons or revision.',
+                    'pl' => '{title} zawiera przejrzyste podsumowanie zagadnień związanych z {topic}, najważniejsze informacje i przykłady przydatne podczas lekcji oraz powtórek.',
+                    'tags' => ['Quick Reference'],
+                ],
             ],
-            'tags' => ['Primary School', 'English Learning'],
+            'category_tags' => ['Educational Resources'],
         ],
         'e_books' => [
             'topics' => [
-                ['en' => 'Programming', 'pl' => 'programowania'], ['en' => 'Language Learning', 'pl' => 'nauki języków'],
-                ['en' => 'Personal Development', 'pl' => 'rozwoju osobistego'], ['en' => 'Design', 'pl' => 'projektowania'],
-                ['en' => 'Data Skills', 'pl' => 'pracy z danymi'], ['en' => 'Project Management', 'pl' => 'zarządzania projektami'],
-                ['en' => 'Digital Creativity', 'pl' => 'cyfrowej kreatywności'], ['en' => 'Self-study', 'pl' => 'samodzielnej nauki'],
+                ['en' => 'Programming', 'pl' => 'programowania', 'tags' => ['Programming']],
+                ['en' => 'Language Learning', 'pl' => 'nauki języków', 'tags' => ['English Learning']],
+                ['en' => 'Personal Development', 'pl' => 'rozwoju osobistego', 'tags' => ['Self-study']],
+                ['en' => 'Design', 'pl' => 'projektowania', 'tags' => ['Graphic Design']],
+                ['en' => 'Data Skills', 'pl' => 'pracy z danymi', 'tags' => ['Databases']],
+                ['en' => 'Project Management', 'pl' => 'zarządzania projektami', 'tags' => ['Project Management'], 'education_level' => 'Business'],
+                ['en' => 'Digital Creativity', 'pl' => 'cyfrowej kreatywności', 'tags' => ['Graphic Design']],
+                ['en' => 'Self-study', 'pl' => 'samodzielnej nauki', 'tags' => ['Self-study']],
             ],
             'formats' => [
                 ['en' => 'Digital Learning Guide', 'pl' => 'Cyfrowy przewodnik edukacyjny'],
@@ -110,17 +144,39 @@ class RealisticProductGeneratorService
                 ['en' => 'Skills Course', 'pl' => 'Kurs rozwijający umiejętności'],
             ],
             'description' => [
-                'en' => '{title} is a flexible digital resource for readers developing their knowledge of {topic}. It combines concise lessons, practical examples and review activities, making it easy to study at your own pace and revisit key ideas whenever needed.',
-                'pl' => '{title} to elastyczny materiał cyfrowy dla osób rozwijających wiedzę z zakresu {topic}. Łączy zwięzłe lekcje, praktyczne przykłady i ćwiczenia utrwalające, dzięki czemu można uczyć się we własnym tempie i wracać do ważnych zagadnień.',
+                0 => [
+                    'en' => '{title} develops knowledge of {topic} with practical examples and short activities readers can use in their own learning routine.',
+                    'pl' => '{title} rozwija wiedzę z zakresu {topic} za pomocą praktycznych przykładów i krótkich ćwiczeń, które można włączyć do własnego planu nauki.',
+                    'tags' => ['Practical Learning'],
+                ],
+                1 => [
+                    'en' => '{title} breaks {topic} into focused lessons, helping readers study at their own pace and build understanding one step at a time.',
+                    'pl' => '{title} dzieli zagadnienia związane z {topic} na krótkie lekcje, dzięki którym można uczyć się we własnym tempie i rozwijać wiedzę krok po kroku.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                2 => [
+                    'en' => '{title} uses practical challenges to help readers apply {topic}, review their progress and turn new ideas into useful skills.',
+                    'pl' => '{title} wykorzystuje praktyczne zadania, aby pomóc zastosować wiedzę z zakresu {topic}, ocenić postępy i zamienić nowe pomysły w przydatne umiejętności.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                3 => [
+                    'en' => '{title} gathers the key ideas about {topic} in a concise digital reference that readers can return to whenever they need a reminder.',
+                    'pl' => '{title} zbiera najważniejsze informacje o {topic} w zwięzłym cyfrowym kompendium, do którego można wrócić w razie potrzeby.',
+                    'tags' => ['Quick Reference'],
+                ],
             ],
-            'tags' => ['Self-study', 'University'],
+            'category_tags' => ['Digital Learning'],
         ],
         'pdf_materials' => [
             'topics' => [
-                ['en' => 'English Vocabulary', 'pl' => 'słownictwa angielskiego'], ['en' => 'Programming Basics', 'pl' => 'podstaw programowania'],
-                ['en' => 'Mathematics', 'pl' => 'matematyki'], ['en' => 'Graphic Design', 'pl' => 'grafiki komputerowej'],
-                ['en' => 'Exam Preparation', 'pl' => 'przygotowania do egzaminów'], ['en' => 'Database Design', 'pl' => 'projektowania baz danych'],
-                ['en' => 'Project Planning', 'pl' => 'planowania projektów'], ['en' => 'Language Practice', 'pl' => 'ćwiczeń językowych'],
+                ['en' => 'English Vocabulary', 'pl' => 'słownictwa angielskiego', 'tags' => ['English Learning']],
+                ['en' => 'Programming Basics', 'pl' => 'podstaw programowania', 'tags' => ['Programming']],
+                ['en' => 'Mathematics', 'pl' => 'matematyki', 'tags' => ['Mathematics']],
+                ['en' => 'Graphic Design', 'pl' => 'grafiki komputerowej', 'tags' => ['Graphic Design']],
+                ['en' => 'Exam Preparation', 'pl' => 'przygotowania do egzaminów', 'tags' => ['Exam Preparation']],
+                ['en' => 'Database Design', 'pl' => 'projektowania baz danych', 'tags' => ['Databases']],
+                ['en' => 'Project Planning', 'pl' => 'planowania projektów', 'tags' => ['Project Management'], 'education_level' => 'Business'],
+                ['en' => 'Language Practice', 'pl' => 'ćwiczeń językowych', 'tags' => ['English Learning']],
             ],
             'formats' => [
                 ['en' => 'Printable Practice Pack', 'pl' => 'Pakiet ćwiczeń do druku'],
@@ -129,10 +185,28 @@ class RealisticProductGeneratorService
                 ['en' => 'Revision Workbook', 'pl' => 'Zeszyt powtórkowy'],
             ],
             'description' => [
-                'en' => '{title} offers a convenient collection of printable material about {topic}. Short explanations, structured worksheets and review prompts help learners practise independently, track their progress and focus on the skills they want to improve.',
-                'pl' => '{title} to wygodny zestaw materiałów do druku poświęconych tematowi {topic}. Krótkie wyjaśnienia, uporządkowane karty pracy i zadania powtórkowe pomagają ćwiczyć samodzielnie, śledzić postępy i rozwijać wybrane umiejętności.',
+                0 => [
+                    'en' => '{title} provides printable activities about {topic}, with practical tasks that help learners practise a new skill straight away.',
+                    'pl' => '{title} zawiera materiały do druku o {topic} oraz praktyczne zadania, które pozwalają od razu ćwiczyć nową umiejętność.',
+                    'tags' => ['Practical Learning'],
+                ],
+                1 => [
+                    'en' => '{title} organises {topic} into clear exercises that guide learners from the basics to more confident independent practice.',
+                    'pl' => '{title} porządkuje zagadnienia związane z {topic} w przejrzyste ćwiczenia, które prowadzą od podstaw do coraz bardziej samodzielnej pracy.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                2 => [
+                    'en' => '{title} helps learners practise {topic} through structured worksheets, short challenges and activities they can complete at their own pace.',
+                    'pl' => '{title} pomaga ćwiczyć {topic} za pomocą uporządkowanych kart pracy, krótkich zadań i aktywności, które można wykonywać we własnym tempie.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                3 => [
+                    'en' => '{title} collects useful notes and review prompts about {topic}, making it easy to revisit important points before the next task or exam.',
+                    'pl' => '{title} zawiera przydatne notatki i zadania powtórkowe dotyczące {topic}, które ułatwiają przypomnienie najważniejszych zagadnień przed kolejnym zadaniem lub egzaminem.',
+                    'tags' => ['Quick Reference'],
+                ],
             ],
-            'tags' => ['Self-study', 'University'],
+            'category_tags' => ['Study Materials'],
         ],
     ];
 
@@ -145,7 +219,7 @@ class RealisticProductGeneratorService
      *
      * @return array{products: int, categories: array<string, int>, output: string}
      */
-    public function generate(int $count = 64): array
+    public function generate(int $count = 88): array
     {
         if ($count < 1) {
             throw new RuntimeException('Product count must be greater than zero.');
@@ -153,6 +227,7 @@ class RealisticProductGeneratorService
 
         $categoryPageNames = $this->categoryPageNames();
         $rows = $this->makeProducts($count, $categoryPageNames);
+        $this->assertProductTagCoverage($rows, $count);
         $outputRoot = $this->output->clear();
 
         $categoryCounts = array_fill_keys($categoryPageNames, 0);
@@ -211,7 +286,10 @@ class RealisticProductGeneratorService
         ];
     }
 
-    /** @return list<array<string, mixed>> */
+    /**
+     * @param  list<string>  $categoryNames
+     * @return list<array<string, mixed>>
+     */
     private function makeProducts(int $count, array $categoryNames): array
     {
         $products = [];
@@ -229,15 +307,29 @@ class RealisticProductGeneratorService
                 'en' => $topic['en'].' '.$format['en'].' '.$edition,
                 'pl' => $format['pl'].': '.$topic['pl'].' '.$edition,
             ];
+            $descriptionIndex = $sequence % count($template['description']);
+            $descriptionTemplate = $template['description'][$descriptionIndex];
             $description = [
-                'en' => str_replace(['{title}', '{topic}'], [$name['en'], $topic['en']], $template['description']['en']),
-                'pl' => str_replace(['{title}', '{topic}'], [$name['pl'], $topic['pl']], $template['description']['pl']),
+                'en' => str_replace(['{title}', '{topic}'], [$name['en'], $topic['en']], $descriptionTemplate['en']),
+                'pl' => str_replace(['{title}', '{topic}'], [$name['pl'], $topic['pl']], $descriptionTemplate['pl']),
             ];
-            $tags = $template['tags'];
-            $tagId = self::TAG_IDS[$tags[0]];
-            $tagNamesById = array_flip(self::TAG_IDS);
-            $relatedTagNames = array_map(static fn (int $id): string => $tagNamesById[$id], self::RELATED_TAGS[$tagId] ?? []);
-            $tagNames = array_values(array_unique(array_merge($tags, $relatedTagNames)));
+            $educationLevel = $this->topicEducationLevel($topic);
+            $tagNames = [];
+            foreach ($template['category_tags'] as $tagName) {
+                if (is_string($tagName)) {
+                    $tagNames[] = $tagName;
+                }
+            }
+            if ($educationLevel !== null) {
+                $tagNames[] = $educationLevel;
+            }
+            foreach ($topic['tags'] as $tagName) {
+                $tagNames[] = $tagName;
+            }
+            foreach ($descriptionTemplate['tags'] as $tagName) {
+                $tagNames[] = $tagName;
+            }
+            $tagNames = array_values(array_unique($tagNames));
 
             $products[] = [
                 'product_name' => $name,
@@ -251,6 +343,48 @@ class RealisticProductGeneratorService
         }
 
         return $products;
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $products
+     */
+    private function assertProductTagCoverage(array $products, int $requestedCount): void
+    {
+        $maximumTopicCount = 0;
+        foreach (self::PRODUCT_TEMPLATES as $template) {
+            $maximumTopicCount = max($maximumTopicCount, count($template['topics']));
+        }
+        $minimumCompleteCatalogSize = $maximumTopicCount
+            * count($this->categoryPageNames())
+            * self::MIN_PRODUCTS_PER_TAG;
+
+        // Small generated samples intentionally use only a subset of the full tag catalog.
+        if ($requestedCount < $minimumCompleteCatalogSize) {
+            return;
+        }
+
+        $tagCounts = [];
+        foreach ($products as $product) {
+            foreach ($product['tags_name'] as $tagName) {
+                $tagCounts[$tagName] = ($tagCounts[$tagName] ?? 0) + 1;
+            }
+        }
+
+        foreach ($tagCounts as $tagName => $productCount) {
+            if ($productCount < self::MIN_PRODUCTS_PER_TAG) {
+                throw new RuntimeException(
+                    "Product tag '{$tagName}' is assigned to fewer than ".self::MIN_PRODUCTS_PER_TAG.' products.',
+                );
+            }
+        }
+    }
+
+    /** @param ProductTopic $topic */
+    private function topicEducationLevel(array $topic): ?string
+    {
+        $educationLevel = $topic['education_level'] ?? null;
+
+        return is_string($educationLevel) ? $educationLevel : null;
     }
 
     /** @return list<string> */

@@ -5,11 +5,30 @@ declare(strict_types=1);
 namespace Tests\Feature\Console\Cmsrs;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class CreateSiteMapTest extends TestCase
 {
     use RefreshDatabase;
+
+    private string $testPublicPath;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->testPublicPath = sys_get_temp_dir().'/cmsrs-sitemap-test-'.Str::uuid();
+        $this->app->usePublicPath($this->testPublicPath);
+        File::ensureDirectoryExists($this->testPublicPath);
+    }
+
+    protected function tearDown(): void
+    {
+        File::deleteDirectory($this->testPublicPath);
+        parent::tearDown();
+    }
 
     public function test_create_site_map_command_runs_successfully(): void
     {

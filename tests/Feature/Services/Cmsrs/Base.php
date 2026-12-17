@@ -17,6 +17,8 @@ use App\Services\Cmsrs\Navigation\UrlService;
 use App\Services\Cmsrs\Shop\Product\ProductDataService;
 use App\Services\Cmsrs\Translation\TranslationReader;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Tests\Support\RestDoc;
 use Tests\TestCase;
 
@@ -25,6 +27,8 @@ class Base extends TestCase
     protected $token;
 
     protected RestDoc $restDoc;
+
+    private string $testPublicPath;
 
     /** Create two translated tags for a page or product documentation example. */
     protected function createDocumentationTags(string $tagEntityType): array
@@ -90,12 +94,17 @@ class Base extends TestCase
     {
         parent::setUp();
 
+        $this->testPublicPath = sys_get_temp_dir().'/cmsrs-public-test-'.Str::uuid();
+        $this->app->usePublicPath($this->testPublicPath);
+        File::ensureDirectoryExists($this->testPublicPath);
+
         $this->restDoc = new RestDoc;
     }
 
     protected function tearDown(): void
     {
         $this->deleteImagesFromFs();
+        File::deleteDirectory($this->testPublicPath);
         parent::tearDown();
     }
 

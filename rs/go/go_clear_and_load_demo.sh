@@ -1,3 +1,9 @@
+if [ -n "${1:-}" ]; then
+    PRODUCT_COUNT="$1"
+else
+    PRODUCT_COUNT=88
+fi
+
 sudo rm -rf public/images/page
 sudo rm -rf public/images/product
 ./rs/go/go_privilege.sh 
@@ -10,8 +16,8 @@ php artisan db:seed
 
 
 ###without demo data - start (comment  this line)
-# generate imgs products (save in storage/app/demo/realistic/products), and products.json file, parameters: count of products to generate, 64 is the default value, you can change it to any number you want
-php artisan cmsrs:generate-realistic-products 64
+# generate imgs products (save in storage/app/demo/realistic/products), and products.json file, parameters: count of products to generate, 88 is the default value, you can change it to any number you want
+php artisan cmsrs:generate-realistic-products "$PRODUCT_COUNT"
 php artisan cmsrs:load-demo-data
 
 #generate images and products.json file is not needed

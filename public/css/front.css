@@ -19,6 +19,10 @@ body {
   height: 70px;
 }
 
+.text-justify {
+  text-align: justify;
+}
+
 /**-- GALLERY --**/
 
  /* Style the Image Used to Trigger the Modal */

@@ -160,41 +160,47 @@ class LoadDemoDataCommand extends Command
      */
     private function getDataSaveCheckout(array $products, int $i): array
     {
-        $prod0 = empty($products[0]) ? exit("can't find product0 to checkout") : $products[0];
-        $prod1 = empty($products[1]) ? exit("can't find product1 to checkout") : $products[1];
-        $prod2 = empty($products[2]) ? exit("can't find product2 to checkout") : $products[2];
-        $prod3 = empty($products[3]) ? exit("can't find product3 to checkout") : $products[3];
+        $productsCount = 8; //we take only first 8 products for checkout (see: simle demo)
+        $prods = [];   
+        for ($j = 0; $j < $productsCount; $j++) {
+            if (empty($products[$j])) {
+                exit("can't find product{$j} to checkout");
+            }
+            if (empty($products[$j]->id)) {
+                exit("product{$j} id not occur");
+            }
 
-        if (empty($prod0->id) || empty($prod1->id) || empty($prod2->id) || empty($prod3->id)) {
-            exit('product id not occur');
+            $prods[$j] = $products[$j];
         }
-
+        
         $client = self::DEMO_CLIENTS[$i - 1];
         [$firstName, $lastName] = explode(' ', $client['name'], 2);
 
-        $data =
 
-        [
-            'products' => [
+        $products = [
                 0 => [
-                    'id' => $prod0->id,
+                    'id' => $prods[0]->id,
                     'qty' => (($i + 1) % 4) + 1, // we don't  want 0, therefore we add 1 at the end
                 ],
 
                 1 => [
-                    'id' => $prod1->id,
+                    'id' => $prods[1]->id,
                     'qty' => (($i + 2) % 4) + 1,
                 ],
                 2 => [
-                    'id' => $prod2->id,
+                    'id' => $prods[2]->id,
                     'qty' => (($i + 3) % 4) + 1,
                 ],
                 3 => [
-                    'id' => $prod3->id,
+                    'id' => $prods[3]->id,
                     'qty' => (($i + 4) % 4) + 1,
                 ],
 
-            ],
+            ];
+
+        $data =
+        [
+            'products' => $products,
             'lang' => 'en',
             'email' => $client['email'],
             'first_name' => $firstName,

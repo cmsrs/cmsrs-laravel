@@ -21,6 +21,8 @@ use Symfony\Component\Process\Process;
  */
 class RealisticProductGeneratorService
 {
+    public const MIN_PRODUCTS = 64;
+
     private const MIN_PRODUCTS_PER_TAG = 2;
 
     private const CATEGORIES = [

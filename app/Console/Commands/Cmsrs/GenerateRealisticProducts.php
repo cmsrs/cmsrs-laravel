@@ -15,16 +15,17 @@ class GenerateRealisticProducts extends Command
     protected $description = 'Generate realistic demo products and cover images';
 
     public function handle(RealisticProductGeneratorService $generator): int
-    {    
-        $count = filter_var($this->argument('count'), FILTER_VALIDATE_INT);        
+    {
+        $count = filter_var($this->argument('count'), FILTER_VALIDATE_INT);
         if ($count === false || $count < 1) {
             $this->error('The product count must be a positive integer.');
 
             return self::FAILURE;
         }
 
-        if ($count < RealisticProductGeneratorService::MIN_PRODUCTS ) {
+        if ($count < RealisticProductGeneratorService::MIN_PRODUCTS) {
             $this->warn('The product count is less than '.RealisticProductGeneratorService::MIN_PRODUCTS.'. This may result in a limited variety of products.');
+
             return self::FAILURE;
         }
 

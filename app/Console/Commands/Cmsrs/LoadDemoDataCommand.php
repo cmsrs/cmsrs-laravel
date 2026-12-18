@@ -160,8 +160,8 @@ class LoadDemoDataCommand extends Command
      */
     private function getDataSaveCheckout(array $products, int $i): array
     {
-        $productsCount = 8; //we take only first 8 products for checkout (see: simle demo)
-        $prods = [];   
+        $productsCount = 8; // we take only first 8 products for checkout (see: simle demo)
+        $prods = [];
         for ($j = 0; $j < $productsCount; $j++) {
             if (empty($products[$j])) {
                 exit("can't find product{$j} to checkout");
@@ -172,31 +172,25 @@ class LoadDemoDataCommand extends Command
 
             $prods[$j] = $products[$j];
         }
-        
+
         $client = self::DEMO_CLIENTS[$i - 1];
         [$firstName, $lastName] = explode(' ', $client['name'], 2);
 
+        // Number of products: 1-4, deterministic
+        $numberOfProducts = ($i % 4) + 1;
 
-        $products = [
-                0 => [
-                    'id' => $prods[0]->id,
-                    'qty' => (($i + 1) % 4) + 1, // we don't  want 0, therefore we add 1 at the end
-                ],
+        // Select products deterministically
+        $products = [];
 
-                1 => [
-                    'id' => $prods[1]->id,
-                    'qty' => (($i + 2) % 4) + 1,
-                ],
-                2 => [
-                    'id' => $prods[2]->id,
-                    'qty' => (($i + 3) % 4) + 1,
-                ],
-                3 => [
-                    'id' => $prods[3]->id,
-                    'qty' => (($i + 4) % 4) + 1,
-                ],
+        for ($j = 0; $j < $numberOfProducts; $j++) {
+            // Product index depends on $i and $j
+            $productIndex = ($i * 3 + $j * 2) % $productsCount;
 
+            $products[] = [
+                'id' => $prods[$productIndex]->id,
+                'qty' => (($i + $j) % 4) + 1,
             ];
+        }
 
         $data =
         [

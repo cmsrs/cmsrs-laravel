@@ -261,6 +261,11 @@ class LoadDemoDataCommand extends Command
         /* - comments - optional -- */
         /* ----------------------- */
         $products = $this->MenusPagesProducts();
+        // if ($products === []) {
+        //     $this->error('At least one product is required to create demo checkouts.');
+
+        //     return self::FAILURE;
+        // }
 
         /* --------------------- */
         /* --- contacts -------- */

@@ -34,5 +34,41 @@
         "page_name": "pdf_materials",
         "images": [],
         "tags": ["study_materials", "english_learning"]
+    },
+    {
+        "product_name": {"en": "Java Fundamentals Guide", "pl": "Przewodnik po podstawach Javy"},
+        "sku": "TEST-REALISTIC-005",
+        "price": 899,
+        "product_description": {"en": "A beginner-friendly guide to Java programming.", "pl": "Przystępny przewodnik po programowaniu w Javie."},
+        "page_name": "it_books",
+        "images": [],
+        "tags": ["programming", "java"]
+    },
+    {
+        "product_name": {"en": "Science Discovery Workbook", "pl": "Zeszyt ćwiczeń z przyrody"},
+        "sku": "TEST-REALISTIC-006",
+        "price": 999,
+        "product_description": {"en": "Hands-on science activities for school students.", "pl": "Praktyczne ćwiczenia przyrodnicze dla uczniów."},
+        "page_name": "education",
+        "images": [],
+        "tags": ["primary_school", "science"]
+    },
+    {
+        "product_name": {"en": "Web Development Starter Kit", "pl": "Zestaw na start z tworzenia stron"},
+        "sku": "TEST-REALISTIC-007",
+        "price": 1099,
+        "product_description": {"en": "A practical introduction to building modern websites.", "pl": "Praktyczne wprowadzenie do tworzenia nowoczesnych stron."},
+        "page_name": "e_books",
+        "images": [],
+        "tags": ["web_development", "javascript"]
+    },
+    {
+        "product_name": {"en": "English Grammar Practice Pack", "pl": "Zestaw ćwiczeń z gramatyki angielskiej"},
+        "sku": "TEST-REALISTIC-008",
+        "price": 1199,
+        "product_description": {"en": "Printable exercises for practicing English grammar.", "pl": "Ćwiczenia do druku pomagające utrwalać gramatykę angielską."},
+        "page_name": "pdf_materials",
+        "images": [],
+        "tags": ["english_learning", "study_materials"]
     }
 ]

@@ -1,7 +1,7 @@
 if [ -n "${1:-}" ]; then
     PRODUCT_COUNT="$1"
 else
-    PRODUCT_COUNT=88
+    PRODUCT_COUNT=8
 fi
 
 sudo rm -rf public/images/page

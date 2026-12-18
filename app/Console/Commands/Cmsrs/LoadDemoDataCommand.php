@@ -10,6 +10,7 @@ use App\Enums\Cmsrs\Tag\TagCategoryType;
 use App\Models\Cmsrs\Cms\Comment;
 use App\Models\Cmsrs\Shop\Product;
 use App\Models\User;
+use App\Services\Cmsrs\Cli\RealisticProductGeneratorService;
 use App\Services\Cmsrs\Cms\ContactService;
 use App\Services\Cmsrs\Shop\DeliverService;
 use App\Services\Cmsrs\Shop\PaymentService;
@@ -160,7 +161,7 @@ class LoadDemoDataCommand extends Command
      */
     private function getDataSaveCheckout(array $products, int $i): array
     {
-        $productsCount = 8; // we take only first 8 products for checkout (see: simle demo)
+        $productsCount = RealisticProductGeneratorService::MIN_PRODUCTS; // we take only first 8 products for checkout (see: simle demo)
         $prods = [];
         for ($j = 0; $j < $productsCount; $j++) {
             if (empty($products[$j])) {

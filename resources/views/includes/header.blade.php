@@ -6,7 +6,7 @@
 <div id="currency" data-currency="{{ $currency }}"></div>          
 
 @if (config('cmsrs.demo'))
-  <div class="alert alert-danger rounded-0 mb-0 text-center" role="alert">
+  <div class="container alert alert-danger py-1 mb-0 text-center" role="alert">
     {{ __('This demo version was created solely for demonstration purposes. All products in the store are test products, and the store does not sell real products.') }}
   </div>
 @endif

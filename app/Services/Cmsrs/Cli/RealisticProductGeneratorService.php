@@ -82,6 +82,46 @@ class RealisticProductGeneratorService
                     'pl' => '{title} to zwięzłe kompendium wiedzy o {topic}, zawierające konkretne wyjaśnienia i przykłady, do których można wracać podczas pracy.',
                     'tags' => ['Quick Reference'],
                 ],
+                4 => [
+                    'en' => '{title} shows how to solve common problems with {topic} using well-explained examples and repeatable techniques.',
+                    'pl' => '{title} pokazuje, jak rozwiązywać typowe problemy z zakresu {topic}, wykorzystując dobrze opisane przykłady i sprawdzone techniki.',
+                    'tags' => ['Practical Learning'],
+                ],
+                5 => [
+                    'en' => '{title} combines concise theory with exercises that help readers test their understanding of {topic} and develop working confidence.',
+                    'pl' => '{title} łączy zwięzłą teorię z ćwiczeniami, które pomagają sprawdzić wiedzę o {topic} i nabrać pewności w praktyce.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                6 => [
+                    'en' => '{title} is organised around practical {topic} projects, from the first design decision to a complete, reviewable result.',
+                    'pl' => '{title} skupia się na praktycznych projektach związanych z {topic}, od pierwszej decyzji projektowej aż po gotowe i możliwe do przeanalizowania rozwiązanie.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                7 => [
+                    'en' => '{title} provides a compact guide to essential {topic} concepts, useful when readers need accurate answers quickly.',
+                    'pl' => '{title} stanowi zwięzły przewodnik po najważniejszych zagadnieniach związanych z {topic}, przydatny, gdy potrzebna jest szybka i dokładna odpowiedź.',
+                    'tags' => ['Quick Reference'],
+                ],
+                8 => [
+                    'en' => '{title} connects {topic} fundamentals with hands-on tasks and notes that explain what to do, why it matters and how to improve.',
+                    'pl' => '{title} łączy podstawy {topic} z praktycznymi zadaniami i komentarzami wyjaśniającymi, co robić, dlaczego to ważne i jak poprawiać wyniki.',
+                    'tags' => ['Practical Learning'],
+                ],
+                9 => [
+                    'en' => '{title} progresses from core {topic} principles to increasingly independent exercises, making each stage easier to follow.',
+                    'pl' => '{title} prowadzi od podstawowych zasad {topic} do coraz bardziej samodzielnych ćwiczeń, dzięki czemu każdy etap jest prostszy do opanowania.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                10 => [
+                    'en' => '{title} encourages readers to build, test and refine {topic} projects while recognising common mistakes and better alternatives.',
+                    'pl' => '{title} zachęca do tworzenia, testowania i ulepszania projektów związanych z {topic}, jednocześnie wskazując typowe błędy i lepsze rozwiązania.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                11 => [
+                    'en' => '{title} offers quick summaries of {topic}, selected examples and practical pointers for frequent use during development.',
+                    'pl' => '{title} oferuje krótkie podsumowania zagadnień związanych z {topic}, wybrane przykłady i praktyczne wskazówki przydatne podczas pracy.',
+                    'tags' => ['Quick Reference'],
+                ],
             ],
             'category_tags' => ['Programming'],
         ],
@@ -121,6 +161,46 @@ class RealisticProductGeneratorService
                 3 => [
                     'en' => '{title} offers a clear recap of {topic}, with key facts and examples learners can revisit during lessons or revision.',
                     'pl' => '{title} zawiera przejrzyste podsumowanie zagadnień związanych z {topic}, najważniejsze informacje i przykłady przydatne podczas lekcji oraz powtórek.',
+                    'tags' => ['Quick Reference'],
+                ],
+                4 => [
+                    'en' => '{title} presents {topic} through everyday examples and guided questions that help learners explore and apply new ideas.',
+                    'pl' => '{title} przedstawia {topic} na podstawie codziennych przykładów i pytań naprowadzających, które pomagają odkrywać i stosować nowe informacje.',
+                    'tags' => ['Practical Learning'],
+                ],
+                5 => [
+                    'en' => '{title} develops {topic} through gradual explanations, regular practice and checkpoints that make progress easy to notice.',
+                    'pl' => '{title} rozwija umiejętności związane z {topic} poprzez stopniowe wyjaśnienia, regularne ćwiczenia i punkty sprawdzające postępy.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                6 => [
+                    'en' => '{title} invites learners to investigate {topic} through mini-projects, creative challenges and opportunities to explain their thinking.',
+                    'pl' => '{title} zachęca do poznawania {topic} poprzez małe projekty, kreatywne wyzwania i możliwość opisania własnego toku myślenia.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                7 => [
+                    'en' => '{title} brings together the essential facts about {topic} in a clear format that supports lessons and revision.',
+                    'pl' => '{title} zestawia najważniejsze informacje o {topic} w przejrzystym układzie wspierającym lekcje i powtórki.',
+                    'tags' => ['Quick Reference'],
+                ],
+                8 => [
+                    'en' => '{title} uses realistic practice situations to build understanding of {topic} and encourage confident, independent learning.',
+                    'pl' => '{title} wykorzystuje realistyczne sytuacje ćwiczeniowe do rozwijania wiedzy o {topic} i zachęcania do pewnej, samodzielnej nauki.',
+                    'tags' => ['Practical Learning'],
+                ],
+                9 => [
+                    'en' => '{title} explains {topic} from foundational ideas to final practice, giving learners clear evidence of what they have mastered.',
+                    'pl' => '{title} wyjaśnia {topic} od podstawowych pojęć aż po końcowe ćwiczenia, pozwalając zauważyć, co zostało już opanowane.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                10 => [
+                    'en' => '{title} turns {topic} into collaborative tasks and achievable projects that develop knowledge while keeping learning engaging.',
+                    'pl' => '{title} zamienia naukę {topic} w zadania zespołowe i osiągalne projekty, które rozwijają wiedzę i utrzymują zaangażowanie.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                11 => [
+                    'en' => '{title} is a handy overview of {topic} with key terms, examples and prompts to make revision more efficient.',
+                    'pl' => '{title} to praktyczny przegląd {topic} z kluczowymi pojęciami, przykładami i pytaniami usprawniającymi powtórkę.',
                     'tags' => ['Quick Reference'],
                 ],
             ],
@@ -164,6 +244,46 @@ class RealisticProductGeneratorService
                     'pl' => '{title} zbiera najważniejsze informacje o {topic} w zwięzłym cyfrowym kompendium, do którego można wrócić w razie potrzeby.',
                     'tags' => ['Quick Reference'],
                 ],
+                4 => [
+                    'en' => '{title} helps readers turn {topic} concepts into practical results through examples, reflection prompts and short exercises.',
+                    'pl' => '{title} pomaga zamienić wiedzę o {topic} w praktyczne rezultaty dzięki przykładom, pytaniom refleksyjnym i krótkim ćwiczeniom.',
+                    'tags' => ['Practical Learning'],
+                ],
+                5 => [
+                    'en' => '{title} moves through {topic} in manageable sections, combining explanations with checkpoints for steady progress.',
+                    'pl' => '{title} prowadzi przez {topic} w krótkich sekcjach, łącząc wyjaśnienia z punktami kontrolnymi umożliwiającymi stały postęp.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                6 => [
+                    'en' => '{title} gives readers practical {topic} challenges, encouraging them to plan, test and improve each solution.',
+                    'pl' => '{title} proponuje praktyczne wyzwania związane z {topic}, zachęcając do planowania, testowania i ulepszania każdego rozwiązania.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                7 => [
+                    'en' => '{title} provides a compact digital overview of {topic}, with essential definitions and examples for rapid review.',
+                    'pl' => '{title} oferuje zwięzły cyfrowy przegląd {topic} z najważniejszymi definicjami i przykładami do szybkiej powtórki.',
+                    'tags' => ['Quick Reference'],
+                ],
+                8 => [
+                    'en' => '{title} applies {topic} to realistic situations and shows readers how to adapt proven methods to their own goals.',
+                    'pl' => '{title} stosuje wiedzę o {topic} w realistycznych sytuacjach i pokazuje, jak dostosować sprawdzające się metody do własnych celów.',
+                    'tags' => ['Practical Learning'],
+                ],
+                9 => [
+                    'en' => '{title} builds {topic} skills through a carefully sequenced series of lessons, examples and short reviews.',
+                    'pl' => '{title} rozwija umiejętności związane z {topic} poprzez przemyślaną serię lekcji, przykładów i krótkich powtórek.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                10 => [
+                    'en' => '{title} focuses on completing useful {topic} projects, helping readers assess decisions and improve the final outcome.',
+                    'pl' => '{title} skupia się na realizacji użytecznych projektów związanych z {topic}, pomagając oceniać decyzje i poprawiać końcowy rezultat.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                11 => [
+                    'en' => '{title} keeps the most useful {topic} ideas close at hand, from key principles to concise examples and reminders.',
+                    'pl' => '{title} udostępnia najważniejsze informacje o {topic}, od kluczowych zasad po zwięzłe przykłady i przypomnienia.',
+                    'tags' => ['Quick Reference'],
+                ],
             ],
             'category_tags' => ['Digital Learning'],
         ],
@@ -203,6 +323,46 @@ class RealisticProductGeneratorService
                 3 => [
                     'en' => '{title} collects useful notes and review prompts about {topic}, making it easy to revisit important points before the next task or exam.',
                     'pl' => '{title} zawiera przydatne notatki i zadania powtórkowe dotyczące {topic}, które ułatwiają przypomnienie najważniejszych zagadnień przed kolejnym zadaniem lub egzaminem.',
+                    'tags' => ['Quick Reference'],
+                ],
+                4 => [
+                    'en' => '{title} offers printable {topic} activities based on real tasks, with spaces for answers and opportunities to check progress.',
+                    'pl' => '{title} oferuje do druku ćwiczenia z zakresu {topic} oparte na praktycznych zadaniach, z miejscem na odpowiedzi i możliwość sprawdzenia postępów.',
+                    'tags' => ['Practical Learning'],
+                ],
+                5 => [
+                    'en' => '{title} sequences {topic} exercises from easy warm-ups to more demanding practice in a clear and approachable way.',
+                    'pl' => '{title} układa ćwiczenia dotyczące {topic} od prostych przygotowań do bardziej wymagających zadań w przejrzysty i przystępny sposób.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                6 => [
+                    'en' => '{title} combines {topic} worksheets into mini-projects that let learners apply several skills within one meaningful task.',
+                    'pl' => '{title} łączy karty pracy dotyczące {topic} w małe projekty, dzięki którym można wykorzystać wiele umiejętności w jednym zadaniu.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                7 => [
+                    'en' => '{title} provides concise {topic} summaries, formulas or facts and review prompts for quick use before a test.',
+                    'pl' => '{title} zawiera zwięzłe podsumowania, wzory lub fakty dotyczące {topic} oraz pytania powtórkowe do szybkiego użycia przed testem.',
+                    'tags' => ['Quick Reference'],
+                ],
+                8 => [
+                    'en' => '{title} gives learners practical {topic} practice sheets that can be used independently, in groups or during tutoring.',
+                    'pl' => '{title} udostępnia praktyczne arkusze ćwiczeń z zakresu {topic} do pracy samodzielnej, grupowej lub podczas zajęć.',
+                    'tags' => ['Practical Learning'],
+                ],
+                9 => [
+                    'en' => '{title} guides learners through {topic} with a predictable pattern of explanation, practice and brief review.',
+                    'pl' => '{title} prowadzi przez zagadnienia związane z {topic} według jasnego schematu: wyjaśnienie, ćwiczenie i krótka powtórka.',
+                    'tags' => ['Step-by-Step Learning'],
+                ],
+                10 => [
+                    'en' => '{title} turns {topic} practice into focused challenges that finish with a clear task, reflection or result.',
+                    'pl' => '{title} zamienia ćwiczenia z zakresu {topic} w skoncentrowane zadania kończące się konkretnym rezultatem, refleksją lub odpowiedzią.',
+                    'tags' => ['Project-Based Learning'],
+                ],
+                11 => [
+                    'en' => '{title} keeps essential {topic} notes and reminders together, making repeated review quick and easy to organise.',
+                    'pl' => '{title} zestawia najważniejsze notatki i przypomnienia dotyczące {topic}, dzięki czemu powtórki można szybko i łatwo uporządkować.',
                     'tags' => ['Quick Reference'],
                 ],
             ],

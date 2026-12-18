@@ -5,8 +5,13 @@
 <div id="commented" data-commented="{{ !empty($page) ? $page->commented : '' }}"></div>          
 <div id="currency" data-currency="{{ $currency }}"></div>          
 
+@if (config('cmsrs.demo'))
+  <div class="alert alert-danger rounded-0 mb-0 text-center" role="alert">
+    {{ __('This demo version was created solely for demonstration purposes. All products in the store are test products, and the store does not sell real products.') }}
+  </div>
+@endif
 
-<nav class="navbar navbar-expand-lg navbar-dark  {{ config('cmsrs.demo') ? 'bg-dark' : 'bg-secondary' }} fixed-top lead">
+<nav class="navbar navbar-expand-lg navbar-dark  {{ config('cmsrs.demo') ? 'bg-dark' : 'bg-secondary' }} sticky-top lead">
     <a class="navbar-brand" href="{{ url($urlMainPage) }}">
         @php
             $path = public_path('images/mysite/logo.svg');

@@ -343,12 +343,6 @@ class Demo implements DemoDataInterface
                 
 
 
-                    <div class='alert alert-danger' role='alert'>
-                     This demo version was created solely for demonstration purposes. All products in the store are test products, and the store does not sell real products.
-                    </div>
-
-                    <br><br>
-
                 <p class='lead'>
                     Admin panel: <a href=\"$admUrl\">$admUrl</a>
                     <br>
@@ -381,12 +375,6 @@ class Demo implements DemoDataInterface
 
 
 
-
-                    <div class='alert alert-danger' role='alert'>
-                    Ta wersja demo została stworzona wyłącznie w celach demonstracyjnych. Wszystkie produkty w sklepie są produktami testowymi, a sklep nie prowadzi sprzedaży rzeczywistych produktów.
-                    </div>
-
-                    <br><br>
 
                 <p class='lead'>
                     Panel administracyjny: <a href=\"$admUrl\">$admUrl</a>

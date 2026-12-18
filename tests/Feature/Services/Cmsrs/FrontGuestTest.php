@@ -147,6 +147,36 @@ class FrontGuestTest extends Base
         $response->assertStatus(200);
     }
 
+    public function test_demo_disclaimer_is_rendered_when_demo_mode_is_enabled()
+    {
+        config([
+            'cmsrs.demo' => true,
+            'cmsrs.langs' => 'en,pl',
+        ]);
+
+        (app(PageService::class))->wrapCreate([
+            'title' => ['en' => 'cmsRS', 'pl' => 'cmsRS'],
+            'short_title' => ['en' => 'cmsRS', 'pl' => 'cmsRS'],
+            'description' => ['en' => 'cmsRS', 'pl' => 'cmsRS'],
+            'published' => 1,
+            'commented' => 0,
+            'after_login' => 0,
+            'type' => 'main_page',
+            'content' => ['en' => 'main page', 'pl' => 'strona główna'],
+            'menu_id' => null,
+            'page_id' => null,
+        ]);
+
+        $englishDisclaimer = 'This demo version was created solely for demonstration purposes. All products in the store are test products, and the store does not sell real products.';
+        $polishDisclaimer = 'Ta wersja demo została stworzona wyłącznie w celach demonstracyjnych. Wszystkie produkty w sklepie są produktami testowymi, a sklep nie prowadzi sprzedaży rzeczywistych produktów.';
+
+        $this->get('/')->assertOk()->assertSee($englishDisclaimer);
+        $this->get('/pl')->assertOk()->assertSee($polishDisclaimer);
+
+        config(['cmsrs.demo' => false]);
+        $this->get('/pl')->assertOk()->assertDontSee($polishDisclaimer);
+    }
+
     public function test_get_footer_links_2()
     {
         $testData2 =

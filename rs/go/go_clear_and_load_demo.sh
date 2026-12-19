@@ -16,8 +16,8 @@ php artisan db:seed
 
 
 ###without demo data - start (comment  this line)
-# generate imgs products (save in storage/app/demo/realistic/products), and products.json file, parameters: count of products to generate, 88 is the default value, you can change it to any number you want
-php artisan cmsrs:generate-realistic-products "$PRODUCT_COUNT"
+#first delete image and then generate imgs products (save in storage/app/demo/realistic/products), and products.json file, parameters: count of products to generate, 88 is the default value, you can change it to any number you want
+#php artisan cmsrs:generate-realistic-products "$PRODUCT_COUNT"
 php artisan cmsrs:load-demo-data
 
 #generate images and products.json file is not needed
@@ -27,5 +27,5 @@ php artisan cmsrs:load-demo-data
 php artisan cache:clear
 php artisan cmsrs:create-site-map
 php artisan cmsrs:create-cache-enable-file
-php artisan clear-realistic-products-from-storage
+#php artisan clear-realistic-products-from-storage
 

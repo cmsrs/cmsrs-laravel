@@ -9,6 +9,7 @@ use App\Http\Controllers\Cmsrs\Api\Cms\PageTagController;
 use App\Http\Controllers\Cmsrs\Api\ConfigController;
 use App\Http\Controllers\Cmsrs\Api\HeadlessController;
 use App\Http\Controllers\Cmsrs\Api\ImageController;
+use App\Http\Controllers\Cmsrs\Api\Shop\CartController;
 use App\Http\Controllers\Cmsrs\Api\Shop\CheckoutController;
 use App\Http\Controllers\Cmsrs\Api\Shop\ProductController;
 use App\Http\Controllers\Cmsrs\Api\Shop\ProductTagController;
@@ -30,6 +31,7 @@ use Illuminate\Support\Facades\Route;
 
 if (config('cmsrs.features.shop')) {
     Route::get('productsGetNameAndPrice/{lang?}', [ProductController::class, 'getNameAndPrice']);
+    Route::post('cart/prepare', [CartController::class, 'prepare']);
 }
 
 Route::post('login', [AuthController::class, 'login']);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\Cmsrs\Shop\Product;
 
 use App\Models\Cmsrs\Cms\Page;
+use App\Models\Cmsrs\Image;
 use App\Models\Cmsrs\Shop\Product;
 use App\Services\Cmsrs\ConfigService;
 use App\Services\Cmsrs\Helpers\CacheManagerService;
@@ -13,8 +14,8 @@ use App\Services\Cmsrs\Helpers\PriceHelperService;
 use App\Services\Cmsrs\ImageService;
 use App\Services\Cmsrs\Navigation\UrlService;
 use App\Services\Cmsrs\Tag\TaggableService;
-use Illuminate\Database\Eloquent\Collection;
 // use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 
 class ProductDataService
@@ -55,6 +56,80 @@ class ProductDataService
             fn () => $this->getAllProductsWithImagesByLang($lang)
         );
 
+    }
+
+    /**
+     * @param  list<array{id: int, qty: int}>  $cart
+     * @return list<array{
+     *     id: int,
+     *     qty: int,
+     *     name: string,
+     *     price: int,
+     *     price_description: string,
+     *     url_product: string|null,
+     *     url_image: string|null,
+     *     subtotal: int
+     * }>
+     */
+    public function prepareCart(array $cart, string $lang): array
+    {
+        $productIds = array_values(array_unique(array_column($cart, 'id')));
+
+        $products = Product::query()
+            ->where('published', 1)
+            ->whereKey($productIds)
+            ->with([
+                'translates' => fn ($query) => $query
+                    ->where('column', 'product_name')
+                    ->where('lang', $lang),
+                'page',
+                'images' => fn ($query) => $query
+                    ->orderBy('position')
+                    ->orderBy('id'),
+            ])
+            ->get()
+            ->keyBy('id');
+
+        $preparedCart = [];
+        foreach ($cart as $item) {
+            $product = $products->get($item['id']);
+            if (! $product) {
+                continue;
+            }
+
+            $translation = $product->translates->first();
+            $name = $translation?->value;
+            if (! is_string($name) || $name === '') {
+                throw new \RuntimeException(
+                    "Product {$product->id} has no name for language {$lang}"
+                );
+            }
+
+            $price = $product->price ?? 0;
+            if (! is_int($price) || empty($price)) {
+                throw new \RuntimeException(
+                    "Product {$product->id} has invalid price"
+                );
+            }
+
+            $qty = $item['qty'];
+            $image = $product->images->first();
+
+            $preparedCart[] = [
+                'id' => $product->id,
+                'qty' => $qty,
+                'name' => $name,
+                'price' => $price,
+                'price_description' => $this->priceHelperService->getPriceDescriptionWrap($price),
+                'url_product' => $this->getProductUrl($product, $lang, $name),
+                'url_image' => $image
+                    ? $this->imageService->getAllImage($image, false)[Image::IMAGE_THUMB_TYPE_SMALL]
+                    : null,
+                'subtotal' => $price * $qty,
+            ];
+        }
+
+        return $preparedCart;
     }
 
     /**
@@ -363,7 +438,7 @@ class ProductDataService
 
     public function getProductUrl(Product $mProduct, string $lang, string $productName): ?string
     {
-        $mPage = $mProduct->page()->first();
+        $mPage = $mProduct->page;
 
         if ($mPage instanceof Page) { // phpstan fix
             return $this->urlService->getUrl($mPage, $lang, Str::slug($productName, '-'));

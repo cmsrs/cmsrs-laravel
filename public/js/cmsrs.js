@@ -9,7 +9,6 @@ createApp({
         const total_sanit = ref(0);
         const cart = reactive([]);
         const cart_length = ref(0);
-        const name_and_price = ref([]);
         const products = ref([]);
         const results = ref([]);
         const comment = ref("");
@@ -58,55 +57,24 @@ createApp({
             }
 
             if (is_shop.value) {
-                axios
-                    .get("/api/productsGetNameAndPrice/" + lang.value)
-                    .then((response) => {
-                        name_and_price.value = response.data.data;
-                        const storageCart = localStorage.getItem("cart")
-                            ? JSON.parse(localStorage.getItem("cart"))
-                            : [];
-                        total.value = 0;
-                        cart.length = 0;
-                        storageCart.forEach((item) => {
-                            const productId = item.id;
-                            const dbNameAndPrice =
-                                name_and_price.value[productId] || "";
+                const storedCart = JSON.parse(localStorage.getItem("cart") || "[]");
 
-                            if (dbNameAndPrice) {
-                                cart.push({
-                                    id: productId,
-                                    qty: item.qty,
-                                    name: dbNameAndPrice.name,
-                                    price: dbNameAndPrice.price,
-                                    price_description: dbNameAndPrice.price_description,
-                                    url_product: dbNameAndPrice.url_product,
-                                    url_image: dbNameAndPrice.url_image,
-                                });
-                                total.value += item.qty * dbNameAndPrice.price;
-                            }
-                        });                        
-                        cart_length.value = cart.length;
-                        saveCartToPost(cart);
+                cart.splice(0, cart.length, ...storedCart); 
 
-                        const deliverOldPrice = document.getElementById("deliver-old-price");
-                        let deliver_price = 0.00;
-                        if(deliverOldPrice){
-                            deliver_price = parseInt(
-                                deliverOldPrice.value,
-                                10,
-                            );    
-                        }
-                        total_sanit.value = getPriceDescriptionWrap( total.value );
-                        total_add_deliver_sanit.value =
-                            calculateTotalAddDeliverSanit(
-                                total.value,
-                                deliver_price,
-                            );
-                    });
+                const deliverOldPrice = document.getElementById(
+                    "deliver-old-price",
+                );
+                if (deliverOldPrice) {
+                    deliver_price.value =
+                        parseInt(deliverOldPrice.value, 10) || 0;
+                }
+
+                updateCart();
             }
         });
         
         // Methods
+        // todo - get logic from backend
         //see (old) : App\Services\Cmsrs\Helpers\PriceHelperService - start
         //see: App\Services\Cmsrs\ProductService
         const getPriceDescriptionWrap = (price) => {
@@ -228,41 +196,56 @@ createApp({
                 basket.style.display === "none" ? "block" : "none";
         };
 
+        let cartRequestId = 0; // prevent race conditions in async requests
+
+        const updateCart = async () => {
+            const requestId = ++cartRequestId;
+            const cartData = cart.map(({ id, qty }) => ({ id, qty }));
+
+            cart_length.value = cartData.length;
+            localStorage.setItem("cart", JSON.stringify(cartData));
+            saveCartToPost(cartData);
+
+            try {
+                const response = await axios.post("/api/cart/prepare", {
+                    cart: cartData,
+                    lang: lang.value,
+                });
+
+                if (requestId !== cartRequestId) return;
+
+                cart.splice(0, cart.length, ...response.data.cart);
+                localStorage.setItem(
+                    "cart",
+                    JSON.stringify(
+                        response.data.cart.map(({ id, qty }) => ({ id, qty })),
+                    ),
+                );
+                total.value = response.data.total;
+                cart_length.value = cart.length;
+                total_sanit.value = response.data.total_description;
+                total_add_deliver_sanit.value = calculateTotalAddDeliverSanit(
+                    total.value,
+                    deliver_price.value,
+                );
+                saveCartToPost(cart);
+            } catch (error) {
+                if (requestId === cartRequestId) {
+                    console.error("Cart synchronization error:", error);
+                }
+            }
+        };
+
         const addToCart = (product) => {
-            total.value += product.price;
-            // total_add_deliver_sanit.value = calculateTotalAddDeliverSanit(
-            //     total.value,
-            //     deliver_price.value,
-            // );
-            let found = false;
-            for (let i = 0; i < cart.length; i++) {
-                if (cart[i].id === product.id) {
-                    cart[i].qty++;
-                    found = true;
-                }
-            }
-            if (!found) {
-                const dbNameAndPrice = name_and_price.value[product.id] || "";
-                if (dbNameAndPrice) {
-                    cart.push({
-                        id: product.id,
-                        name: dbNameAndPrice.name,
-                        price: dbNameAndPrice.price,
-                        price_description: dbNameAndPrice.price_description,
-                        qty: 1,
-                        url_product: dbNameAndPrice.url_product,
-                        url_image: dbNameAndPrice.url_image,
-                    });
-                }
-            }
-            cart_length.value = cart.length;
-            saveCartToPost(cart);
-            localStorage.setItem("cart", JSON.stringify(cart));
-            total_sanit.value = getPriceDescriptionWrap( total.value );            
-            total_add_deliver_sanit.value = calculateTotalAddDeliverSanit(
-                total.value,
-                deliver_price.value,
+            const existingItem = cart.find(
+                (cartItem) => cartItem.id === product.id,
             );
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({ id: product.id, qty: 1 });
+            }
+            updateCart();
         };
 
         const increment = (item) => {
@@ -271,18 +254,8 @@ createApp({
             );
             if (existingItem) {
                 existingItem.qty++;
-            } 
-            //else { cart.push({ ...item, qty: 1 });} //chat propose
-            total.value += item.price;
-            total_sanit.value =  getPriceDescriptionWrap( total.value);
-            cart_length.value = cart.length;
-            saveCartToPost(cart);
-            localStorage.setItem("cart", JSON.stringify(cart));
-            total_sanit.value = getPriceDescriptionWrap( total.value );
-            total_add_deliver_sanit.value = calculateTotalAddDeliverSanit(
-                total.value,
-                deliver_price.value,
-            );
+                updateCart();
+            }
         };
 
         const decrement = (item) => {
@@ -292,16 +265,7 @@ createApp({
                 if (cart[index].qty === 0) {
                     cart.splice(index, 1);
                 }
-                total.value -= item.price;
-                total_sanit.value = getPriceDescriptionWrap( total.value );
-                cart_length.value = cart.length;
-                saveCartToPost(cart);
-                localStorage.setItem("cart", JSON.stringify(cart));
-                total_sanit.value = getPriceDescriptionWrap( total.value );
-                total_add_deliver_sanit.value = calculateTotalAddDeliverSanit(
-                    total.value,
-                    deliver_price.value,
-                );
+                updateCart();
             }
         };
 
@@ -365,7 +329,6 @@ createApp({
             total_add_deliver_sanit,
             cart,
             cart_length,
-            name_and_price,
             products,
             results,
             comment,

@@ -198,6 +198,33 @@ class CartPrepareTest extends Base
         $this->assertSame(500, $response->json('total'));
     }
 
+    public function test_it_requires_cart_when_cart_is_missing(): void
+    {
+        $response = $this->postJson('api/cart/prepare', [
+            'lang' => 'en',
+        ]);
+
+        $response->assertUnprocessable();
+        $this->assertFalse($response->json('success'));
+        $this->assertArrayHasKey('cart', $response->json('error'));
+    }
+
+    public function test_it_prepares_an_empty_cart_when_cart_is_empty(): void
+    {
+        $response = $this->postJson('api/cart/prepare', [
+            'cart' => [],
+            'lang' => 'en',
+        ]);
+
+        $response->assertOk();
+        $this->assertSame([], $response->json('cart'));
+        $this->assertSame(0, $response->json('total'));
+        $this->assertSame(
+            app(PriceHelperService::class)->getPriceDescriptionWrap(0),
+            $response->json('total_description'),
+        );
+    }
+
     public function test_it_validates_cart_quantity_and_language(): void
     {
         $response = $this->postJson('api/cart/prepare', [

@@ -106,7 +106,7 @@ class ProductDataService
             }
 
             $price = $product->price ?? 0;
-            if (! is_int($price) || empty($price)) {
+            if (empty($price)) {
                 throw new \RuntimeException(
                     "Product {$product->id} has invalid price"
                 );

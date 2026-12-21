@@ -142,7 +142,7 @@ class ProductService
     }
 
     /**
-     * tmp_old __return LengthAwarePaginator<int, array<string, mixed>>
+     * old __return LengthAwarePaginator<int, array<string, mixed>>
      */
 
     /**

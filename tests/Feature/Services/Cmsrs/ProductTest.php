@@ -2397,6 +2397,13 @@ class ProductTest extends Base
         $this->assertNotEmpty($dd[0]->images);
         $this->assertTrue(is_array($dd[0]->images));
 
+        $this->restDoc->add(
+            'GET',
+            'api/products/pagination/$lang/$column/$direction?token=token&search=app_1',
+            null,
+            $res,
+        );
+
     }
 
     /**

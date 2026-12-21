@@ -12,7 +12,6 @@ use App\Models\Cmsrs\Translate;
 use App\Services\Cmsrs\ConfigService;
 use App\Services\Cmsrs\ContentService;
 use App\Services\Cmsrs\Helpers\ArrObjHelperService;
-use App\Services\Cmsrs\Helpers\PaginationHelperService;
 use App\Services\Cmsrs\Helpers\PriceHelperService;
 use App\Services\Cmsrs\ImageService;
 use App\Services\Cmsrs\Shop\DeliverService;
@@ -143,56 +142,58 @@ class ProductService
     }
 
     /**
-     * @return LengthAwarePaginator<int, array<string, mixed>>
+     * @return LengthAwarePaginator<int, Product>
      */
     public function getPaginationItems(string $lang, string $column, SortDirection $direction, ?string $search): LengthAwarePaginator
     {
-        $products = (new Product)->with(['translates' => function ($query) use ($lang) {
-            $query->where('lang', $lang)->where('column', 'product_name');
-        }])->with(['translatesPage' => function ($query) use ($lang) {
-            $query->where('lang', $lang)->where('column', 'short_title');
-        }])
-            ->get();
+        $query = Product::query()
+            ->leftJoin('translates as product_translates', function ($join) use ($lang) {
+                $join->on('product_translates.product_id', '=', 'products.id')
+                    ->where('product_translates.lang', '=', $lang)
+                    ->where('product_translates.column', '=', 'product_name');
+            })
+            ->leftJoin('translates as page_translates', function ($join) use ($lang) {
+                $join->on('page_translates.page_id', '=', 'products.page_id')
+                    ->where('page_translates.lang', '=', $lang)
+                    ->where('page_translates.column', '=', 'short_title');
+            })
+            ->select(
+                'products.*',
+                'product_translates.value as product_name',
+                'page_translates.value as page_short_title'
+            );
 
-        $products->each(function ($product) {
-            $firstTranslation = $product->translates->first();
-            $productName = $firstTranslation instanceof Translate ? $firstTranslation->value : null;
-            $product->setAttribute('product_name', $productName);
-            unset($product['translates']);
-
-            $firstTranslationPage = $product->translatesPage->first();
-            $pageShortTitle = $firstTranslationPage instanceof Translate ? $firstTranslationPage->value : null;
-            $product->setAttribute('page_short_title', $pageShortTitle);
-            unset($product['translatesPage']);
-
-            $priceDescription = $this->priceHelperService->getPriceDescriptionWrap($product->price ?? 0);
-            $product->setAttribute('price_description', $priceDescription);
-        });
-
-        if ($search) {
-            $search = trim($search);
-            $products = $products->filter(function ($product) use ($search) {
-                $productName = $product->getAttribute('product_name');
-                $productNameContainsSearch = $productName !== null && str_contains(trim($productName), $search);
-                $skuContainsSearch = $product->sku !== null && str_contains(trim($product->sku), $search);
-
-                return $productNameContainsSearch || $skuContainsSearch;
+        $search = is_string($search) ? trim($search) : '';
+        if ($search !== '') {
+            $query->where(function ($searchQuery) use ($search) {
+                $searchQuery->where('products.sku', 'like', '%'.$search.'%')
+                    ->orWhere('product_translates.value', 'like', '%'.$search.'%');
             });
-            $products = $products->values(); // reset keys - start from 0
         }
 
-        // $products = ($direction == 'desc') ? $products->sortByDesc($column) : $products->sortBy($column);
-        $isDesc = $direction === SortDirection::DESC;
+        $sortColumn = match ($column) {
+            'product_name' => 'product_translates.value',
+            'page_short_title' => 'page_translates.value',
+            default => 'products.'.$column,
+        };
+        $sortDirection = $direction === SortDirection::DESC ? 'desc' : 'asc';
 
-        $products = $isDesc
-            ? $products->sortByDesc($column)
-            : $products->sortBy($column);
+        $productsPagination = $query
+            ->orderBy($sortColumn, $sortDirection)
+            ->orderBy('products.id', 'asc')
+            ->paginate(ConfigService::getPagination());
 
-        $productsPagination = PaginationHelperService::getPaginationFromCollection($products->values()); // values() - reset keys
+        $productsPagination->getCollection()->transform(function (Product $product) {
+            $product->setAttribute(
+                'price_description',
+                $this->priceHelperService->getPriceDescriptionWrap($product->price ?? 0)
+            );
+            $product->setAttribute(
+                'images',
+                $this->imageService->getImagesAndThumbsByTypeAndRefId('product', $product->id)
+            );
 
-        // For optimization purposes, we only retrieve images for products on the given page.
-        $productsPagination->each(function ($product) {
-            $product->images = $this->imageService->getImagesAndThumbsByTypeAndRefId('product', $product->id);
+            return $product;
         });
 
         return $productsPagination;

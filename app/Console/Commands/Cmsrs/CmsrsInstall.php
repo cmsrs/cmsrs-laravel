@@ -53,6 +53,7 @@ class CmsrsInstall extends Command
         if ($demo) {
             $this->info('Loading demo data...');
             $this->info('Please wait...');
+            $this->call('cmsrs:generate-realistic-products');
             $this->call('cmsrs:load-demo-data');
             $this->info('Demo data loaded successfully.');
         } else {

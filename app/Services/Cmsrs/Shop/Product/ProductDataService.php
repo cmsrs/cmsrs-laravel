@@ -85,14 +85,22 @@ class ProductDataService
                 );
             }
 
-            $price = $product->price ?? 0;
-            if (empty($price)) {
+            $price = (int) $product->price;
+            if ($price <= 0) {
                 throw new \RuntimeException(
                     "Product {$product->id} has invalid price"
                 );
             }
 
             $qty = $item['qty'];
+
+            //explanation code - for security and overflow prevention:
+            //$price > PHP_INT_MAX / $qty
+            //$price * $qty > PHP_INT_MAX
+            if ($price > intdiv(PHP_INT_MAX, $qty)) {
+                throw new \RuntimeException('Cart subtotal overflow');
+            }
+
             $image = $product->images->first();
 
             $preparedCart[] = [

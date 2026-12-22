@@ -94,9 +94,9 @@ class ProductDataService
 
             $qty = $item['qty'];
 
-            //explanation code - for security and overflow prevention:
-            //$price > PHP_INT_MAX / $qty
-            //$price * $qty > PHP_INT_MAX
+            // explanation code - for security and overflow prevention:
+            // $price > PHP_INT_MAX / $qty
+            // $price * $qty > PHP_INT_MAX
             if ($price > intdiv(PHP_INT_MAX, $qty)) {
                 throw new \RuntimeException('Cart subtotal overflow');
             }

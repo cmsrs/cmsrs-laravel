@@ -30,7 +30,6 @@ use Illuminate\Support\Facades\Route;
 */
 
 if (config('cmsrs.features.shop')) {
-    Route::get('productsGetNameAndPrice/{lang?}', [ProductController::class, 'getNameAndPrice']);
     Route::post('cart/prepare', [CartController::class, 'prepare']);
 }
 

@@ -891,62 +891,6 @@ class ProductTest extends Base
 
     }
 
-    /**
-     * it is not test admin
-     * this api is use in basket (it is useful when name and price will be changing)
-     */
-    public function test_it_will_get_name_and_price_by_lang_docs()
-    {
-        /* prepare data - start */
-        $this->setTestData();
-        $response0 = $this->post('api/products?token='.$this->token, $this->testData);
-        $res0 = $response0->getData();
-        $this->assertTrue($res0->success);
-
-        $this->testData['sku'] = 'uniq2';
-        $this->testData['published'] = 1;
-        $this->testData['product_name']['en'] = 'product name uniq en2';
-        $response1 = $this->post('api/products?token='.$this->token, $this->testData);
-        $res1 = $response1->getData();
-        $this->assertTrue($res1->success);
-
-        $countProd = Product::all()->count();
-        $this->assertEquals(2, $countProd);
-
-        $productArr = Product::all()->toArray();
-
-        $pId1 = $productArr[0]['id'];
-        $pId2 = $productArr[1]['id'];
-        $arrIds = [$pId1, $pId2];
-        /* prepare data - stop */
-
-        $lang = 'en';
-        $url = 'api/productsGetNameAndPrice/'.$lang;
-        $response = $this->get($url);
-
-        $data = $response->getData();
-        $this->assertTrue($data->success);
-
-        $dd = (array) $data->data;
-        $this->assertEquals(count($arrIds), count($dd));
-
-        foreach ($arrIds as $pId) {
-            $this->assertNotEmpty($data->data->$pId->price);
-            $this->assertNotEmpty($data->data->$pId->name);
-            $this->assertNotEmpty($data->data->$pId->url_product);
-            $this->assertNotEmpty($data->data->$pId->url_image);
-            // $this->assertNotEmpty($data->data->$pId->product_id);
-            // $this->assertEquals($data->data->$pId->product_id, $pId);
-        }
-
-        $lang = '';
-        $response = $this->get('api/productsGetNameAndPrice/'.$lang);
-        $data2 = $response->getData();
-        $this->assertTrue($data2->success);
-        $this->assertEquals($data, $data2);
-
-    }
-
     private function setAddTwoProducts($price1 = 11200, $price2 = 32100)
     {
 

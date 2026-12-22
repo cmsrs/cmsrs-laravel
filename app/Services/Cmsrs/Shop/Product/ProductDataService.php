@@ -8,7 +8,6 @@ use App\Models\Cmsrs\Cms\Page;
 use App\Models\Cmsrs\Image;
 use App\Models\Cmsrs\Shop\Product;
 use App\Services\Cmsrs\ConfigService;
-use App\Services\Cmsrs\Helpers\CacheManagerService;
 use App\Services\Cmsrs\Helpers\LangHelperService;
 use App\Services\Cmsrs\Helpers\PriceHelperService;
 use App\Services\Cmsrs\ImageService;
@@ -27,7 +26,6 @@ class ProductDataService
         private UrlService $urlService,
         private ImageService $imageService,
         private PriceHelperService $priceHelperService,
-        private CacheManagerService $cacheManagerService,
         private TaggableService $taggableService,
     ) {
 
@@ -38,24 +36,6 @@ class ProductDataService
             'price',
             'page_id',
         ];
-    }
-
-    /**
-     * @return array<int, array<string, mixed>>
-     */
-    public function getAllProductsWithImagesByLangCache(string $lang): array
-    {
-        $key = $this->cacheManagerService->key(
-            'products',
-            'name_price',
-            $lang
-        );
-
-        return $this->cacheManagerService->remember(
-            $key,
-            fn () => $this->getAllProductsWithImagesByLang($lang)
-        );
-
     }
 
     /**
@@ -130,33 +110,6 @@ class ProductDataService
         }
 
         return $preparedCart;
-    }
-
-    /**
-     * function use on the frontend
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    private function getAllProductsWithImagesByLang(string $lang): array
-    {
-        $products = $this->getAllProductsWithImages(true);
-
-        $out = [];
-        foreach ($products as $product) {
-            if (! empty($product['published'])) {
-                $productId = $product['id'];
-                // $out[$productId]["product_id"] = $productId;
-                $out[$productId]['price'] = $product['price'];
-                $out[$productId]['price_description'] = $this->priceHelperService->getPriceDescriptionWrap($product['price']);
-                $out[$productId]['name'] = $product['product_name'][$lang];
-                $out[$productId]['url_product'] = $product['url_product'][$lang];
-                if (! empty($product['images']) && ! empty($img = $product['images']->first())) {
-                    $out[$productId]['url_image'] = $img->fs['small'];
-                }
-            }
-        }
-
-        return $out;
     }
 
     // TODO - cache -- maybe..

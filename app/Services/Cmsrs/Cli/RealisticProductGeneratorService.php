@@ -381,7 +381,7 @@ class RealisticProductGeneratorService
      *
      * @return array{products: int, categories: array<string, int>, output: string}
      */
-    public function generate(int $count = 88): array //88 - during 'php artisan cmsrs:install' we generate 88 products for demo purposes  
+    public function generate(int $count = 88): array // 88 - during 'php artisan cmsrs:install' we generate 88 products for demo purposes
     {
         if ($count < 1) {
             throw new RuntimeException('Product count must be greater than zero.');

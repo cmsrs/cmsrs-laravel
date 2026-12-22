@@ -25,6 +25,20 @@ class CartPrepareTest extends Base
         $this->createUser();
     }
 
+    public function test_it_allows_cart_preparation_in_demo_mode(): void
+    {
+        config(['cmsrs.demo' => true]);
+
+        $response = $this->postJson('api/cart/prepare', [
+            'cart' => [],
+            'lang' => 'en',
+        ]);
+
+        $response->assertOk();
+        $this->assertSame([], $response->json('cart'));
+        $this->assertSame(0, $response->json('total'));
+    }
+
     public function test_it_prepares_cart_and_documents_endpoint_docs(): void
     {
         $menu = app(MenuService::class)->wrapCreate([

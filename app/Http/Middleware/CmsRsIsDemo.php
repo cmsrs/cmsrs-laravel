@@ -24,7 +24,7 @@ class CmsRsIsDemo
 
         if ($isDemo) {
             $requestUri = $request->getRequestUri();
-            if ($requestUri == '/api/login') {
+            if ($requestUri == '/api/login' || $requestUri == '/api/cart/prepare') {
                 return $next($request);
             }
 

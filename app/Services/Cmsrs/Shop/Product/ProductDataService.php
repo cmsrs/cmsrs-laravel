@@ -185,12 +185,13 @@ class ProductDataService
      * }
      */
     public function getPaginatedProductsWithImagesByPageId(
-        int $pageId,
+        ?int $pageId,
         string $lang,
         int $page,
         string $sortBy = 'created_at',
         string $sortDirection = 'desc',
-        bool $withUrls = false
+        bool $withUrls = false,
+        ?string $searchKey = null
     ): array {
         $perPage = max(1, ConfigService::getPaginationFront());
 
@@ -205,8 +206,30 @@ class ProductDataService
         $sortColumn = $allowedSortColumns[$sortBy];
         $sortDirection = strtolower($sortDirection) === 'asc' ? 'asc' : 'desc';
 
-        $query = Product::query()
-            ->whereIn('products.page_id', $this->getPageIdsWithShopChildren($pageId));
+        $query = Product::query();
+
+        // Filter by category (pageId) if provided
+        if ($pageId !== null) {
+            $pageExists = Page::find($pageId);
+            if (!$pageExists) {
+                throw new \InvalidArgumentException("Page with ID {$pageId} does not exist.");
+            }
+            
+            $query->whereIn(
+                'products.page_id',
+                $this->getPageIdsWithShopChildren($pageId)
+            );
+        }
+
+        if ($searchKey !== '') {
+            $query->whereHas('translates', function ($q) use ($lang, $searchKey) {
+                $q->where('lang', $lang)
+                    ->where('column', 'product_name')
+                    ->where('value', 'like', '%' . $searchKey . '%');
+            });
+        }        
+
+        //->whereIn('products.page_id', $this->getPageIdsWithShopChildren($pageId));
 
         $total = $query->count();
 

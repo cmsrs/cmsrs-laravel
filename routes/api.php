@@ -30,7 +30,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 if (config('cmsrs.features.shop')) {
-    Route::post('cart/prepare', [CartController::class, 'prepare']);
+    Route::post('cart/prepare', [CartController::class, 'prepare'])
+        ->middleware('throttle:60,1');
 }
 
 Route::post('login', [AuthController::class, 'login']);

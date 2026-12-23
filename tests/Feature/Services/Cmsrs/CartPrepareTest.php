@@ -197,10 +197,80 @@ class CartPrepareTest extends Base
             'value' => 'Unpublished product',
         ]);
 
+        $unpublishedPage = app(PageService::class)->wrapCreate([
+            'title' => ['en' => 'Hidden shop'],
+            'url_slug' => ['en' => 'hidden-shop'],
+            'short_title' => ['en' => 'hidden-shop'],
+            'published' => 0,
+            'position' => 2,
+            'type' => 'shop',
+            'content' => ['en' => 'Hidden shop page'],
+            'menu_id' => $menu->id,
+        ]);
+        $productOnUnpublishedPage = Product::create([
+            'sku' => 'cart-hidden-page',
+            'price' => 900,
+            'published' => 1,
+            'page_id' => $unpublishedPage->id,
+        ]);
+        $productOnUnpublishedPage->translates()->create([
+            'column' => 'product_name',
+            'lang' => 'en',
+            'value' => 'Product on unpublished page',
+        ]);
+
+        $loginPage = app(PageService::class)->wrapCreate([
+            'title' => ['en' => 'Members shop'],
+            'url_slug' => ['en' => 'members-shop'],
+            'short_title' => ['en' => 'members-shop'],
+            'published' => 1,
+            'after_login' => 1,
+            'position' => 3,
+            'type' => 'shop',
+            'content' => ['en' => 'Members shop page'],
+            'menu_id' => $menu->id,
+        ]);
+        $productOnLoginPage = Product::create([
+            'sku' => 'cart-login-page',
+            'price' => 1000,
+            'published' => 1,
+            'page_id' => $loginPage->id,
+        ]);
+        $productOnLoginPage->translates()->create([
+            'column' => 'product_name',
+            'lang' => 'en',
+            'value' => 'Product on login-only page',
+        ]);
+
+        $nonShopPage = app(PageService::class)->wrapCreate([
+            'title' => ['en' => 'Public content'],
+            'url_slug' => ['en' => 'public-content'],
+            'short_title' => ['en' => 'public-content'],
+            'published' => 1,
+            'position' => 4,
+            'type' => 'cms',
+            'content' => ['en' => 'Public content page'],
+            'menu_id' => $menu->id,
+        ]);
+        $productOutsideShop = Product::create([
+            'sku' => 'cart-non-shop-page',
+            'price' => 1100,
+            'published' => 1,
+            'page_id' => $nonShopPage->id,
+        ]);
+        $productOutsideShop->translates()->create([
+            'column' => 'product_name',
+            'lang' => 'en',
+            'value' => 'Product outside shop',
+        ]);
+
         $response = $this->postJson('api/cart/prepare', [
             'cart' => [
                 ['id' => $published->id, 'qty' => 1],
                 ['id' => $unpublished->id, 'qty' => 1],
+                ['id' => $productOnUnpublishedPage->id, 'qty' => 1],
+                ['id' => $productOnLoginPage->id, 'qty' => 1],
+                ['id' => $productOutsideShop->id, 'qty' => 1],
                 ['id' => 999999, 'qty' => 1],
             ],
             'lang' => 'en',
@@ -210,6 +280,10 @@ class CartPrepareTest extends Base
         $this->assertSame(1, count($response->json('cart')));
         $this->assertSame([$published->id], array_column($response->json('cart'), 'id'));
         $this->assertSame(500, $response->json('total'));
+        $response->assertDontSee('Unpublished product');
+        $response->assertDontSee('Product on unpublished page');
+        $response->assertDontSee('Product on login-only page');
+        $response->assertDontSee('Product outside shop');
     }
 
     public function test_it_requires_cart_when_cart_is_missing(): void
@@ -254,5 +328,118 @@ class CartPrepareTest extends Base
         $response->assertUnprocessable();
         $this->assertArrayHasKey('cart.0.qty', $response->json('error'));
         $this->assertArrayHasKey('lang', $response->json('error'));
+    }
+
+    public function test_wrong_language(): void
+    {
+        $response = $this->postJson('api/cart/prepare', [
+            'cart' => [
+                ['id' => 1, 'qty' => 100],
+            ],
+            'lang' => 'fr',
+        ]);
+
+        $data = $response->json();
+
+        $this->assertFalse($data['success']);
+        $this->assertSame(['The selected lang is invalid.'], $data['error']['lang']);
+
+    }
+
+    public function test_it_limits_cart_size_and_quantity(): void
+    {
+        $response = $this->postJson('api/cart/prepare', [
+            'cart' => [
+                ['id' => 1, 'qty' => 101],
+            ],
+            'lang' => 'en',
+        ]);
+
+        $response->assertUnprocessable();
+        $this->assertArrayHasKey('cart.0.qty', $response->json('error'));
+
+        $cartWith100Items = array_map(
+            fn (int $id) => ['id' => $id, 'qty' => 100],
+            range(999999, 1000098),
+        );
+        $this->postJson('api/cart/prepare', [
+            'cart' => $cartWith100Items,
+            'lang' => 'en',
+        ])->assertOk();
+
+        $response = $this->postJson('api/cart/prepare', [
+            'cart' => [...$cartWith100Items, ['id' => 1000099, 'qty' => 1]],
+            'lang' => 'en',
+        ]);
+
+        $response->assertUnprocessable();
+        $this->assertArrayHasKey('cart', $response->json('error'));
+    }
+
+    public function test_it_accepts_a_configured_chinese_language(): void
+    {
+        config(['cmsrs.langs' => 'en,ch']);
+
+        $menu = app(MenuService::class)->wrapCreate([
+            'name' => ['en' => 'books', 'ch' => 'books'],
+        ]);
+        $page = app(PageService::class)->wrapCreate([
+            'title' => ['en' => 'Books', 'ch' => 'Books'],
+            'url_slug' => ['en' => 'books', 'ch' => 'books'],
+            'short_title' => ['en' => 'books', 'ch' => 'books'],
+            'published' => 1,
+            'position' => 1,
+            'type' => 'shop',
+            'content' => ['en' => 'Books', 'ch' => 'Books'],
+            'menu_id' => $menu->id,
+        ]);
+        $product = Product::create([
+            'sku' => 'cart-chinese',
+            'price' => 500,
+            'published' => 1,
+            'page_id' => $page->id,
+        ]);
+        $product->translates()->create([
+            'column' => 'product_name',
+            'lang' => 'ch',
+            'value' => 'Chinese product',
+        ]);
+
+        $response = $this->postJson('api/cart/prepare', [
+            'cart' => [['id' => $product->id, 'qty' => 1]],
+            'lang' => 'ch',
+        ]);
+
+        $response->assertOk();
+        $this->assertSame('Chinese product', $response->json('cart.0.name'));
+    }
+
+    public function test_it_rejects_the_same_product_more_than_once(): void
+    {
+        $response = $this->postJson('api/cart/prepare', [
+            'cart' => [
+                ['id' => 999999, 'qty' => 1],
+                ['id' => 999999, 'qty' => 2],
+            ],
+            'lang' => 'en',
+        ]);
+
+        $response->assertUnprocessable();
+        $this->assertArrayHasKey('cart.1.id', $response->json('error'));
+    }
+
+    public function test_it_throttles_cart_preparation_to_60_requests_per_minute(): void
+    {
+        for ($request = 0; $request < 60; $request++) {
+            $this->postJson('api/cart/prepare', [
+                'cart' => [],
+                'lang' => 'en',
+            ])->assertOk();
+        }
+
+        $this->postJson('api/cart/prepare', [
+            'cart' => [],
+            'lang' => 'en',
+        ])->assertTooManyRequests();
     }
 }

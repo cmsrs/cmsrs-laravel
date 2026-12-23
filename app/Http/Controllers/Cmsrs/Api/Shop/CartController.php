@@ -23,9 +23,9 @@ class CartController extends Controller
     public function prepare(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'cart' => 'present|array',
-            'cart.*.id' => 'required|integer|min:1',
-            'cart.*.qty' => 'required|integer|min:1',
+            'cart' => 'present|array|max:100',
+            'cart.*.id' => 'required|integer|min:1|distinct',
+            'cart.*.qty' => 'required|integer|min:1|max:100',
             'lang' => 'required|string|in:'.implode(',', $this->configService->arrGetLangs()),
         ]);
 

@@ -57,6 +57,10 @@ class ProductDataService
 
         $products = Product::query()
             ->where('published', 1)
+            ->whereHas('page', fn ($query) => $query
+                ->where('type', 'shop')
+                ->where('published', 1)
+                ->where('after_login', 0))
             ->whereKey($productIds)
             ->with([
                 'translates' => fn ($query) => $query

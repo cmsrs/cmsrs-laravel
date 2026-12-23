@@ -229,7 +229,6 @@ class ProductDataService
             });
         }        
 
-        //->whereIn('products.page_id', $this->getPageIdsWithShopChildren($pageId));
 
         $total = $query->count();
 

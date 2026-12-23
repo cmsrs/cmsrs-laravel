@@ -221,6 +221,8 @@ class ProductDataService
             );
         }
 
+        $searchKey = trim((string) $searchKey);
+
         if ($searchKey !== '') {
             $query->whereHas('translates', function ($q) use ($lang, $searchKey) {
                 $q->where('lang', $lang)

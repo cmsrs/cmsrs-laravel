@@ -219,6 +219,13 @@ class ProductDataService
                 'products.page_id',
                 $this->getPageIdsWithShopChildren($pageId)
             );
+        } else {
+            $query
+                ->where('products.published', 1)
+                ->whereHas('page', function ($pageQuery): void {
+                    $pageQuery->where('published', 1)
+                        ->where('after_login', 0);
+                });
         }
 
         $searchKey = trim((string) $searchKey);

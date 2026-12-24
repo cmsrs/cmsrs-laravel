@@ -70,25 +70,31 @@ class HeadlessController extends Controller
         return response()->json(['success' => true, 'data' => $onePage], 200);
     }
 
-    public function productsByPageAndLang(Request $request, Page $pageId, string $lang): JsonResponse
+    public function productsByPageAndLang(Request $request, string $lang): JsonResponse
     {
         if (! in_array($lang, ConfigService::arrGetLangsEnv())) {
             return response()->json(['success' => false, 'error' => 'wrong lang'], 200);
         }
 
-        if ($pageId->after_login) {
-            return response()->json(['success' => false, 'error' => 'Unauthorized access'], 403);
-        }
+        $pageId = $request->query('page_id') !== null
+            ? Page::findOrFail($request->integer('page_id'))
+            : null;
 
-        if (! $pageId->published) {
-            return response()->json(['success' => false, 'error' => 'Page not published'], 403);
+        if ($pageId !== null) {
+            if ($pageId->after_login) {
+                return response()->json(['success' => false, 'error' => 'Unauthorized access'], 403);
+            }
+
+            if (! $pageId->published) {
+                return response()->json(['success' => false, 'error' => 'Page not published'], 403);
+            }
         }
 
         $page = max(1, $request->integer('page', 1));
         $sortBy = (string) $request->query('sort_by', 'created_at');
         $sortDirection = (string) $request->query('sort_direction', 'desc');
         $result = $this->productDataService->getPaginatedProductsWithImagesByPageId(
-            $pageId->id,
+            $pageId?->id,
             $lang,
             $page,
             $sortBy,

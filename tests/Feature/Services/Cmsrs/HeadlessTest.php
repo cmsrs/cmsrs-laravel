@@ -197,7 +197,7 @@ class HeadlessTest extends Base
             ]);
         }
 
-        $firstPageResponse = $this->get('api/headless/products/'.$page->id.'/en?page=1&sort_by=price&sort_direction=asc');
+        $firstPageResponse = $this->get('api/headless/products/en?page_id='.$page->id.'&page=1&sort_by=price&sort_direction=asc');
         $firstPageResponse->assertOk();
         $firstPage = $firstPageResponse->getData();
 
@@ -211,7 +211,7 @@ class HeadlessTest extends Base
         $this->assertSame(2, $firstPage->data->pagination->total);
         $this->assertSame(2, $firstPage->data->pagination->last_page);
 
-        $secondPageResponse = $this->get('api/headless/products/'.$page->id.'/en?page=2&sort_by=price&sort_direction=asc');
+        $secondPageResponse = $this->get('api/headless/products/en?page_id='.$page->id.'&page=2&sort_by=price&sort_direction=asc');
         $secondPageResponse->assertOk();
         $secondPage = $secondPageResponse->getData();
 
@@ -231,7 +231,7 @@ class HeadlessTest extends Base
             'type' => 'shop',
         ]);
 
-        $response = $this->get('api/headless/products/'.$page->id.'/en');
+        $response = $this->get('api/headless/products/en?page_id='.$page->id);
         $response->assertOk();
 
         $data = $response->getData();
@@ -241,6 +241,54 @@ class HeadlessTest extends Base
         $this->assertSame(1, $data->data->pagination->current_page);
         $this->assertSame(0, $data->data->pagination->total);
         $this->assertSame(1, $data->data->pagination->last_page);
+    }
+
+    public function test_it_returns_published_products_from_published_pages_when_page_id_is_omitted()
+    {
+        config(['cmsrs.pagination_front' => 10]);
+
+        $pageService = app(PageService::class);
+        $productService = app(ProductService::class);
+        $createPage = static function (string $name, int $published) use ($pageService) {
+            return $pageService->wrapCreate([
+                'title' => ['en' => $name],
+                'url_slug' => ['en' => str_replace(' ', '-', strtolower($name))],
+                'short_title' => ['en' => $name],
+                'published' => $published,
+                'after_login' => 0,
+                'type' => 'shop',
+            ]);
+        };
+
+        $publishedPage = $createPage('Published shop', 1);
+        $anotherPublishedPage = $createPage('Another published shop', 1);
+        $unpublishedPage = $createPage('Unpublished shop', 0);
+
+        foreach ([
+            ['name' => 'Product one', 'page_id' => $publishedPage->id, 'published' => 1],
+            ['name' => 'Product two', 'page_id' => $anotherPublishedPage->id, 'published' => 1],
+            ['name' => 'Unpublished product', 'page_id' => $publishedPage->id, 'published' => 0],
+            ['name' => 'Product on unpublished page', 'page_id' => $unpublishedPage->id, 'published' => 1],
+        ] as $product) {
+            $productService->wrapCreate([
+                'product_name' => ['en' => $product['name']],
+                'sku' => str_replace(' ', '-', strtoupper($product['name'])),
+                'price' => 100,
+                'published' => $product['published'],
+                'page_id' => $product['page_id'],
+            ]);
+        }
+
+        $response = $this->get('api/headless/products/en?page=1');
+        $response->assertOk();
+        $data = $response->getData();
+
+        $this->assertTrue($data->success);
+        $this->assertSame(2, $data->data->pagination->total);
+        $this->assertSame(
+            ['Product one', 'Product two'],
+            array_map(static fn ($product) => $product->product_name, $data->data->products)
+        );
     }
 
     public function test_it_returns_products_for_a_shop_page_docs()
@@ -263,13 +311,13 @@ class HeadlessTest extends Base
             'page_id' => $objPage->id,
         ]);
 
-        $firstPageResponse = $this->get('api/headless/products/'.$objPage->id.'/'.$lang);
+        $firstPageResponse = $this->get('api/headless/products/'.$lang.'?page_id='.$objPage->id);
         $firstPageResponse->assertOk();
         $data = $firstPageResponse->getData();
 
         $this->restDoc->add(
             'GET',
-            'api/headless/products/$pageId/$lang',
+            'api/headless/products/$lang?page_id=$pageId',
             null,
             $data,
         );
@@ -324,7 +372,7 @@ class HeadlessTest extends Base
         ];
 
         foreach ($expectedOrderByColumn as $column => $expectedSkus) {
-            $response = $this->get('api/headless/products/'.$page->id.'/en?page=1&sort_by='.$column.'&sort_direction=asc');
+            $response = $this->get('api/headless/products/en?page_id='.$page->id.'&page=1&sort_by='.$column.'&sort_direction=asc');
             $response->assertOk();
             $result = $response->getData()->data;
 
@@ -389,9 +437,9 @@ class HeadlessTest extends Base
         $createProducts('child1', 2, $child1->id);
         $createProducts('child2', 3, $child2->id);
 
-        $parentData = $this->get('api/headless/products/'.$parent->id.'/'.$lang)->getData();
-        $child1Data = $this->get('api/headless/products/'.$child1->id.'/'.$lang)->getData();
-        $child2Data = $this->get('api/headless/products/'.$child2->id.'/'.$lang)->getData();
+        $parentData = $this->get('api/headless/products/'.$lang.'?page_id='.$parent->id)->getData();
+        $child1Data = $this->get('api/headless/products/'.$lang.'?page_id='.$child1->id)->getData();
+        $child2Data = $this->get('api/headless/products/'.$lang.'?page_id='.$child2->id)->getData();
 
         $this->assertTrue($parentData->success);
         $this->assertTrue($child1Data->success);

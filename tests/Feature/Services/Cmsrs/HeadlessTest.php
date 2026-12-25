@@ -320,13 +320,13 @@ class HeadlessTest extends Base
             'page_id' => $objPage->id,
         ]);
 
-        $firstPageResponse = $this->get('api/headless/products/'.$lang.'?page_id='.$objPage->id.'&search=Documented');
+        $firstPageResponse = $this->get('api/headless/products/'.$lang.'?page_id='.$objPage->id.'&page=1&sort_by=name&sort_direction=asc&search=Documented');
         $firstPageResponse->assertOk();
         $data = $firstPageResponse->getData();
 
         $this->restDoc->add(
             'GET',
-            'api/headless/products/$lang?page_id=$pageId&search=$search',
+            'api/headless/products/$lang?page_id=$pageId&page=$page&sort_by=$column&sort_direction=$sortDirection&search=$search',
             null,
             $data,
         );
@@ -334,6 +334,9 @@ class HeadlessTest extends Base
         $this->assertTrue($data->success);
         $this->assertCount(1, $data->data->products);
         $this->assertSame('Documented product', $data->data->products[0]->product_name);
+        $this->assertSame(1, $data->data->pagination->current_page);
+        $this->assertSame('name', $data->data->pagination->sort_by);
+        $this->assertSame('asc', $data->data->pagination->sort_direction);
     }
 
     public function test_it_sorts_headless_products_by_supported_columns()

@@ -100,20 +100,35 @@ class FrontController extends Controller
     {
         $lang = $this->validateLangs($lang);
 
-        $key = $request->input('key');
+        $searchKey = $request->query('search', $request->query('key'));
+        if ($searchKey !== null && ! is_string($searchKey)) {
+            abort(400, 'Search must be a string.');
+        }
 
-        $products = $this->productService->wrapSearchProducts($lang, $key);
+        $result = $this->productDataService->getPaginatedProductsWithImagesByPageId(
+            null,
+            $lang,
+            max(1, $request->integer('page', 1)),
+            (string) $request->query('sort_by', 'created_at'),
+            (string) $request->query('sort_direction', 'desc'),
+            true,
+            $searchKey
+        );
 
         $data = [
-            'key' => $key,
-            // 'url_search' => $urlSearch,
-            'products' => $products,
+            'h1_title' => __('Search products'),
+            'isProductSearch' => true,
+            'productSearch' => $searchKey,
+            'products' => $result['products'],
+            'productPagination' => $result['pagination'],
+            'productSortBy' => $result['pagination']['sort_by'],
+            'productSortDirection' => $result['pagination']['sort_direction'],
             'lang' => $lang,
             'langs' => $this->langs,
             'menus' => $this->menus,
         ];
 
-        return view('cmsrs.search', $data);
+        return view('cmsrs.shop', $data);
     }
 
     public function shoppingsuccess(Request $request, ?string $lang = null): View

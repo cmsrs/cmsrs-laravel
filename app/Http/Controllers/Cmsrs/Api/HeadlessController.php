@@ -93,12 +93,19 @@ class HeadlessController extends Controller
         $page = max(1, $request->integer('page', 1));
         $sortBy = (string) $request->query('sort_by', 'created_at');
         $sortDirection = (string) $request->query('sort_direction', 'desc');
+        $searchKey = $request->query('search');
+        if ($searchKey !== null && ! is_string($searchKey)) {
+            abort(400, 'Search must be a string.');
+        }
+
         $result = $this->productDataService->getPaginatedProductsWithImagesByPageId(
             $pageId?->id,
             $lang,
             $page,
             $sortBy,
-            $sortDirection
+            $sortDirection,
+            false,
+            $searchKey
         );
 
         return response()->json([

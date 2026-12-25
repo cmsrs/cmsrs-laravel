@@ -219,6 +219,15 @@ class HeadlessTest extends Base
         $this->assertCount(1, $secondPage->data->products);
         $this->assertSame('sportline shoes', $secondPage->data->products[0]->product_name);
         $this->assertSame(2, $secondPage->data->pagination->current_page);
+
+        $searchResponse = $this->get('api/headless/products/en?page_id='.$page->id.'&search=socks');
+        $searchResponse->assertOk();
+        $searchResults = $searchResponse->getData();
+
+        $this->assertTrue($searchResults->success);
+        $this->assertCount(1, $searchResults->data->products);
+        $this->assertSame('sportline socks', $searchResults->data->products[0]->product_name);
+        $this->assertSame(1, $searchResults->data->pagination->total);
     }
 
     public function test_it_returns_an_empty_product_list_for_a_shop_page_without_products()
@@ -311,13 +320,13 @@ class HeadlessTest extends Base
             'page_id' => $objPage->id,
         ]);
 
-        $firstPageResponse = $this->get('api/headless/products/'.$lang.'?page_id='.$objPage->id);
+        $firstPageResponse = $this->get('api/headless/products/'.$lang.'?page_id='.$objPage->id.'&search=Documented');
         $firstPageResponse->assertOk();
         $data = $firstPageResponse->getData();
 
         $this->restDoc->add(
             'GET',
-            'api/headless/products/$lang?page_id=$pageId',
+            'api/headless/products/$lang?page_id=$pageId&search=$search',
             null,
             $data,
         );

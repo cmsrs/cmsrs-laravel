@@ -211,10 +211,10 @@ class ProductDataService
         // Filter by category (pageId) if provided
         if ($pageId !== null) {
             $pageExists = Page::find($pageId);
-            if (!$pageExists) {
+            if (! $pageExists) {
                 throw new \InvalidArgumentException("Page with ID {$pageId} does not exist.");
             }
-            
+
             $query->whereIn(
                 'products.page_id',
                 $this->getPageIdsWithShopChildren($pageId)
@@ -234,10 +234,9 @@ class ProductDataService
             $query->whereHas('translates', function ($q) use ($lang, $searchKey) {
                 $q->where('lang', $lang)
                     ->where('column', 'product_name')
-                    ->where('value', 'like', '%' . $searchKey . '%');
+                    ->where('value', 'like', '%'.$searchKey.'%');
             });
-        }        
-
+        }
 
         $total = $query->count();
 

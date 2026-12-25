@@ -3,6 +3,18 @@
 
   <h1 class="mb-4 mt-3">{{$h1_title}}</h1>
 
+
+  <!-- z tad to bedzie trzeba wywalic -- ale na razie zostawiam -- bedzie tylkko wyszukiewarak w headerze -->
+  @if(!empty($isProductSearch))
+    <form method="GET" action="{{ url()->current() }}" class="mt-4 mb-4">
+      <div class="input-group">
+        <input type="search" name="search" value="{{ $productSearch }}" class="form-control rounded" placeholder="{{ __('Search products') }}" aria-label="{{ __('Search') }}" />
+        <input type="hidden" name="page" value="1">
+        <button type="submit" class="btn btn-outline-primary">{{ __('Search') }}</button>
+      </div>
+    </form>
+  @endif
+
   <div id="app">
 
       <div class="container">
@@ -70,6 +82,11 @@
               
               <form method="GET" action="{{ url()->current() }}" class="row mb-4 align-items-end">
                 <input type="hidden" name="page" value="1">
+
+                <!-- moze to trzeba wywalic -- tego if -- bo bedzie tylko jedna wyszukiwarka w hederze -->
+                @if(!empty($isProductSearch) && $productSearch !== null)
+                  <input type="hidden" name="search" value="{{ $productSearch }}">
+                @endif
                 <div class="col-sm-5 col-md-4">
                   <label for="product-sort-by" class="form-label">{{ __('Sort by') }}</label>
                   <select id="product-sort-by" name="sort_by" class="form-select" onchange="this.form.submit()">

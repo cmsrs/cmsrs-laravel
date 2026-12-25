@@ -218,25 +218,6 @@ class ProductService
     }
 
     /**
-     * @return array<int, mixed>
-     */
-    public function searchProducts(string $lang, ?string $key): array
-    {
-        return DB::select("select distinct product_id from translates where (`product_id` is not null) and (`lang` = :lang) and (`column` = 'product_name') and (`value` like  :key )", ['lang' => $lang, 'key' => '%'.$key.'%']);
-    }
-
-    /**
-     * @return array<int, mixed>
-     */
-    public function wrapSearchProducts(string $lang, ?string $key): array
-    {
-        $objProducts = $this->searchProducts($lang, $key);
-        $arrProducts = ProductService::objToArray($objProducts);
-
-        return $this->getProductsWithImagesByIds($arrProducts);
-    }
-
-    /**
      * @param  Collection<int, Translate>  $productTranslates
      */
     public static function getDefaultProductName(Collection $productTranslates, string $lang): string
@@ -465,18 +446,5 @@ class ProductService
         }
 
         return $urls;
-    }
-
-    /**
-     * it is needed to search
-     *
-     * @param  array<int, int>  $ids
-     * @return array<int, mixed>
-     */
-    public function getProductsWithImagesByIds(array $ids): array
-    {
-        $products = Product::with(['translates', 'contents'])->whereIn('id', $ids)->orderBy('id', 'asc')->where('published', '=', 1)->get();
-
-        return $this->productDataService->dataToRender($products);
     }
 }

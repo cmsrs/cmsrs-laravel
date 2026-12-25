@@ -206,25 +206,6 @@ class ProductTest extends Base
         ];
     }
 
-    public function test_it_will_search_admin_products()
-    {
-        $price1 = 11200;
-        $price2 = 32100;
-        $ids = $this->setAddTwoProducts($price1, $price2);
-
-        $key = self::STR_PRODUCT_NAME_EN_1;
-        $lang = 'en';
-
-        $objProducts = app(ProductService::class)->searchProducts($lang, $key);
-        $arrProducts = ProductService::objToArray($objProducts);
-
-        $this->assertEquals(1, count($arrProducts));
-        $this->assertNotEmpty($arrProducts[0]);
-
-        $products = app(ProductService::class)->wrapSearchProducts($lang, $key);
-        $this->assertEquals(1, count($products));
-    }
-
     private function simpleTestCheckoutData($data)
     {
         $priceHelperService = app(PriceHelperService::class);
@@ -2481,6 +2462,37 @@ class ProductTest extends Base
         $product_name = self::STR_PRODUCT_NAME_EN;
         $response = $this->get('/search?key='.$product_name);
         $response->assertStatus(200);
+    }
+
+    public function test_front_search_uses_paginated_shop_listing()
+    {
+        config(['cmsrs.pagination_front' => 1]);
+        $this->setTestData();
+
+        $productService = app(ProductService::class);
+        $productService->wrapCreate(array_replace($this->testData, [
+            'product_name' => ['en' => 'needle product one'],
+            'sku' => 'NEEDLE-1',
+            'images' => [],
+        ]));
+        $productService->wrapCreate(array_replace($this->testData, [
+            'product_name' => ['en' => 'needle product two'],
+            'sku' => 'NEEDLE-2',
+            'images' => [],
+        ]));
+        $productService->wrapCreate(array_replace($this->testData, [
+            'product_name' => ['en' => 'unrelated product'],
+            'sku' => 'OTHER-1',
+            'images' => [],
+        ]));
+
+        $response = $this->get('/search?search=needle');
+
+        $response->assertOk()
+            ->assertSee('Search products')
+            ->assertSee('1 / 2')
+            ->assertSee('search=needle')
+            ->assertDontSee('unrelated product');
     }
 
     public function test_front_search_admin_all_products()

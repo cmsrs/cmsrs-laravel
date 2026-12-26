@@ -7,7 +7,7 @@ namespace App\Http\Controllers\Cmsrs\Api\Shop;
 use App\Http\Controllers\Controller;
 use App\Services\Cmsrs\ConfigService;
 use App\Services\Cmsrs\Helpers\PriceHelperService;
-use App\Services\Cmsrs\Shop\Product\ProductDataService;
+use App\Services\Cmsrs\Shop\CartService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -16,7 +16,7 @@ class CartController extends Controller
 {
     public function __construct(
         private ConfigService $configService,
-        private ProductDataService $productDataService,
+        private CartService $cartService,
         private PriceHelperService $priceHelperService,
     ) {}
 
@@ -37,7 +37,7 @@ class CartController extends Controller
         }
 
         $validated = $validator->validated();
-        $preparedCart = $this->productDataService->prepareCart(
+        $preparedCart = $this->cartService->prepareCart(
             $validated['cart'],
             $validated['lang'],
         );

@@ -142,10 +142,6 @@ class ProductService
     }
 
     /**
-     * old __return LengthAwarePaginator<int, array<string, mixed>>
-     */
-
-    /**
      * @return LengthAwarePaginator<int, Product>
      */
     public function getPaginationItems(string $lang, string $column, SortDirection $direction, ?string $search): LengthAwarePaginator

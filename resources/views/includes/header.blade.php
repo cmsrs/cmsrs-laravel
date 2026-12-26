@@ -5,11 +5,31 @@
 <div id="commented" data-commented="{{ !empty($page) ? $page->commented : '' }}"></div>          
 <div id="currency" data-currency="{{ $currency }}"></div>          
 
+@php
+  $adminUrl = config('cmsrs.demo') ? '/admin-demo' : '/admin/';  
+@endphp
+
 @if (config('cmsrs.demo'))
   <div class="container alert alert-danger py-1 mb-0 text-center" role="alert">
-    {{ __('This demo version was created solely for demonstration purposes. All products in the store are test products, and the store does not sell real products.') }}
+    {{ __('This demo version was created solely for demonstration purposes.') }}
+    <br>
+    {{ __('All products in the store are test products, and the store does not sell real products.') }}
   </div>
 @endif
+
+@if (config('cmsrs.features.shop') && $urlShop)
+  <div class="container" >
+    <form method="GET" action="{{ $urlShop }}" class="d-flex me-3">
+      <input type="search" name="search" value="{{ is_string(request()->query('search')) ? request()->query('search') : '' }}" class="form-control rounded" placeholder="{{ __('Search products') }}" aria-label="{{ __('Search') }}" />
+      <button type="submit" class="btn btn-outline-light ms-2">{{ __('Search') }}</button>
+    </form>
+    <div>
+      {{ __('Admin panel') }}: <a href="{{ $adminUrl }}">{{ $adminUrl }}</a>
+      {{ __('More Information') }}:  <a title='cmsRS' href='https://www.cmsrs.pl' >https://www.cmsrs.pl</a>
+    </div>
+  </div>  
+@endif
+
 
 <nav class="navbar navbar-expand-lg navbar-dark  {{ config('cmsrs.demo') ? 'bg-dark' : 'bg-secondary' }} sticky-top lead">
     <a class="navbar-brand" href="{{ url($urlMainPage) }}">
@@ -61,12 +81,6 @@
             </li>
             @endforeach
       </ul>
-      @if (config('cmsrs.features.shop') && $urlShop)
-        <form method="GET" action="{{ $urlShop }}" class="d-flex me-3">
-          <input type="search" name="search" value="{{ is_string(request()->query('search')) ? request()->query('search') : '' }}" class="form-control rounded" placeholder="{{ __('Search products') }}" aria-label="{{ __('Search') }}" />
-          <button type="submit" class="btn btn-outline-light ms-2">{{ __('Search') }}</button>
-        </form>
-      @endif
   </div>
     <ul class="list-unstyled  m-0 p-0">
       @if (config('cmsrs.features.shop'))

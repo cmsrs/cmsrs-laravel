@@ -203,19 +203,6 @@ class ProductService
         return $productsPagination;
     }
 
-    /**
-     * @param  array<int, mixed>  $obj
-     * @return array<int, mixed>
-     */
-    public static function objToArray(array $obj): array
-    {
-        $out = [];
-        foreach ($obj as $o) {
-            $out[] = $o->product_id;
-        }
-
-        return $out;
-    }
 
     /**
      * @param  Collection<int, Translate>  $productTranslates

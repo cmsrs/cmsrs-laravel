@@ -18,39 +18,58 @@
       @yield('content')
 
       @php
-
-         $box1 = ''; //$pageService->getPageDataByShortTitleCache( 'main_page_box1', 'content', $lang );
-         $box2 = ''; //$pageService->getPageDataByShortTitleCache( 'main_page_box2', 'content', $lang );
-         $box3 = ''; //$pageService->getPageDataByShortTitleCache( 'main_page_box3', 'content', $lang );
+         $title1 = null;
+         $title2 = null;
+         $title3 = null;
+         $box1 = null;
+         $box2 = null;
+         $box3 = null;
+         if( config('cmsrs.demo') ){
+            $title1 = $pageService->getPageDataByShortTitleCache( 'main_page_box1', 'title', $lang );
+            $title2 = $pageService->getPageDataByShortTitleCache( 'main_page_box2', 'title', $lang );
+            $title3 = $pageService->getPageDataByShortTitleCache( 'main_page_box3', 'title', $lang ); 
+            $box1 = $pageService->getPageDataByShortTitleCache( 'main_page_box1', 'content', $lang );
+            $box2 = $pageService->getPageDataByShortTitleCache( 'main_page_box2', 'content', $lang );
+            $box3 = $pageService->getPageDataByShortTitleCache( 'main_page_box3', 'content', $lang );
+         }
       @endphp
       @if( false && $box1 && $box2 && $box3 )
       <div class="mt-5 container">
          <div class='row'>
               <div class='col-md-4'>
-               <h3>@php  
-                  //$pageService->getPageDataByShortTitleCache( 'main_page_box1', 'title', $lang ) 
-                  @endphp
+               <h3>
+                  @if( $title1 )
+                     {{ $title1 }}
+                  @endif
                </h3>
                 <p>
+                  @if( $box1 )
                   {{  $box1 }}
+                  @endif
                 </p>
               </div>
               <div class='col-md-4'>
-               <h3>@php 
-                  //$pageService->getPageDataByShortTitleCache( 'main_page_box2', 'title', $lang ) 
-                  @endphp
+               <h3>
+                  @if( $title2 )
+                     {{ $title2 }}
+                  @endif
                </h3>
                 <p>
+                  @if( $box2 )
                   {{  $box2 }}
+                  @endif
                 </p>
               </div>
               <div class='col-md-4'>
-               <h3>@php  
-                  //$pageService->getPageDataByShortTitleCache( 'main_page_box3', 'title', $lang ) 
-                  @endphp
+               <h3>
+                  @if( $title3 )
+                     {{ $title3 }}
+                  @endif
                </h3>
                 <p>
-                  {{  $box3 }}
+                  @if( $box3 )
+                     {{  $box3 }}
+                  @endif
                 </p>
               </div>
          </div>

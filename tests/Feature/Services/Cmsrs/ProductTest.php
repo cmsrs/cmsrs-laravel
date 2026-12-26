@@ -2468,7 +2468,7 @@ class ProductTest extends Base
             ->assertSee('name="search"', false)
             ->assertSee('action="'.$shopUrl.'"', false)
             ->assertSee('1 / 2')
-            ->assertSee('search=needle') //appear in pagination links
+            ->assertSee('search=needle') // appear in pagination links
             ->assertDontSee('unrelated product');
     }
 

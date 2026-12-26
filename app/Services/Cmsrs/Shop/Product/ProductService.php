@@ -203,7 +203,6 @@ class ProductService
         return $productsPagination;
     }
 
-
     /**
      * @param  Collection<int, Translate>  $productTranslates
      */

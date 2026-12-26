@@ -20,6 +20,7 @@ use App\Services\Cmsrs\Shop\DeliverService;
 use App\Services\Cmsrs\Shop\PaymentService;
 use App\Services\Cmsrs\Shop\Product\ProductDataService;
 use App\Services\Cmsrs\Shop\Product\ProductService;
+use App\Services\Cmsrs\Shop\SearchService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
@@ -53,7 +54,8 @@ class FrontController extends Controller
         protected ProductDataService $productDataService,
         protected PriceHelperService $priceHelperService,
         protected PageViewService $pageViewService,
-        protected UrlService $urlService
+        protected UrlService $urlService,
+        protected SearchService $searchService,
     ) {
         $this->menus = $this->menuService->getMenu(); // $menus;
         $this->langs = $this->configService->arrGetLangs();
@@ -303,7 +305,7 @@ class FrontController extends Controller
         }
 
         $searchKey = $searchKey === null ? null : trim($searchKey);
-        $result = $this->productDataService->getPaginatedProductsWithImagesByPageId(
+        $result = $this->searchService->getPaginatedProductsWithImagesByPageId(
             $searchKey === null || $searchKey === '' ? $page->id : null,
             $lang,
             max(1, $request->integer('page', 1)),

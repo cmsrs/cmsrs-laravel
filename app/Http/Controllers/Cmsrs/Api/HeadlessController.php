@@ -13,6 +13,7 @@ use App\Services\Cmsrs\HeadlessService;
 use App\Services\Cmsrs\Navigation\NavigationService;
 use App\Services\Cmsrs\Shop\Product\ProductDataService;
 use App\Services\Cmsrs\Shop\Product\ProductService;
+use App\Services\Cmsrs\Shop\SearchService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -27,6 +28,7 @@ class HeadlessController extends Controller
         protected NavigationService $navigationService,
         protected ProductService $productService,
         protected ProductDataService $productDataService,
+        protected SearchService $searchService,
     ) {}
 
     public function getPagesByShortTitle(Request $request, string $shortTitle): JsonResponse
@@ -98,7 +100,7 @@ class HeadlessController extends Controller
             abort(400, 'Search must be a string.');
         }
 
-        $result = $this->productDataService->getPaginatedProductsWithImagesByPageId(
+        $result = $this->searchService->getPaginatedProductsWithImagesByPageId(
             $pageId?->id,
             $lang,
             $page,

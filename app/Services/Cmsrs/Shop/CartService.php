@@ -6,19 +6,17 @@ namespace App\Services\Cmsrs\Shop;
 
 use App\Models\Cmsrs\Image;
 use App\Models\Cmsrs\Shop\Product;
-use App\Services\Cmsrs\Shop\Product\ProductDataService;
 use App\Services\Cmsrs\Helpers\PriceHelperService;
 use App\Services\Cmsrs\ImageService;
+use App\Services\Cmsrs\Shop\Product\ProductDataService;
 
 class CartService
 {
-
     public function __construct(
         private ImageService $imageService,
         private PriceHelperService $priceHelperService,
         private ProductDataService $productDataService,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  list<array{id: int, qty: int}>  $cart

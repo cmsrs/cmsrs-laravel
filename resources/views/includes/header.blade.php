@@ -10,24 +10,23 @@
 @endphp
 
 @if (config('cmsrs.demo'))
-  <div class="container alert alert-danger py-1 mb-0 text-center" role="alert">
-    {{ __('This demo version was created solely for demonstration purposes.') }}
-    <br>
-    {{ __('All products in the store are test products, and the store does not sell real products.') }}
+  <div class="container alert alert-danger small py-1 mb-0 text-center" role="alert">
+    <div>{{ __('This demo version was created solely for demonstration purposes.') }}</div>
+    <div>{{ __('All products in the store are test products, and the store does not sell real products.') }}</div>
   </div>
 @endif
 
 @if (config('cmsrs.features.shop') && $urlShop)
-  <div class="container" >
-    <form method="GET" action="{{ $urlShop }}" class="d-flex me-3">
-      <input type="search" name="search" value="{{ is_string(request()->query('search')) ? request()->query('search') : '' }}" class="form-control rounded" placeholder="{{ __('Search products') }}" aria-label="{{ __('Search') }}" />
-      <button type="submit" class="btn btn-outline-light ms-2">{{ __('Search') }}</button>
+  <div class="container d-flex flex-column flex-md-row align-items-md-center gap-2 py-2">
+    <form method="GET" action="{{ $urlShop }}" class="d-flex align-items-center gap-2 mb-0">
+      <input type="search" name="search" value="{{ is_string(request()->query('search')) ? request()->query('search') : '' }}" class="form-control form-control-sm rounded flex-grow-1" style="max-width: 18rem;" placeholder="{{ __('Search products') }}" aria-label="{{ __('Search') }}" />
+      <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Search') }}</button>
     </form>
-    <div>
-      {{ __('Admin panel') }}: <a href="{{ $adminUrl }}">{{ $adminUrl }}</a>
-      {{ __('More Information') }}:  <a title='cmsRS' href='https://www.cmsrs.pl' >https://www.cmsrs.pl</a>
+    <div class="small ms-md-auto text-md-end">
+      <div>{{ __('Admin panel') }}: <a href="{{ $adminUrl }}" class="fw-semibold">{{ $adminUrl }}</a></div>
+      <div>{{ __('More Information') }}: <a title="cmsRS" href="https://www.cmsrs.pl">https://www.cmsrs.pl</a></div>
     </div>
-  </div>  
+  </div>
 @endif
 
 

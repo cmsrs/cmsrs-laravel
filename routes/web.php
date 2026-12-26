@@ -39,7 +39,6 @@ if ($isShop) {
 if (empty($langs) || (count($langs) == 1)) {
     if ($isShop) {
         Route::get('/shoppingsuccess', [FrontController::class, 'shoppingsuccess'])->name('shoppingsuccess');
-        Route::get('/search', [FrontController::class, 'search'])->name('search');
         Route::get('/checkout', [FrontController::class, 'checkout'])->name('checkout');
     }
 
@@ -48,7 +47,6 @@ if (empty($langs) || (count($langs) == 1)) {
 } else {
     if ($isShop) {
         Route::get('/{lang}/shoppingsuccess', [FrontController::class, 'shoppingsuccess'])->where('lang', $langRegex)->name('shoppingsuccess');
-        Route::get('/{lang}/search', [FrontController::class, 'search'])->where('lang', $langRegex)->name('search');
         Route::get('/{lang}/checkout', [FrontController::class, 'checkout'])->where('lang', $langRegex)->name('checkout');
     }
 

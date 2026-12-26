@@ -48,16 +48,11 @@ class SiteMapService
             }
         }
 
-        $isManyLangs = $this->configService->isManyLangs();
         if (config('cmsrs.features.shop')) {
-            if ($isManyLangs) {
-                foreach ($langs as $lang) {
-                    $urls[] = route('checkout', ['lang' => $lang]);
-                    $urls[] = route('search', ['lang' => $lang]);
-                }
-            } else {
-                $urls[] = route('checkout');
-                $urls[] = route('search');
+            foreach ($langs as $lang) {
+                $urls[] = $this->configService->isManyLangs()
+                    ? route('checkout', ['lang' => $lang])
+                    : route('checkout');
             }
         }
 

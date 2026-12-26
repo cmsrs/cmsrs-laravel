@@ -178,10 +178,9 @@ class FrontLangsTest extends Base
         $this->assertEquals($urlEnStr2, $allUrls2['en']);
         $this->assertEquals($urlPlStr2, $allUrls2['pl']);
 
-        $crashTest = $urlService->getAllUrlsByPageOrRouteName(null, null, 'search');
-        $this->assertEquals(2, count($crashTest));
-        $this->assertNotEmpty($crashTest['en']);
-        $this->assertNotEmpty($crashTest['pl']);
+        $checkoutUrls = $urlService->getAllUrlsByPageOrRouteName(null, null, 'checkout');
+        $this->assertEquals(route('checkout', ['lang' => 'en']), $checkoutUrls['en']);
+        $this->assertEquals(route('checkout', ['lang' => 'pl']), $checkoutUrls['pl']);
 
         $crashTest2 = $urlService->getAllUrlsByPageOrRouteName(null, null, 'shoppingsuccess');
         $this->assertEquals(0, count($crashTest2));  // exception!!! - prawdopodobnie jest sejsa tymczasowa i nie działa poprawnie przelaczanie miedzy jezykami

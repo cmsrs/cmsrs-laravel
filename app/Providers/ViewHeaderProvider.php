@@ -43,6 +43,10 @@ class ViewHeaderProvider extends ServiceProvider
             $urlMainPage = $mainPage
                 ? $urlService->getUrl($mainPage, $lang)
                 : '/';
+            $shopPage = $pageService->getFirstPageByTypeCache('shop');
+            $urlShop = $shopPage
+                ? $urlService->getUrl($shopPage, $lang)
+                : null;
 
             $data = $view->getData();
             $page = $data['page'] ?? null;   //
@@ -59,6 +63,7 @@ class ViewHeaderProvider extends ServiceProvider
 
                 'currency' => $configService->getCurrency(),
                 'urlMainPage' => $urlMainPage,
+                'urlShop' => $urlShop,
                 'allUrlsByPageOrRouteName' => $allUrlsByPageOrRouteName,
 
             ]);

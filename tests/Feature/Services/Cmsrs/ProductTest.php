@@ -18,6 +18,7 @@ use App\Services\Cmsrs\Cms\Page\PageService;
 use App\Services\Cmsrs\ConfigService;
 use App\Services\Cmsrs\Helpers\ArrObjHelperService;
 use App\Services\Cmsrs\Helpers\PriceHelperService;
+use App\Services\Cmsrs\Navigation\UrlService;
 use App\Services\Cmsrs\Shop\DeliverService;
 use App\Services\Cmsrs\Shop\PaymentService;
 use App\Services\Cmsrs\Shop\Product\ProductDataService;
@@ -2438,32 +2439,6 @@ class ProductTest extends Base
         $this->simpleTestCheckoutData($res->data->data[0]);
     }
 
-    public function test_front_search_admin_fake_products()
-    {
-        $response = $this->get('/search?key=abc');
-        $response->assertStatus(200);
-    }
-
-    public function test_front_search_admin_fake_with_wrong_lang_products()
-    {
-        $response = $this->get('/enn_fake/search?key=abc');
-        $response->assertStatus(404);
-    }
-
-    public function test_front_search_admin_fake_with_correct_lang_products()
-    {
-        $response = $this->get('/en/search?key=abc');
-        $response->assertStatus(404); // because in one lang we can't add lang in url
-    }
-
-    public function test_front_search_admin_real_products()
-    {
-        $this->setTestData();
-        $product_name = self::STR_PRODUCT_NAME_EN;
-        $response = $this->get('/search?key='.$product_name);
-        $response->assertStatus(200);
-    }
-
     public function test_front_search_uses_paginated_shop_listing()
     {
         config(['cmsrs.pagination_front' => 1]);
@@ -2486,19 +2461,37 @@ class ProductTest extends Base
             'images' => [],
         ]));
 
-        $response = $this->get('/search?search=needle');
+        $shopUrl = app(UrlService::class)->getUrl(Page::findOrFail($this->pageId), 'en');
+        $response = $this->get($shopUrl.'?search=needle');
 
         $response->assertOk()
-            ->assertSee('Search products')
+            ->assertSee('name="search"', false)
+            ->assertSee('action="'.$shopUrl.'"', false)
             ->assertSee('1 / 2')
-            ->assertSee('search=needle')
+            ->assertSee('search=needle') //appear in pagination links
             ->assertDontSee('unrelated product');
     }
 
-    public function test_front_search_admin_all_products()
+    public function test_front_search_rejects_non_string_query()
     {
-        $response = $this->get('/search?key=');
-        $response->assertStatus(200);
+        $this->setTestData();
+        $shopUrl = app(UrlService::class)->getUrl(Page::findOrFail($this->pageId), 'en');
+
+        $response = $this->get($shopUrl.'?search%5B%5D=needle');
+
+        $response->assertBadRequest();
+    }
+
+    public function test_front_search_is_hidden_when_shop_feature_is_disabled()
+    {
+        $this->setTestData();
+        config(['cmsrs.features.shop' => false]);
+
+        $shopUrl = app(UrlService::class)->getUrl(Page::findOrFail($this->pageId), 'en');
+        $response = $this->get($shopUrl);
+
+        $response->assertOk()
+            ->assertDontSee('name="search"', false);
     }
 
     public function test_front_checkout()

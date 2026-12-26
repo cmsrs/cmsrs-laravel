@@ -203,16 +203,6 @@ class DemoRealistic implements DemoDataInterface
             <div class='container pt-5 starter-template  mt-4 mb-4'>
                 <h1>cmsRS demo version</h1>
 
-                <form  class='mt-4 mb-4' action='/en/search' method='get' >
-                    <div class='mt-4 mb-4 input-group'>
-                        <input type='search' name='key' value='' class='form-control rounded' placeholder='Search products' aria-label='Search'
-                        aria-describedby='search-addon' />
-                        <button type='submit' class='btn btn-outline-primary'>Search</button>
-                    </div>                
-                </form>
-                
-
-
                 <p class='lead'>
                     Admin panel: <a href=\"$admUrl\">$admUrl</a>
                     <br>
@@ -234,17 +224,6 @@ class DemoRealistic implements DemoDataInterface
             ", 'pl' => "
             <div class='container pt-5 starter-template  mt-4 mb-4'>
                 <h1>cmsRS wersja demo</h1>
-
-                <form  class='mt-4 mb-4' action='/pl/search' method='get' >
-                    <div class='mt-4 mb-4 input-group'>
-                        <input type='search' name='key' value='' class='form-control rounded' placeholder='Wyszukiwarka produktów' aria-label='Search'
-                        aria-describedby='search-addon' />
-                        <button type='submit' class='btn btn-outline-primary'>Szukaj</button>
-                    </div>                
-                </form>
-
-
-
 
                 <p class='lead'>
                     Panel administracyjny: <a href=\"$admUrl\">$admUrl</a>
@@ -356,7 +335,7 @@ class DemoRealistic implements DemoDataInterface
      *
      * @throws RuntimeException When JSON data is invalid or a page cannot be found.
      */
-    public function product(array $tags, array $p, bool $unitTest = false): array
+    public function product(array $tags, array $p, bool $unitTest = false, $countProducts = null): array
     {
 
         if ($unitTest) {
@@ -369,6 +348,7 @@ class DemoRealistic implements DemoDataInterface
 
         $outProducts = [];
 
+        $i = 0;
         foreach ($productsData as $productKey => $productData) {
             $productData = $this->replaceTagKeysWithIds($productData, $tagIdsByKey);
             $productData['published'] = 1;
@@ -383,6 +363,12 @@ class DemoRealistic implements DemoDataInterface
             $pageId = $p[$pageName]->getId();
             $productData['page_id'] = $pageId;
             $outProducts[] = $this->getProductObj()->wrapCreate($productData, true);
+
+            if ($countProducts !== null && $i > $countProducts) {
+                break;
+            }
+
+            $i++;
         }
 
         return $outProducts;

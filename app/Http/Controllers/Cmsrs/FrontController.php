@@ -96,41 +96,6 @@ class FrontController extends Controller
         }
     }
 
-    public function search(Request $request, ?string $lang = null): View
-    {
-        $lang = $this->validateLangs($lang);
-
-        $searchKey = $request->query('search', $request->query('key'));
-        if ($searchKey !== null && ! is_string($searchKey)) {
-            abort(400, 'Search must be a string.');
-        }
-
-        $result = $this->productDataService->getPaginatedProductsWithImagesByPageId(
-            null,
-            $lang,
-            max(1, $request->integer('page', 1)),
-            (string) $request->query('sort_by', 'created_at'),
-            (string) $request->query('sort_direction', 'desc'),
-            true,
-            $searchKey
-        );
-
-        $data = [
-            'h1_title' => __('Search products'),
-            'isProductSearch' => true,
-            'productSearch' => $searchKey,
-            'products' => $result['products'],
-            'productPagination' => $result['pagination'],
-            'productSortBy' => $result['pagination']['sort_by'],
-            'productSortDirection' => $result['pagination']['sort_direction'],
-            'lang' => $lang,
-            'langs' => $this->langs,
-            'menus' => $this->menus,
-        ];
-
-        return view('cmsrs.shop', $data);
-    }
-
     public function shoppingsuccess(Request $request, ?string $lang = null): View
     {
         $lang = $this->validateLangs($lang);
@@ -332,19 +297,27 @@ class FrontController extends Controller
         $page = $data['page'];
         /** @var string $lang */
         $lang = $data['lang'];
+        $searchKey = $request->query('search');
+        if ($searchKey !== null && ! is_string($searchKey)) {
+            abort(400, 'Search must be a string.');
+        }
+
+        $searchKey = $searchKey === null ? null : trim($searchKey);
         $result = $this->productDataService->getPaginatedProductsWithImagesByPageId(
-            $page->id,
+            $searchKey === null || $searchKey === '' ? $page->id : null,
             $lang,
             max(1, $request->integer('page', 1)),
             (string) $request->query('sort_by', 'created_at'),
             (string) $request->query('sort_direction', 'desc'),
-            true
+            true,
+            $searchKey
         );
 
         $data['products'] = $result['products'];
         $data['productPagination'] = $result['pagination'];
         $data['productSortBy'] = $result['pagination']['sort_by'];
         $data['productSortDirection'] = $result['pagination']['sort_direction'];
+        $data['productSearch'] = $searchKey;
 
         return $data;
     }

@@ -324,7 +324,7 @@ class Base extends TestCase
 
             $fileContent = file($sitemapFile);
 
-            $otherURLs = 2; // checkout, search; login and register redirect and are excluded from the sitemap
+            $otherURLs = 1; // checkout; login and register redirects are excluded from the sitemap
 
             // dump($fileContent);
             $this->assertEquals($numOfInPages - $numOfInAfterLoginPages + $otherURLs, count($fileContent));

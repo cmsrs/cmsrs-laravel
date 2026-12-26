@@ -101,7 +101,7 @@ class LoadDemoDataCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'cmsrs:load-demo-data {type?}';
+    protected $signature = 'cmsrs:load-demo-data {type?} {countProducts?}';
 
     /**
      * The console command description.
@@ -218,6 +218,7 @@ class LoadDemoDataCommand extends Command
     private function MenusPagesProducts(): array
     {
         $type = $this->argument('type');
+        $countProducts = $this->argument('countProducts');
         $objDemoData = $type == 'simple' ? (new Demo) : (new DemoRealistic);
 
         /* --------------------- */
@@ -235,7 +236,7 @@ class LoadDemoDataCommand extends Command
         /* --- products -------- */
         /* --------------------- */
         $tagsProduct = $tags[TagCategoryType::PRODUCT->value] ?? [];
-        $products = $objDemoData->product($tagsProduct, $p);
+        $products = $objDemoData->product($tagsProduct, $p, false, $countProducts);
 
         /* --------------------- */
         /* --- comments -------- */

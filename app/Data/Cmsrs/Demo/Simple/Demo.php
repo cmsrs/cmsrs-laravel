@@ -333,16 +333,6 @@ class Demo implements DemoDataInterface
             <div class='container pt-5 starter-template  mt-4 mb-4'>
                 <h1>cmsRS demo version</h1>
 
-                <form  class='mt-4 mb-4' action='/en/search' method='get' >
-                    <div class='mt-4 mb-4 input-group'>
-                        <input type='search' name='key' value='' class='form-control rounded' placeholder='Search products' aria-label='Search'
-                        aria-describedby='search-addon' />
-                        <button type='submit' class='btn btn-outline-primary'>Search</button>
-                    </div>                
-                </form>
-                
-
-
                 <p class='lead'>
                     Admin panel: <a href=\"$admUrl\">$admUrl</a>
                     <br>
@@ -364,17 +354,6 @@ class Demo implements DemoDataInterface
             ", 'pl' => "
             <div class='container pt-5 starter-template  mt-4 mb-4'>
                 <h1>cmsRS wersja demo</h1>
-
-                <form  class='mt-4 mb-4' action='/pl/search' method='get' >
-                    <div class='mt-4 mb-4 input-group'>
-                        <input type='search' name='key' value='' class='form-control rounded' placeholder='Wyszukiwarka produktów' aria-label='Search'
-                        aria-describedby='search-addon' />
-                        <button type='submit' class='btn btn-outline-primary'>Szukaj</button>
-                    </div>                
-                </form>
-
-
-
 
                 <p class='lead'>
                     Panel administracyjny: <a href=\"$admUrl\">$admUrl</a>
@@ -737,7 +716,7 @@ class Demo implements DemoDataInterface
      * @param  array<string, Page>  $p
      * @return list<Product>
      */
-    public function product(array $tags, array $p, bool $unitTest = false): array
+    public function product(array $tags, array $p, bool $unitTest = false, $countProducts = null): array
     {
         $images = $this->getProductImg($unitTest);
 

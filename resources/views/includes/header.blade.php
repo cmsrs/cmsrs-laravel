@@ -61,6 +61,12 @@
             </li>
             @endforeach
       </ul>
+      @if (config('cmsrs.features.shop') && $urlShop)
+        <form method="GET" action="{{ $urlShop }}" class="d-flex me-3">
+          <input type="search" name="search" value="{{ is_string(request()->query('search')) ? request()->query('search') : '' }}" class="form-control rounded" placeholder="{{ __('Search products') }}" aria-label="{{ __('Search') }}" />
+          <button type="submit" class="btn btn-outline-light ms-2">{{ __('Search') }}</button>
+        </form>
+      @endif
   </div>
     <ul class="list-unstyled  m-0 p-0">
       @if (config('cmsrs.features.shop'))

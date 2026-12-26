@@ -38,6 +38,7 @@ class ViewHeaderProvider extends ServiceProvider
             $lang = $requestService->getLangFromRequest();
             $langs = $configService->arrGetLangs();
             $manyLangs = $configService->isManyLangs();
+            $defaultLang = $configService->getDefaultLang();
 
             $mainPage = $pageService->getFirstPageByTypeCache('main_page');
             $urlMainPage = $mainPage
@@ -60,7 +61,7 @@ class ViewHeaderProvider extends ServiceProvider
                 'lang' => $lang,
                 'langs' => $langs,
                 'manyLangs' => $manyLangs,
-
+                'defaultLang' => $defaultLang,
                 'currency' => $configService->getCurrency(),
                 'urlMainPage' => $urlMainPage,
                 'urlShop' => $urlShop,

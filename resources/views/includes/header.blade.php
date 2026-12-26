@@ -6,7 +6,8 @@
 <div id="currency" data-currency="{{ $currency }}"></div>          
 
 @php
-  $adminUrl = config('cmsrs.demo') ? '/admin-demo' : '/admin/';  
+  $adminUrl = config('cmsrs.demo') ? '/admin-demo' : '/admin/'; 
+  $urlLang = $defaultLang == $lang ? '/'.$lang : '';
 @endphp
 
 @if (config('cmsrs.demo'))
@@ -24,7 +25,7 @@
     </form>
     <div class="small ms-md-auto text-md-end">
       <div>{{ __('Admin panel') }}: <a href="{{ $adminUrl }}" class="fw-semibold">{{ $adminUrl }}</a></div>
-      <div>{{ __('More Information') }}: <a title="cmsRS" href="https://www.cmsrs.pl">https://www.cmsrs.pl</a></div>
+      <div>{{ __('More Information') }}: <a title="cmsRS" href="https://www.cmsrs.pl{{ $urlLang }}">www.cmsrs.pl</a></div>
     </div>
   </div>
 @endif

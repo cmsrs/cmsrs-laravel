@@ -218,7 +218,7 @@ class LoadDemoDataCommand extends Command
     private function MenusPagesProducts(): array
     {
         $type = $this->argument('type');
-        $countProducts = $this->argument('countProducts');
+        $countProducts = $this->argument('countProducts') ? (int) $this->argument('countProducts') : null;
         $objDemoData = $type == 'simple' ? (new Demo) : (new DemoRealistic);
 
         /* --------------------- */

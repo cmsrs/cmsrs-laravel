@@ -335,7 +335,7 @@ class DemoRealistic implements DemoDataInterface
      *
      * @throws RuntimeException When JSON data is invalid or a page cannot be found.
      */
-    public function product(array $tags, array $p, bool $unitTest = false, $countProducts = null): array
+    public function product(array $tags, array $p, bool $unitTest = false, ?int $countProducts = null): array
     {
 
         if ($unitTest) {

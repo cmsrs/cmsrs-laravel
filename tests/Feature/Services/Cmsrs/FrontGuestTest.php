@@ -170,11 +170,44 @@ class FrontGuestTest extends Base
         $englishDisclaimer = 'This demo version was created solely for demonstration purposes. All products in the store are test products, and the store does not sell real products.';
         $polishDisclaimer = 'Ta wersja demo została stworzona wyłącznie w celach demonstracyjnych. Wszystkie produkty w sklepie są produktami testowymi, a sklep nie prowadzi sprzedaży rzeczywistych produktów.';
 
-        $this->get('/')->assertOk()->assertSee($englishDisclaimer);
-        $this->get('/pl')->assertOk()->assertSee($polishDisclaimer);
+        $this->get('/')->assertOk()->assertSeeText($englishDisclaimer);
+        $this->get('/pl')->assertOk()->assertSeeText($polishDisclaimer);
 
         config(['cmsrs.demo' => false]);
-        $this->get('/pl')->assertOk()->assertDontSee($polishDisclaimer);
+        $this->get('/pl')->assertOk()->assertDontSeeText($polishDisclaimer);
+    }
+
+    public function test_main_page_boxes_render_when_only_one_box_has_a_title()
+    {
+        (app(PageService::class))->wrapCreate([
+            'title' => ['en' => 'cmsRS'],
+            'short_title' => ['en' => 'cmsRS'],
+            'description' => ['en' => 'cmsRS'],
+            'published' => 1,
+            'commented' => 0,
+            'after_login' => 0,
+            'type' => 'main_page',
+            'content' => ['en' => 'main page'],
+            'menu_id' => null,
+            'page_id' => null,
+        ]);
+        (app(PageService::class))->wrapCreate([
+            'title' => ['en' => 'Only box title'],
+            'short_title' => ['en' => 'main_page_box1'],
+            'description' => ['en' => ''],
+            'published' => 1,
+            'commented' => 0,
+            'after_login' => 0,
+            'type' => 'inner',
+            'content' => ['en' => 'Only box content'],
+            'menu_id' => null,
+            'page_id' => null,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeText('Only box title')
+            ->assertSeeText('Only box content');
     }
 
     public function test_get_footer_links_2()

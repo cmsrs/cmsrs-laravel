@@ -4,7 +4,7 @@
    @include('includes.head')
    @includeIf('includes.mysite')   
    <script>
-      var slider_images = '' <?php //echo json_encode( !empty($slider_images) ? $slider_images->toArray() : []) ?>;
+      var slider_images = '';  <?php //echo json_encode( !empty($slider_images) ? $slider_images->toArray() : []) ?>;
    </script>
 
 </head>
@@ -17,59 +17,31 @@
       <main role="main" class="pt-5 mb-5">
       @yield('content')
 
-      @php
-         $title1 = null;
-         $title2 = null;
-         $title3 = null;
-         $box1 = null;
-         $box2 = null;
-         $box3 = null;
-         if( config('cmsrs.demo') ){
-            $title1 = $pageService->getPageDataByShortTitleCache( 'main_page_box1', 'title', $lang );
-            $title2 = $pageService->getPageDataByShortTitleCache( 'main_page_box2', 'title', $lang );
-            $title3 = $pageService->getPageDataByShortTitleCache( 'main_page_box3', 'title', $lang ); 
-            $box1 = $pageService->getPageDataByShortTitleCache( 'main_page_box1', 'content', $lang );
-            $box2 = $pageService->getPageDataByShortTitleCache( 'main_page_box2', 'content', $lang );
-            $box3 = $pageService->getPageDataByShortTitleCache( 'main_page_box3', 'content', $lang );
-         }
-      @endphp
-      @if( false && $box1 && $box2 && $box3 )
+      @if( !empty($demoMainPageBoxes) )
       <div class="mt-5 container">
          <div class='row'>
               <div class='col-md-4'>
                <h3>
-                  @if( $title1 )
-                     {{ $title1 }}
-                  @endif
+                  {{ $demoMainPageBoxes['title1'] ?? '' }}
                </h3>
                 <p>
-                  @if( $box1 )
-                  {{  $box1 }}
-                  @endif
+                  {{ $demoMainPageBoxes['box1'] ?? '' }}
                 </p>
               </div>
               <div class='col-md-4'>
                <h3>
-                  @if( $title2 )
-                     {{ $title2 }}
-                  @endif
+                  {{ $demoMainPageBoxes['title2'] ?? '' }}
                </h3>
                 <p>
-                  @if( $box2 )
-                  {{  $box2 }}
-                  @endif
+                  {{ $demoMainPageBoxes['box2'] ?? '' }}
                 </p>
               </div>
               <div class='col-md-4'>
                <h3>
-                  @if( $title3 )
-                     {{ $title3 }}
-                  @endif
+                  {{ $demoMainPageBoxes['title3'] ?? '' }}
                </h3>
                 <p>
-                  @if( $box3 )
-                     {{  $box3 }}
-                  @endif
+                  {{ $demoMainPageBoxes['box3'] ?? '' }}
                 </p>
               </div>
          </div>

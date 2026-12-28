@@ -31,26 +31,26 @@
          <div class='row'>
               <div class='col-md-4'>
                <h3>
-                  {{ $demoMainPageBoxes['title1'] ?? '' }}
+                  {{ $boxes['title1'] ?? '' }}
                </h3>
                 <p>
-                  {{ $demoMainPageBoxes['box1'] ?? '' }}
+                  {{ $boxes['box1'] ?? '' }}
                 </p>
               </div>
               <div class='col-md-4'>
                <h3>
-                  {{ $demoMainPageBoxes['title2'] ?? '' }}
+                  {{ $boxes['title2'] ?? '' }}
                </h3>
                 <p>
-                  {{ $demoMainPageBoxes['box2'] ?? '' }}
+                  {{ $boxes['box2'] ?? '' }}
                 </p>
               </div>
               <div class='col-md-4'>
                <h3>
-                  {{ $demoMainPageBoxes['title3'] ?? '' }}
+                  {{ $boxes['title3'] ?? '' }}
                </h3>
                 <p>
-                  {{ $demoMainPageBoxes['box3'] ?? '' }}
+                  {{ $boxes['box3'] ?? '' }}
                 </p>
               </div>
          </div>

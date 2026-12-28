@@ -146,7 +146,7 @@ class LoadDemoDataCommand extends Command
         $timestamps = $this->demoTimestamps('2021-01-01 09:00:00', $i - 1);
         $user->created_at = $timestamps['created_at'];
         $user->updated_at = $timestamps['updated_at'];
-        $user->password = 'cmsrs456';
+        $user->password = bin2hex(random_bytes(32));
         $user->save();
         if (empty($user->id)) {
             exit('Sth wrong with save user');

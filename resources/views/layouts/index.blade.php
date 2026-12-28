@@ -34,7 +34,7 @@
                   {{ $boxes['title1'] ?? '' }}
                </h3>
                 <p>
-                  {{ $boxes['box1'] ?? '' }}
+                  {!! $boxes['box1'] ?? '' !!}
                 </p>
               </div>
               <div class='col-md-4'>
@@ -42,7 +42,7 @@
                   {{ $boxes['title2'] ?? '' }}
                </h3>
                 <p>
-                  {{ $boxes['box2'] ?? '' }}
+                  {!! $boxes['box2'] ?? '' !!}
                 </p>
               </div>
               <div class='col-md-4'>
@@ -50,7 +50,7 @@
                   {{ $boxes['title3'] ?? '' }}
                </h3>
                 <p>
-                  {{ $boxes['box3'] ?? '' }}
+                  {!! $boxes['box3'] ?? '' !!}
                 </p>
               </div>
          </div>

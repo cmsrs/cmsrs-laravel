@@ -127,6 +127,4 @@ class PageViewService
 
         return $boxes;
     }
-
-    
 }

@@ -199,7 +199,7 @@ class DemoRealistic implements DemoDataInterface
             'commented' => 0,
             'after_login' => 0,
             'type' => 'main_page', // !!
-            'content' => ['en' => "", 'pl' => ""],
+            'content' => ['en' => '', 'pl' => ''],
             'menu_id' => null,
             'page_id' => null,
             // 'images' => []

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use App\Services\Cmsrs\Cms\Page\PageDataService;
 use App\Services\Cmsrs\Cms\Page\PageService;
 use App\Services\Cmsrs\ConfigService;
 use App\Services\Cmsrs\Helpers\RequestService;
@@ -103,5 +102,4 @@ class ViewHeaderProvider extends ServiceProvider
         });
 
     }
-
 } // END OF CLASS

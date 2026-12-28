@@ -210,6 +210,57 @@ class FrontGuestTest extends Base
             ->assertSeeText('Only box content');
     }
 
+    public function test_main_page_slider_container_renders_when_slider_has_images()
+    {
+        (app(PageService::class))->wrapCreate([
+            'title' => ['en' => 'cmsRS'],
+            'short_title' => ['en' => 'cmsRS'],
+            'description' => ['en' => 'cmsRS'],
+            'published' => 1,
+            'commented' => 0,
+            'after_login' => 0,
+            'type' => 'main_page',
+            'content' => ['en' => 'main page'],
+            'menu_id' => null,
+            'page_id' => null,
+        ]);
+
+        (app(PageService::class))->wrapCreate([
+            'title' => ['en' => 'Main page slider'],
+            'short_title' => ['en' => 'main_page_slider'],
+            'published' => 1,
+            'type' => 'inner',
+            'images' => [
+                ['name' => 'phpunittest1.jpg', 'data' => $this->getFixtureBase64('phpunittest1.jpg')],
+                ['name' => 'phpunittest2.jpg', 'data' => $this->getFixtureBase64('phpunittest2.jpg')],
+            ],
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<div id="slidecontainer"></div>', false);
+    }
+
+    public function test_main_page_slider_container_does_not_render_without_slider_images()
+    {
+        (app(PageService::class))->wrapCreate([
+            'title' => ['en' => 'cmsRS'],
+            'short_title' => ['en' => 'cmsRS'],
+            'description' => ['en' => 'cmsRS'],
+            'published' => 1,
+            'commented' => 0,
+            'after_login' => 0,
+            'type' => 'main_page',
+            'content' => ['en' => 'main page'],
+            'menu_id' => null,
+            'page_id' => null,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('<div id="slidecontainer"></div>', false);
+    }
+
     public function test_get_footer_links_2()
     {
         $testData2 =

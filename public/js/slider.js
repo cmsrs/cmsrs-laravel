@@ -1,9 +1,9 @@
 window.onload = function () {
-    if (!slider_images.length) {
+    if (!slider_images || !slider_images.length) {
         return false;
     }
 
-    var container = document.getElementsByClassName("slidecontainer")[0];
+    var container = document.getElementById("slidecontainer");
 
     // Create navigation arrows
     var prev = document.createElement("a");
@@ -17,7 +17,7 @@ window.onload = function () {
     // Auto slide functionality
     var autoSlideInterval = setInterval(function () {
         plusMainSlides(1); // Move to the next slide automatically
-    }, 5000); // Change slide every 3 seconds
+    }, 50000); // Change slide every 3 seconds
 
     next.onclick = function () {
         plusMainSlides(1);

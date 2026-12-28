@@ -102,4 +102,31 @@ class PageViewService
 
         return $data;
     }
+
+    /**
+     * @return array{
+     *     title1?: string, title2?: string, title3?: string,
+     *     box1?: ?string, box2?: ?string, box3?: ?string
+     * }
+     */
+    public function getMainPageBoxes(string $lang): array
+    {
+        $boxes = [];
+
+        foreach ([1, 2, 3] as $number) {
+            $shortTitle = "main_page_box{$number}";
+            $title = $this->pageDataService->getPageDataByShortTitleCache($shortTitle, 'title', $lang);
+
+            if (! $title) {
+                continue;
+            }
+
+            $boxes["title{$number}"] = $title;
+            $boxes["box{$number}"] = $this->pageDataService->getPageDataByShortTitleCache($shortTitle, 'content', $lang);
+        }
+
+        return $boxes;
+    }
+
+    
 }

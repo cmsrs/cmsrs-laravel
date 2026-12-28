@@ -102,41 +102,6 @@ class ViewHeaderProvider extends ServiceProvider
             $view->with('imagesGlobal', $imagesGlobal);
         });
 
-        View::composer('layouts.index', function ($view) {
-            $data = $view->getData();
-            $lang = $data['lang'] ?? null;
-            if (! is_string($lang)) {
-                $lang = app(RequestService::class)->getLangFromRequest();
-            }
-
-            $boxes = $this->getDemoMainPageBoxes(app(PageDataService::class), $lang);
-            $view->with('demoMainPageBoxes', $boxes);
-        });
-
     }
 
-    /**
-     * @return array{
-     *     title1?: string, title2?: string, title3?: string,
-     *     box1?: ?string, box2?: ?string, box3?: ?string
-     * }
-     */
-    private function getDemoMainPageBoxes(PageDataService $pageDataService, string $lang): array
-    {
-        $boxes = [];
-
-        foreach ([1, 2, 3] as $number) {
-            $shortTitle = "main_page_box{$number}";
-            $title = $pageDataService->getPageDataByShortTitleCache($shortTitle, 'title', $lang);
-
-            if (! $title) {
-                continue;
-            }
-
-            $boxes["title{$number}"] = $title;
-            $boxes["box{$number}"] = $pageDataService->getPageDataByShortTitleCache($shortTitle, 'content', $lang);
-        }
-
-        return $boxes;
-    }
 } // END OF CLASS

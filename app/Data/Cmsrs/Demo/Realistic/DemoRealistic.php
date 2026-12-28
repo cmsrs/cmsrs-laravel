@@ -157,7 +157,7 @@ class DemoRealistic implements DemoDataInterface
 
     private function getPageObj(): PageService
     {
-        $pageObj = app(PageService::class); // TODO DI
+        $pageObj = app(PageService::class);
 
         // $pageObj->setTranslate($this->translate);
         // $pageObj->setContent($this->content);
@@ -166,7 +166,7 @@ class DemoRealistic implements DemoDataInterface
 
     private function getMenuObj(): MenuService
     {
-        $menuObj = app(MenuService::class); // TODO DI
+        $menuObj = app(MenuService::class);
 
         // $menuObj->setTranslate($this->translate);
         return $menuObj;
@@ -174,7 +174,7 @@ class DemoRealistic implements DemoDataInterface
 
     private function getProductObj(): ProductService
     {
-        $productObj = app(ProductService::class); // TODO DI
+        $productObj = app(ProductService::class);
 
         // $productObj->setTranslate($this->translate);
         return $productObj;
@@ -187,7 +187,7 @@ class DemoRealistic implements DemoDataInterface
 
     private function createMainPage(): bool
     {
-        $admUrl = config('cmsrs.demo') ? '/admin-demo' : '/admin/';
+        // $admUrl = config('cmsrs.demo') ? '/admin-demo' : '/admin/';
         $mainPage =
         [
             'title' => ['en' => 'cmsRS demo site', 'pl' => 'cmsRS wersja demo'],
@@ -199,54 +199,7 @@ class DemoRealistic implements DemoDataInterface
             'commented' => 0,
             'after_login' => 0,
             'type' => 'main_page', // !!
-            'content' => ['en' => "
-            <div class='container pt-5 starter-template  mt-4 mb-4'>
-                <h1>cmsRS demo version</h1>
-
-                <p class='lead'>
-                    Admin panel: <a href=\"$admUrl\">$admUrl</a>
-                    <br>
-                    <br>
-                    admin: adm@cmsrs.pl
-                    <br>
-                    pass: cmsrs123
-                    <br>
-
-                    <br>
-                    More information: <a title='cmsRS' href='https://www.cmsrs.pl' >https://www.cmsrs.pl</a>
-                </p>
-            </div> 
-            
-            <div class='mt-5 container'><!-- container -->      
-            
-          </div><!-- container -->
-
-            ", 'pl' => "
-            <div class='container pt-5 starter-template  mt-4 mb-4'>
-                <h1>cmsRS wersja demo</h1>
-
-                <p class='lead'>
-                    Panel administracyjny: <a href=\"$admUrl\">$admUrl</a>
-                    <br>
-                    <br>
-                    admin: adm@cmsrs.pl
-                    <br>
-                    hasło: cmsrs123
-                    <br>
-
-                    <br>
-                    Więcej informacji: <a title='cmsRS' href='https://www.cmsrs.pl' >https://www.cmsrs.pl</a>
-                </p>
-            </div>
-
-
-            <div class='mt-5 container'><!-- container -->    
-
-            
-          </div><!-- container -->
-
-
-            "],
+            'content' => ['en' => "", 'pl' => ""],
             'menu_id' => null,
             'page_id' => null,
             // 'images' => []

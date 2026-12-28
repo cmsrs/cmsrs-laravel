@@ -4,11 +4,14 @@
    @include('includes.head')
    @includeIf('includes.mysite')   
    <script>
-      var slider_images = '';  <?php //echo json_encode( !empty($slider_images) ? $slider_images->toArray() : []) ?>;
+      var slider_images = <?php echo json_encode( !empty($slider_images) ? $slider_images : []) ?>;
    </script>
 
 </head>
 <body>
+   @php
+      $is_slider = !empty($slider_images) && is_array($slider_images) && count($slider_images) > 0;
+   @endphp
 
    <div id="appall" v-cloak>
 
@@ -17,7 +20,13 @@
       <main role="main" class="pt-5 mb-5">
       @yield('content')
 
-      @if( !empty($demoMainPageBoxes) )
+      @if( $is_slider )
+         <div class="container mt-5">
+            <div id="slidecontainer"></div>
+         </div>
+      @endif
+
+      @if( !empty($boxes) )
       <div class="mt-5 container">
          <div class='row'>
               <div class='col-md-4'>
@@ -56,7 +65,7 @@
       }
    </style>   
 
-@if( false &&  !empty($slider_images) )
+@if( $is_slider )
    <script type="application/javascript" src="/js/slider.js"></script>  
 @endif
 <script type="application/javascript" src="/js/lib/vue.global.min.js"></script>

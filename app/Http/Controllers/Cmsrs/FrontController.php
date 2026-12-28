@@ -242,6 +242,7 @@ class FrontController extends Controller
 
         // slider_main
         $sliderDataImages = $this->pageDataService->getPageDataImagesByShortTitleCache('main_page_slider')->toArray();
+        $boxes = $this->pageViewService->getMainPageBoxes($lang);
 
         $mPageHome = $this->pageService->getFirstPageByTypeCache('home');
         $data = $this->pageViewService->getDataToView($page, [
@@ -250,6 +251,7 @@ class FrontController extends Controller
             'view' => 'index',
             'is_new_orders' => $isNewOrders,
             'slider_images' => $sliderDataImages,
+            'boxes' => $boxes,
             'lang' => $lang,
             'langs' => $this->langs,
             'menus' => $this->menus,

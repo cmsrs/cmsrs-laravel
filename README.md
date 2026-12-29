@@ -4,7 +4,7 @@
 </p>
 </br>
 <p align="center">
-<a href="https://www.php.net/"><img src="https://img.shields.io/badge/php-8.5-yellowgreen"></a>
+<a href="https://www.php.net/"><img src="https://img.shields.io/badge/php-8.6-yellowgreen"></a>
 <a href="https://github.com/laravel/laravel"><img src="https://img.shields.io/badge/Laravel-13-yellowgreen"></a>
 <a href="https://www.cmsrs.pl/en/cms/cmsrs/coverage-test"><img src="https://img.shields.io/badge/coverage-90%25-yellowgreen"></a>
 <a href="#"><img src="https://img.shields.io/badge/PHPStan-8-yellowgreen"></a>

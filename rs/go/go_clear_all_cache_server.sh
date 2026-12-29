@@ -1,5 +1,5 @@
-php85 artisan cache:clear
-php85 artisan route:clear
-php85 artisan config:clear
-php85 artisan view:clear
+php86 artisan cache:clear
+php86 artisan route:clear
+php86 artisan config:clear
+php86 artisan view:clear
 

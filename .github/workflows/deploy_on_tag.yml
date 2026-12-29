@@ -27,6 +27,6 @@ jobs:
           << EOF
           cd ~/domains/demo.cmsrs.pl
           git checkout master
-          git pull origin master
-          ./rs/go/__warning____go_clear_and_load_demo_server.sh
+          git pull
+          ~/skrypty/demo/__warning____go_clear_and_load_demo_server.sh
           EOF

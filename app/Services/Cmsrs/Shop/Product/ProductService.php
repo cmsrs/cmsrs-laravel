@@ -292,30 +292,62 @@ class ProductService
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
+
     public function checkIsDuplicateName(array $data, ?int $id = null): array
     {
-        $out = ['success' => true];
-        $products = $this->productDataService->getAllProductsWithImages();
-        foreach ($products as $product) {
-            if ($product['id'] == $id) {
-                continue;
-            }
-            foreach ($product['product_name'] as $lang => $name) {
-                if (empty($data['product_name']) || empty($data['product_name'][$lang])) {
-                    throw new \Exception('product_name is empty - but is require');
-                }
-                $nameIn = Str::slug($data['product_name'][$lang], '-');
-                $n = Str::slug($name, '-');
+        // it is not good because we fetch all aproducts: getAllProductsWithImages
+        // $out = ['success' => true];
+        // $products = $this->productDataService->getAllProductsWithImages();
+        // foreach ($products as $product) {
+        //     if ($product['id'] == $id) {
+        //         continue;
+        //     }
+        //     foreach ($product['product_name'] as $lang => $name) {
+        //         if (empty($data['product_name']) || empty($data['product_name'][$lang])) {
+        //             throw new \Exception('product_name is empty - but is require');
+        //         }
+        //         $nameIn = Str::slug($data['product_name'][$lang], '-');
+        //         $n = Str::slug($name, '-');
 
-                if ($nameIn == $n) {
-                    $out['success'] = false;
-                    $out['error']['product_name'] = "Duplicate product name: $name ($lang)";
-                    break;
-                }
+        //         if ($nameIn == $n) {
+        //             $out['success'] = false;
+        //             $out['error']['product_name'] = "Duplicate product name: $name ($lang)";
+        //             break;
+        //         }
+        //     }
+        // }
+        // return $out;
+
+        //new version
+        if (empty($data['product_name']) || !is_array($data['product_name']) ) {
+            throw new \Exception('product_name is empty - but is required');
+        }
+
+        foreach ($data['product_name'] as $lang => $name) {
+            if (empty($name)) {
+                throw new \Exception("product_name is empty for language: $lang");
+            }
+
+            $slug = Str::slug($name, '-');
+
+            $duplicate = DB::table('translates')
+                ->where('lang', $lang)
+                ->where('column', 'product_name')
+                ->when($id !== null, fn ($query) => $query->where('product_id', '!=', $id))
+                ->get(['product_id', 'value'])
+                ->first(fn ($translate) => Str::slug($translate->value, '-') === $slug);
+
+            if ($duplicate) {
+                return [
+                    'success' => false,
+                    'error' => [
+                        'product_name' => "Duplicate product name: {$duplicate->value} ({$lang})",
+                    ],
+                ];
             }
         }
 
-        return $out;
+        return ['success' => true];
     }
 
     /**

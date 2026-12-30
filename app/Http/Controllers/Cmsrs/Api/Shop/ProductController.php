@@ -91,12 +91,12 @@ class ProductController extends Controller
         return response()->json(['success' => true, 'data' => $products], 200);
     }
 
-    public function index(): JsonResponse
-    {
-        $products = $this->productDataService->getAllProductsWithImages();
-
-        return response()->json(['success' => true, 'data' => $products], 200);
-    }
+    // public function index(): JsonResponse
+    // {
+    //     $products = $this->productDataService->getAllProductsWithImages();
+    //
+    //     return response()->json(['success' => true, 'data' => $products], 200);
+    // }
 
     public function create(Request $request): JsonResponse
     {

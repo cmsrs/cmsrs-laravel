@@ -66,12 +66,12 @@ Route::group(['middleware' => ['jwt.auth']], function () {
     );
 
     Route::put(
-        'pages/{page}/tags',
+        $apiSecret.'pages/{page}/tags',
         [PageTagController::class, 'update']
     );
 
     Route::get(
-        'pages/tag/{tag}',
+        $apiSecret.'pages/tag/{tag}',
         [PageTagController::class, 'pagesByTag']
     );
 
@@ -162,7 +162,7 @@ Route::group(['middleware' => ['jwt.auth']], function () {
 
     /* shop start */
     if (config('cmsrs.features.shop')) {
-        Route::get($apiSecret.'products', [ProductController::class, 'index']);
+        // Route::get($apiSecret.'products', [ProductController::class, 'index']);
 
         Route::get(
             $apiSecret.'products/{product}/tags',
@@ -170,12 +170,12 @@ Route::group(['middleware' => ['jwt.auth']], function () {
         );
 
         Route::put(
-            'products/{product}/tags',
+            $apiSecret.'products/{product}/tags',
             [ProductTagController::class, 'update']
         );
 
         Route::get(
-            'products/tag/{tag}',
+            $apiSecret.'products/tag/{tag}',
             [ProductTagController::class, 'productsByTag']
         );
 

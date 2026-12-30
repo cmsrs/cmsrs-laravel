@@ -377,17 +377,36 @@ class ProductService
 
     public function getProductBySlug(string $productSlug, string $lang): ?Product
     {
-        $productOut = null;
-        $products = $this->productDataService->getAllProductsWithTranslates();
-        foreach ($products as $product) {
-            $arrProduct = $this->productDataService->getProductDataFormat($product);
-            if ($productSlug == Str::slug($arrProduct['product_name'][$lang], '-')) {
-                $productOut = $product;
-                break;
-            }
+        // old solution - it is not good solution, because it is load all products and then search by slug
+        // $productOut = null;
+        // $products = $this->productDataService->getAllProductsWithTranslates();
+        // foreach ($products as $product) {
+        //     $arrProduct = $this->productDataService->getProductDataFormat($product);
+        //     if ($productSlug == Str::slug($arrProduct['product_name'][$lang], '-')) {
+        //         $productOut = $product;
+        //         break;
+        //     }
+        // }
+        // return $productOut;
+        
+
+        // optimalization perpouse - it is better solution, because it is search by slug in db
+        $productId = DB::table('translates')
+            ->where('lang', $lang)
+            ->where('column', 'product_name')
+            ->orderBy('product_id')
+            ->get(['product_id', 'value'])
+            ->first(function ($translate) use ($productSlug) {
+                return Str::slug($translate->value, '-') === $productSlug;
+            });
+
+        if (!$productId) {
+            return null;
         }
 
-        return $productOut;
+        return Product::with(['translates', 'contents'])
+            ->find($productId->product_id);        
+
     }
 
     /**

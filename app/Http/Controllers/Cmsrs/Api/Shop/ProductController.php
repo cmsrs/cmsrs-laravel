@@ -129,7 +129,7 @@ class ProductController extends Controller
             );
         } catch (\Exception $e) {
 
-            Log::error('product add ex: '.$e->getMessage().' line: '.$e->getLine().'  file: '.$e->getFile()); // .' for: '.var_export($data, true )
+            Log::error('product add ex: '.$e->getMessage().' line: '.$e->getLine().' file: '.$e->getFile());
 
             return response()->json(['success' => false, 'error' => 'Add product problem, details in the log file.'], 200); // .$e->getMessage()
         }
@@ -173,7 +173,7 @@ class ProductController extends Controller
                 $this->imageService->updatePositionImages($data['images']);
             }
         } catch (\Exception $e) {
-            Log::error('product update ex: '.$e->getMessage().' line: '.$e->getLine().'  file: '.$e->getFile().' for: '.var_export($e, true)); // var_export($data, true )
+            Log::error('product update ex: '.$e->getMessage().' line: '.$e->getLine().' file: '.$e->getFile());
 
             return response()->json(['success' => false, 'error' => 'Update product problem - exception'], 200);
         }

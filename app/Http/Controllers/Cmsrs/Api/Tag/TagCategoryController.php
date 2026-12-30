@@ -158,8 +158,8 @@ class TagCategoryController extends Controller
             Log::error(
                 'tag category update ex: '.
                 $e->getMessage().
-                ' for: '.
-                var_export($e, true)
+                ' line: '.$e->getLine().
+                ' file: '.$e->getFile()
             );
 
             return response()->json([

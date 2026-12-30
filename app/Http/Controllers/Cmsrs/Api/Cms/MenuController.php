@@ -90,7 +90,7 @@ class MenuController extends Controller
         try {
             $res = $this->menuService->wrapUpdate($menu, $data);
         } catch (\Exception $e) {
-            Log::error('menu update ex: '.$e->getMessage().' for: '.var_export($e, true));
+            Log::error('menu update ex: '.$e->getMessage().' line: '.$e->getLine().' file: '.$e->getFile());
 
             return response()->json(['success' => false, 'error' => 'Update menu problem - exeption'], 200);
         }

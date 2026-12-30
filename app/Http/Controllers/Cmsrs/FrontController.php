@@ -198,7 +198,7 @@ class FrontController extends Controller
 
             $data = $payu->dataToSend($productsDataAndTotalAmount, $checkout);
 
-            Log::debug(' data sended to payu: '.var_export($data, true));
+            Log::debug('data sent to payu', ['data' => $data]);
 
             $redirectUri = $payu->getOrder($data);
             if (empty($redirectUri)) {

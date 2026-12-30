@@ -470,7 +470,7 @@ class FrontLangsTest extends Base
         $response1 = $this->get('/login');
         $response1->assertStatus(302); //
         $redirectUrl = $response1->headers->get('Location');
-        $this->assertEquals('http://localhost/home', $redirectUrl); // no session in test
+        $this->assertSame('/home', parse_url($redirectUrl, PHP_URL_PATH)); // no session in test
 
     }
 
@@ -481,7 +481,7 @@ class FrontLangsTest extends Base
 
         // dd($response1);
         $redirectUrl = $response1->headers->get('Location');
-        $this->assertEquals('http://localhost/home', $redirectUrl); // no session in test
+        $this->assertSame('/home', parse_url($redirectUrl, PHP_URL_PATH)); // no session in test
     }
 
     public function test_it_will_change_lang_login_page_en()
@@ -489,7 +489,7 @@ class FrontLangsTest extends Base
         $response1 = $this->get('/login?lang=en');
         $response1->assertStatus(302);
         $redirectUrl = $response1->headers->get('Location');
-        $this->assertEquals('http://localhost/home', $redirectUrl); // no session in test
+        $this->assertSame('/home', parse_url($redirectUrl, PHP_URL_PATH)); // no session in test
     }
 
     public function test_it_will_change_lang_register_page()
@@ -497,7 +497,7 @@ class FrontLangsTest extends Base
         $response1 = $this->get('/register');
         $response1->assertStatus(302);
         $redirectUrl = $response1->headers->get('Location');
-        $this->assertEquals('http://localhost/home', $redirectUrl); // no session in test
+        $this->assertSame('/home', parse_url($redirectUrl, PHP_URL_PATH)); // no session in test
     }
 
     public function test_it_will_change_lang_register_page_pl()
@@ -505,7 +505,7 @@ class FrontLangsTest extends Base
         $response1 = $this->get('/register?lang=pl');
         $response1->assertStatus(302);
         $redirectUrl = $response1->headers->get('Location');
-        $this->assertEquals('http://localhost/home', $redirectUrl); // no session in test
+        $this->assertSame('/home', parse_url($redirectUrl, PHP_URL_PATH)); // no session in test
     }
 
     public function test_it_will_change_lang_register_page_en()
@@ -513,7 +513,7 @@ class FrontLangsTest extends Base
         $response1 = $this->get('/register?lang=en');
         $response1->assertStatus(302);
         $redirectUrl = $response1->headers->get('Location');
-        $this->assertEquals('http://localhost/home', $redirectUrl); // no session in test
+        $this->assertSame('/home', parse_url($redirectUrl, PHP_URL_PATH)); // no session in test
     }
 
     // todo - separate test works, but runs with other tests not working

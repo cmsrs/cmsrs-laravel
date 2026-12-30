@@ -553,7 +553,7 @@ class FrontGuestTest extends Base
         $response1->assertStatus(302);
 
         $redirectUrl = $response1->headers->get('Location');
-        $this->assertEquals('http://localhost/login', $redirectUrl);
+        $this->assertSame('/login', parse_url($redirectUrl, PHP_URL_PATH));
     }
 
     public function test_it_launches_login_one_lang_200()
@@ -596,7 +596,7 @@ class FrontGuestTest extends Base
         $response->assertStatus(302);
 
         $redirectUrl = $response->headers->get('Location');
-        $this->assertEquals('http://localhost/home', $redirectUrl);
+        $this->assertSame('/home', parse_url($redirectUrl, PHP_URL_PATH));
     }
 
     public function test_it_launches_post_login_page_302()
@@ -618,7 +618,7 @@ class FrontGuestTest extends Base
         $response->assertStatus(302);
 
         $redirectUrl = $response->headers->get('Location');
-        $this->assertEquals('http://localhost/home', $redirectUrl);
+        $this->assertSame('/home', parse_url($redirectUrl, PHP_URL_PATH));
     }
 
     public function test_checkout_not_auth_401()

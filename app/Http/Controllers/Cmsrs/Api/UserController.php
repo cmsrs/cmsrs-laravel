@@ -15,15 +15,6 @@ use Illuminate\Validation\Validator;
 
 class UserController extends Controller
 {
-    /**
-     * Get all clients
-     */
-    public function getClients(): JsonResponse
-    {
-        $clients = User::query()->where('role', User::$role_dict['client'])->orderBy('id', 'asc')->get(['id', 'name', 'email', 'created_at', 'updated_at'])->toArray();
-
-        return response()->json(['success' => true, 'data' => $clients], 200);
-    }
 
     /**
      * Get a specific client by ID

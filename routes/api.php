@@ -87,7 +87,6 @@ Route::group(['middleware' => ['jwt.auth']], function () {
     Route::delete($apiSecret.'images/{id}', [ImageController::class, 'delete']); // delete one or more images, id can be 1 or 1,2,3
     Route::patch($apiSecret.'images/position/{direction}/{image}', [ImageController::class, 'position'])->whereNumber('image'); // only for type page and product is working
 
-    Route::get($apiSecret.'users/clients', [UserController::class, 'getClients']);
     Route::get($apiSecret.'clients/{column}/{direction}', [UserController::class, 'getClientsPaginateAndSort']);
     Route::post($apiSecret.'clients', [UserController::class, 'createClient']);
     Route::put($apiSecret.'clients/{user}', [UserController::class, 'updateClient'])->whereNumber('user');
@@ -162,7 +161,6 @@ Route::group(['middleware' => ['jwt.auth']], function () {
 
     /* shop start */
     if (config('cmsrs.features.shop')) {
-        // Route::get($apiSecret.'products', [ProductController::class, 'index']);
 
         Route::get(
             $apiSecret.'products/{product}/tags',

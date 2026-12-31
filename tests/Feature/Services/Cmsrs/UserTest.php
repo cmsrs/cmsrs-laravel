@@ -65,7 +65,6 @@ class UserTest extends Base
     private function createClient($prefix = '')
     {
         $data = $this->getTestClient($prefix);
-        $password = Hash::make($data['password']);
 
         User::create([
             'name' => $data['name'],
@@ -78,11 +77,11 @@ class UserTest extends Base
 
     public function test_it_will_get_all_user_clients_docs()
     {
-        $response = $this->get('api/users/clients?token='.$this->token);
+        $response = $this->get('api/clients/id/desc?token='.$this->token);
         $res = $response->getData();
         $this->assertTrue($res->success);
-        $this->assertEquals(count($res->data), 1);
-        $data = (array) $res->data[0];
+        $this->assertEquals(count($res->data->data), 1);
+        $data = (array) $res->data->data[0];
 
         $testClient = $this->getTestClient();
         $this->assertSame($data['name'], $testClient['name']);
@@ -442,7 +441,7 @@ class UserTest extends Base
     public function test_debug_api_response_headers()
     {
         $response = $this->get(
-            'api/users/clients?token='.$this->token
+            'api/clients/id/desc?token='.$this->token
         );
 
         $this->assertEquals(200, $response->status());
@@ -469,7 +468,7 @@ class UserTest extends Base
 
             // Sprawdź token przed upływem minuty.
             $response = $this->getJson(
-                'api/users/clients?token='.urlencode($token)
+                'api/clients/id/desc?token='.urlencode($token)
             );
 
             $response->assertOk();
@@ -498,7 +497,7 @@ class UserTest extends Base
 
             // Potwierdź, że token początkowo działa.
             $response = $this->getJson(
-                'api/users/clients?token='.urlencode($token)
+                'api/clients/id/desc?token='.urlencode($token)
             );
 
             $response->assertOk();
@@ -510,7 +509,7 @@ class UserTest extends Base
 
             // Ten sam token powinien być już wygasły.
             $response = $this->getJson(
-                'api/users/clients?token='.urlencode($token)
+                'api/clients/id/desc?token='.urlencode($token)
             );
 
             // dump($response->status());

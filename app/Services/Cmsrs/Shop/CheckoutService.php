@@ -39,20 +39,11 @@ class CheckoutService
      */
     public function getPaginationItems(string $lang, string $column, SortDirection $direction, ?string $search)
     {
-        // $direction = strtolower($direction) === 'desc' ? 'desc' : 'asc';
-
         $search = trim($search ?? '');
 
         $objCheckouts = Checkout::when($search, function ($query, $search) {
             return $query->where('email', 'like', '%'.$search.'%');
         })->orderBy($column, $direction->value)->get();
-
-        // if($search){
-        //     $search = '%'.$search.'%';
-        //     $objCheckouts = Checkout::where('email', 'like', $search)->orderBy($column, $direction)->get();
-        // }else{
-        //     $objCheckouts = Checkout::orderBy($column, $direction)->get();
-        // }
 
         $checkouts = $this->printCheckouts($objCheckouts, $lang);
 

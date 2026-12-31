@@ -178,9 +178,21 @@ class Base extends TestCase
         return $url;
     }
 
+    /**
+     * Retrieves all products along with their translations and contents.
+     *
+     * This approach is not recommended for large numbers of products due to performance concerns.
+     * However, this method is used only in tests, where we work with small chunks of products.
+     */    
+    private function getAllProductsWithImagesOnlyForTest()
+    {
+        $products = Product::with(['translates', 'contents'])->orderBy('id', 'asc')->get();
+        return app(ProductDataService::class)->getAllProductsWithImagesArr($products, false);
+    }
+
     public function checkProductsPagesByLang($products, $lang)
     {
-        $productsDb = app(ProductDataService::class)->getAllProductsWithImages();
+        $productsDb = $this->getAllProductsWithImagesOnlyForTest();
         $this->assertNotEmpty(count($productsDb));
         $this->assertEquals(count($productsDb), count($products));
 

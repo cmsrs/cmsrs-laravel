@@ -12,7 +12,6 @@ use App\Services\Cmsrs\Helpers\PriceHelperService;
 use App\Services\Cmsrs\ImageService;
 use App\Services\Cmsrs\Navigation\UrlService;
 use App\Services\Cmsrs\Tag\TaggableService;
-// use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 
@@ -37,26 +36,9 @@ class ProductDataService
         ];
     }
 
-    // TODO - cache -- maybe..
     /**
-     * @return array<int, mixed>
-     */
-    public function getAllProductsWithImages(bool $withUrls = false): array
-    {
-        $products = $this->getAllProductsWithTranslates();
-
-        return $this->getAllProductsWithImagesArr($products, $withUrls);
-    }
-
-    /**
-     * @return Collection<int, Product>
-     */
-    public function getAllProductsWithTranslates(): Collection
-    {
-        return Product::with(['translates', 'contents'])->orderBy('id', 'asc')->get();
-    }
-
-    /**
+     * products must be with 'translates' and 'contents' for example:
+     * return Product::with(['translates', 'contents'])->orderBy('id', 'asc')->get();
      * @param  Collection<int, Product>  $products
      * @return array<int, array<string, mixed>>
      */
@@ -78,6 +60,8 @@ class ProductDataService
     }
 
     /**
+     * products must be with 'translates' and 'contents' for example:
+     * return Product::with(['translates', 'contents'])->orderBy('id', 'asc')->get();
      * @return array<string, mixed>
      */
     public function getProductDataByProductArr(Product $product, ?string $lang = null): array

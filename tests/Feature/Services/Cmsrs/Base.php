@@ -183,10 +183,11 @@ class Base extends TestCase
      *
      * This approach is not recommended for large numbers of products due to performance concerns.
      * However, this method is used only in tests, where we work with small chunks of products.
-     */    
+     */
     private function getAllProductsWithImagesOnlyForTest()
     {
         $products = Product::with(['translates', 'contents'])->orderBy('id', 'asc')->get();
+
         return app(ProductDataService::class)->getAllProductsWithImagesArr($products, false);
     }
 

@@ -32,15 +32,6 @@ class CheckoutController extends Controller
         protected OrderService $orderService,
     ) {}
 
-    public function index(): JsonResponse
-    {
-        $lang = ConfigService::getDefaultLang();
-        $objCheckouts = Checkout::All();
-        $checkouts = $this->checkoutService->printCheckouts($objCheckouts, $lang);
-
-        return response()->json(['success' => true, 'data' => $checkouts], 200);
-    }
-
     public function getItemsWithPaginateAndSort(Request $request, string $lang, string $column, string $direction): JsonResponse
     {
         $search = $request->input('search', null);

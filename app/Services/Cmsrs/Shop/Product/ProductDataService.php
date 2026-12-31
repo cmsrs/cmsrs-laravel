@@ -39,6 +39,7 @@ class ProductDataService
     /**
      * products must be with 'translates' and 'contents' for example:
      * return Product::with(['translates', 'contents'])->orderBy('id', 'asc')->get();
+     *
      * @param  Collection<int, Product>  $products
      * @return array<int, array<string, mixed>>
      */
@@ -62,6 +63,7 @@ class ProductDataService
     /**
      * products must be with 'translates' and 'contents' for example:
      * return Product::with(['translates', 'contents'])->orderBy('id', 'asc')->get();
+     *
      * @return array<string, mixed>
      */
     public function getProductDataByProductArr(Product $product, ?string $lang = null): array

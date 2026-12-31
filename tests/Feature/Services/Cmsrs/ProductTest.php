@@ -337,18 +337,18 @@ class ProductTest extends Base
 
         /*** start testing */
 
-        $response = $this->get('api/checkouts?token='.$this->token);
+        $response = $this->get('api/checkouts/pagination/en/id/desc?token='.$this->token);
         $res = $response->getData();
 
         // dd($res);
 
         $this->assertTrue($res->success);
-        $this->assertEquals($c1, count($res->data));
+        $this->assertEquals($c1, count($res->data->data));
 
-        $this->assertEquals($ch->id, $res->data[0]->id);
-        $this->assertEquals(Auth::user()->id, $res->data[0]->user_id);
+        $this->assertEquals($ch->id, $res->data->data[0]->id);
+        $this->assertEquals(Auth::user()->id, $res->data->data[0]->user_id);
 
-        $this->simpleTestCheckoutData($res->data[0]);
+        $this->simpleTestCheckoutData($res->data->data[0]);
 
         // $this->assertNotEmpty($res->data[0]->user_id);
         // $this->assertNotEmpty($res->data[0]->price_total);
@@ -436,13 +436,13 @@ class ProductTest extends Base
             }
         }
 
-        $response3 = $this->get('api/checkouts?token='.$this->token);
+        $response3 = $this->get('api/checkouts/pagination/en/id/desc?token='.$this->token);
         $res3 = $response3->getData();
         $this->assertTrue($res3->success);
-        $this->assertEquals($c1, count($res3->data));
+        $this->assertEquals($c1, count($res3->data->data));
 
-        $this->assertEquals($ch->id, $res3->data[0]->id);
-        $this->assertEquals($dataUpdate['is_pay'], $res3->data[0]->is_pay);
+        $this->assertEquals($ch->id, $res3->data->data[0]->id);
+        $this->assertEquals($dataUpdate['is_pay'], $res3->data->data[0]->is_pay);
 
         $response0Next = $this->post('/post/checkout', $data);
         $response0->assertStatus(302);
@@ -1078,9 +1078,9 @@ class ProductTest extends Base
         // dd($response);
         $response->assertStatus(200);
 
-        //$response22 = $this->get('api/products?token='.$this->token);
-        //$res22 = $response22->getData();
-        //$productId = $res22->data[0]->id;
+        // $response22 = $this->get('api/products?token='.$this->token);
+        // $res22 = $response22->getData();
+        // $productId = $res22->data[0]->id;
 
         $this->testData['published'] = 0;
         $response2 = $this->put('api/products/'.$productId.'?token='.$this->token, $this->testData);
@@ -1406,7 +1406,6 @@ class ProductTest extends Base
 
     //     $this->assertTrue($res->success);
 
-
     //     $response22 = $this->get('api/products?token='.$this->token);
 
     //     $res22 = $response22->getData();
@@ -1496,7 +1495,7 @@ class ProductTest extends Base
         $response22 = $this->get('api/products/pagination/en/id/desc?token='.$this->token);
         $res22 = $response22->getData();
 
-        //dd($res22);
+        // dd($res22);
         $productId = $res22->data->data[0]->id;
         $oldImages = $res22->data->data[0]->images;
         $this->assertEquals(count($oldImages), 2);
@@ -1542,10 +1541,10 @@ class ProductTest extends Base
         $this->assertEquals(count($res222->data->data), 1);
         $this->assertEquals($productId2, $productId);
         $this->assertEquals($res222->data->data[0]->product_name, $newName);
-        //$this->assertEquals($res222->data->data[0]->product_description, $newDesc);
+        // $this->assertEquals($res222->data->data[0]->product_description, $newDesc);
 
         $this->assertEquals(count($res222->data->data[0]->images), 3);
-        //$this->assertEquals($tagIds, $res222->data->data[0]->tags);
+        // $this->assertEquals($tagIds, $res222->data->data[0]->tags);
 
         $this->assertEquals($res222->data->data[0]->images[0]->alt->en, 'alt1');
         $this->assertEquals($res222->data->data[0]->images[1]->alt->en, 'alt2');

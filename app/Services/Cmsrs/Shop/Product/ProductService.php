@@ -292,7 +292,6 @@ class ProductService
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
-
     public function checkIsDuplicateName(array $data, ?int $id = null): array
     {
         // it is not good because we fetch all aproducts: getAllProductsWithImages
@@ -318,8 +317,8 @@ class ProductService
         // }
         // return $out;
 
-        //new version
-        if (empty($data['product_name']) || !is_array($data['product_name']) ) {
+        // new version
+        if (empty($data['product_name']) || ! is_array($data['product_name'])) {
             throw new \Exception('product_name is empty - but is required');
         }
 
@@ -420,7 +419,6 @@ class ProductService
         //     }
         // }
         // return $productOut;
-        
 
         // optimalization perpouse - it is better solution, because it is search by slug in db
         $productId = DB::table('translates')
@@ -432,13 +430,13 @@ class ProductService
                 return Str::slug($translate->value, '-') === $productSlug;
             });
 
-        if (!$productId) {
+        if (! $productId) {
             return null;
         }
 
         return Product::with(['translates', 'contents'])
-            ->find($productId->product_id);        
-
+            ->whereKey($productId->product_id)
+            ->first();
     }
 
     /**

@@ -183,7 +183,6 @@ Route::group(['middleware' => ['jwt.auth']], function () {
         Route::put($apiSecret.'products/{product}', [ProductController::class, 'update'])->whereNumber('product');
         Route::delete($apiSecret.'products/{product}', [ProductController::class, 'delete'])->whereNumber('product');
 
-        Route::get($apiSecret.'checkouts', [CheckoutController::class, 'index']);
         Route::get($apiSecret.'checkouts/pagination/{lang}/{column}/{direction}', [CheckoutController::class, 'getItemsWithPaginateAndSort']);
         Route::patch($apiSecret.'checkouts/{checkout}', [CheckoutController::class, 'update'])->whereNumber('checkout');
     }

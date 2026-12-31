@@ -15,7 +15,6 @@ use Illuminate\Validation\Validator;
 
 class UserController extends Controller
 {
-
     /**
      * Get a specific client by ID
      */

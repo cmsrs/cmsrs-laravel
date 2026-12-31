@@ -99,7 +99,6 @@ Route::group(['middleware' => ['jwt.auth']], function () {
     Route::delete($apiSecret.'menus/{menu}', [MenuController::class, 'delete'])->whereNumber('menu');
     Route::patch($apiSecret.'menus/position/{direction}/{menu}', [MenuController::class, 'position'])->whereNumber('menu');
 
-    Route::get($apiSecret.'contacts', [ContactController::class, 'index']);
     Route::get($apiSecret.'contacts/pagination/{column}/{direction}', [ContactController::class, 'getItemsWithPaginateAndSort']);
     Route::delete($apiSecret.'contacts/{contact}', [ContactController::class, 'delete'])->whereNumber('contact');
 

@@ -67,36 +67,36 @@ class ContactTest extends Base
         $this->assertEquals(2, Contact::All()->count());
     }
 
-    public function test_it_will_get_contact_data_docs()
+    public function test_it_will_get_contact_data_docs_old()
     {
         $this->setTestData();
 
-        $response = $this->get('api/contacts?token='.$this->token);
+        $response = $this->get('api/contacts/pagination/id/asc?token='.$this->token);
         $res = $response->getData();
         $this->assertTrue($res->success);
-        $this->assertEquals(2, count($res->data));
+        $this->assertEquals(2, count($res->data->data));
 
-        $this->assertEquals($this->content1['email'], $res->data[0]->email);
-        $this->assertEquals($this->content2['email'], $res->data[1]->email);
+        $this->assertEquals($this->content1['email'], $res->data->data[0]->email);
+        $this->assertEquals($this->content2['email'], $res->data->data[1]->email);
 
-        $this->assertNotEmpty($res->data[0]->created_at_format);
-        $this->assertNotEmpty($res->data[1]->created_at_format);
+        $this->assertNotEmpty($res->data->data[0]->created_at);
+        $this->assertNotEmpty($res->data->data[1]->created_at);
 
-        $this->assertNotEmpty($res->data[0]->id);
-        $this->assertNotEmpty($res->data[1]->id);
+        $this->assertNotEmpty($res->data->data[0]->id);
+        $this->assertNotEmpty($res->data->data[1]->id);
     }
 
     public function test_it_will_delete_contact_data_docs()
     {
         $this->setTestData();
 
-        $response = $this->get('api/contacts?token='.$this->token);
+        $response = $this->get('api/contacts/pagination/id/desc?token='.$this->token);
         $res = $response->getData();
         $this->assertTrue($res->success);
-        $this->assertEquals(2, count($res->data));
+        $this->assertEquals(2, count($res->data->data));
 
-        $id = $res->data[0]->id;
-        $this->assertNotEmpty($res->data[0]->id);
+        $id = $res->data->data[0]->id;
+        $this->assertNotEmpty($id);
 
         $response0 = $this->delete('api/contacts/'.$id.'?token='.$this->token);
         $res0 = $response0->getData();
@@ -204,7 +204,6 @@ class ContactTest extends Base
             $firstItem = $res->data->data[0]->{$columnName};
 
             $this->assertEquals($firstItem, $firstContact[$columnName]);
-
         }
     }
 

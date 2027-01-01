@@ -18,6 +18,7 @@ use App\Services\Cmsrs\Cms\Page\PageService;
 use App\Services\Cmsrs\ConfigService;
 use App\Services\Cmsrs\Helpers\ArrObjHelperService;
 use App\Services\Cmsrs\Helpers\PriceHelperService;
+use App\Services\Cmsrs\Navigation\SiteMapService;
 use App\Services\Cmsrs\Navigation\UrlService;
 use App\Services\Cmsrs\Shop\DeliverService;
 use App\Services\Cmsrs\Shop\PaymentService;
@@ -1020,7 +1021,7 @@ class ProductTest extends Base
         $productId = $res0->data->productId;
         $this->assertNotEmpty($productId);
 
-        $urls = app(ProductService::class)->getProductsUrl();
+        $urls = app(SiteMapService::class)->getProductsUrl();
 
         $this->assertEquals(1, count($urls));
         $prodUrl = $urls[0]['en'];
@@ -1039,7 +1040,7 @@ class ProductTest extends Base
 
         $products = Product::all()->toArray();
         $this->assertEquals(0, $products[0]['published']);
-        $urls2 = app(ProductService::class)->getProductsUrl();
+        $urls2 = app(SiteMapService::class)->getProductsUrl();
         $this->assertEmpty($urls2);
 
         $response2 = $this->get($prodUrl);
@@ -1060,7 +1061,7 @@ class ProductTest extends Base
         $productId = $res0->data->productId;
         $this->assertNotEmpty($productId);
 
-        $urls = app(ProductService::class)->getProductsUrl();
+        $urls = app(SiteMapService::class)->getProductsUrl();
 
         // dd($urls);
 
@@ -1082,7 +1083,7 @@ class ProductTest extends Base
 
         $products = Product::all()->toArray();
         $this->assertEquals(0, $products[0]['published']);
-        $urls2 = app(ProductService::class)->getProductsUrl();
+        $urls2 = app(SiteMapService::class)->getProductsUrl();
         $this->assertEmpty($urls2);
 
         $response2 = $this->get($prodUrl);
@@ -1099,7 +1100,7 @@ class ProductTest extends Base
 
         $this->assertTrue($res0->success);
 
-        $urls = app(ProductService::class)->getProductsUrl();
+        $urls = app(SiteMapService::class)->getProductsUrl();
         $this->assertEquals(1, count($urls));
         $prodUrl = $urls[0]['en'];
         $this->assertNotEmpty($prodUrl);

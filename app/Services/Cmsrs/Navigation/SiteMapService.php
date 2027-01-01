@@ -5,15 +5,16 @@ declare(strict_types=1);
 namespace App\Services\Cmsrs\Navigation;
 
 use App\Models\Cmsrs\Cms\Page;
+use App\Models\Cmsrs\Shop\Product;
 use App\Services\Cmsrs\ConfigService;
-use App\Services\Cmsrs\Shop\Product\ProductService;
+use App\Services\Cmsrs\Shop\Product\ProductDataService;
 
 class SiteMapService
 {
     public function __construct(
         private readonly ConfigService $configService,
         private readonly UrlService $urlService,
-        private readonly ProductService $productService,
+        private readonly ProductDataService $productDataService,
     ) {}
 
     /**
@@ -30,7 +31,7 @@ class SiteMapService
             ->where('published', '=', 1)
             ->where('type', '!=', 'inner')
             ->get();
-        $productUrls = $this->productService->getProductsUrl();
+        $productUrls = $this->getProductsUrl();
         $urls = [];
 
         foreach ($langs as $lang) {
@@ -57,5 +58,38 @@ class SiteMapService
         }
 
         return array_values(array_unique($urls));
+    }
+
+    /**
+     * It is needed for sitemap -- and use in tests therefore it is public
+     *
+     * @return array<int, array<string, string|null>>
+     */
+    public function getProductsUrl(): array
+    {
+        $urls = [];
+        $langs = ConfigService::arrGetLangsEnv();
+
+        Product::with(['translates', 'contents', 'page'])
+            ->where('published', '=', 1)
+            ->whereHas('page', function ($query) {
+                $query->where('published', '=', 1);
+            })
+            ->orderBy('id')
+            ->chunkById(500, function ($products) use (&$urls, $langs) {
+                foreach ($products as $product) {
+                    $arrProduct = $this->productDataService->getProductDataFormat($product);
+
+                    foreach ($langs as $lang) {
+                        $urls[][$lang] = $this->productDataService->getProductUrl(
+                            $product,
+                            $lang,
+                            $arrProduct['product_name'][$lang]
+                        );
+                    }
+                }
+            });
+
+        return $urls;
     }
 }

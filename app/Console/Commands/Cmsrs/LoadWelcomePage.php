@@ -43,7 +43,6 @@ class LoadWelcomePage extends Command
             'short_title' => $title,
             'description' => $title,
             'published' => 1,
-            'commented' => 0,
             'after_login' => 0,
             'type' => 'main_page',
             'content' => $content,

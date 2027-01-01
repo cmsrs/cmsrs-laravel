@@ -66,7 +66,6 @@ class ConfigTest extends Base
                 'short_title' => ['en' => $page_type],
                 'description' => ['en' => 'Description... Needed for google'],
                 'published' => 1,
-                'commented' => 1,
                 'type' => $page_type,
                 'content' => ['en' => 'test'],
                 'menu_id' => null,

@@ -73,7 +73,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Console\Cmsrs;
 
-use App\Models\Cmsrs\Cms\Comment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -89,7 +88,6 @@ class LoadDemoDataCommandTest extends TestCase
 
         $this->assertDatabaseCount('users', 33);
 
-        $this->assertDatabaseCount('comments', 2);
 
         $this->assertDatabaseHas('users', [
             'email' => 'client1@cmsrs.pl',
@@ -103,13 +101,6 @@ class LoadDemoDataCommandTest extends TestCase
             'role' => User::$role_dict['client'],
         ]);
 
-        $this->assertDatabaseHas('comments', [
-            'content' => 'First test comment - test1',
-        ]);
-
-        $this->assertDatabaseHas('comments', [
-            'content' => 'Second test comment - test2',
-        ]);
     }
 
     public function test_load_demo_data_command_creates_32_demo_users(): void

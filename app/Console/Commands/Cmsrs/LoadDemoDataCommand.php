@@ -7,7 +7,6 @@ namespace App\Console\Commands\Cmsrs;
 use App\Data\Cmsrs\Demo\Realistic\DemoRealistic;
 use App\Data\Cmsrs\Demo\Simple\Demo;
 use App\Enums\Cmsrs\Tag\TagCategoryType;
-use App\Models\Cmsrs\Cms\Comment;
 use App\Models\Cmsrs\Shop\Product;
 use App\Models\User;
 use App\Services\Cmsrs\Cli\RealisticProductGeneratorService;
@@ -238,14 +237,6 @@ class LoadDemoDataCommand extends Command
         $tagsProduct = $tags[TagCategoryType::PRODUCT->value] ?? [];
         $products = $objDemoData->product($tagsProduct, $p, false, $countProducts);
 
-        /* --------------------- */
-        /* --- comments -------- */
-        /* --------------------- */
-        if (! empty($p['p2'])) { // use in simple mode only
-            Comment::create(['page_id' => $p['p2']->id,  'content' => 'First test comment - test1']);
-            Comment::create(['page_id' => $p['p2']->id,  'content' => 'Second test comment - test2']);
-        }
-
         return $products;
     }
 
@@ -260,7 +251,6 @@ class LoadDemoDataCommand extends Command
         /* --- tags  - optional -- */
         /* --- menu -------------- */
         /* --- products----------- */
-        /* - comments - optional -- */
         /* ----------------------- */
         $products = $this->MenusPagesProducts();
         // if ($products === []) {

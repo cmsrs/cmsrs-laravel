@@ -522,7 +522,6 @@ class HeadlessTest extends Base
             'short_title' => ['en' => 'cmsRS'],
             'description' => ['en' => 'cmsRS'],
             'published' => 1,
-            'commented' => 0,
             'after_login' => 0,
             'type' => 'main_page',
             'content' => ['en' => 'main page'],

@@ -196,7 +196,6 @@ class DemoRealistic implements DemoDataInterface
             'short_title' => ['en' => 'cmsRS demo', 'pl' => 'cmsRS demo'],
             'description' => ['en' => 'cmsRS demo site - description', 'pl' => 'cmsRS wersja demo'],
             'published' => 1,
-            'commented' => 0,
             'after_login' => 0,
             'type' => 'main_page', // !!
             'content' => ['en' => '', 'pl' => ''],

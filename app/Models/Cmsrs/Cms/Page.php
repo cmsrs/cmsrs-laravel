@@ -20,7 +20,6 @@ use Illuminate\Support\Carbon;
 /**
  * @property int $id
  * @property int $published
- * @property int $commented
  * @property int $after_login
  * @property int|null $position
  * @property string $type
@@ -40,7 +39,6 @@ use Illuminate\Support\Carbon;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Page newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Page query()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Page whereAfterLogin($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Page whereCommented($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Page whereCreatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Page whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Page whereMenuId($value)
@@ -63,7 +61,6 @@ class Page extends Model implements ContentTranslatableInterface
 
     protected $fillable = [
         'published',
-        'commented',
         'after_login',
         'position',
         'type',
@@ -79,7 +76,6 @@ class Page extends Model implements ContentTranslatableInterface
 
     protected $casts = [
         'published' => 'integer',
-        'commented' => 'integer',
         'after_login' => 'integer',
         'position' => 'integer',
         'menu_id' => 'integer',
@@ -95,7 +91,6 @@ class Page extends Model implements ContentTranslatableInterface
     public const FIELDS = [
         'id',
         'published',
-        'commented',
         'after_login',
         'position',
         'type',

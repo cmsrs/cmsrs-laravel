@@ -7,6 +7,7 @@ namespace Tests\Feature\Api\Cmsrs\Cms;
 use App\Models\Cmsrs\Cms\Page;
 use App\Models\Cmsrs\Translate;
 use App\Services\Cmsrs\Translation\TranslationReader;
+use Illuminate\Support\Facades\Schema;
 use Tests\Feature\Api\Cmsrs\Tag\TaggableCreateApiCase;
 
 class PageApiTest extends TaggableCreateApiCase
@@ -23,7 +24,6 @@ class PageApiTest extends TaggableCreateApiCase
             'short_title' => ['en' => 'Page', 'pl' => 'Strona'],
             'description' => ['en' => 'Description', 'pl' => 'Opis'],
             'published' => 0,
-            'commented' => 0,
             'after_login' => 0,
             'type' => 'cms',
             'content' => ['en' => 'Content', 'pl' => 'Treść'],
@@ -45,6 +45,14 @@ class PageApiTest extends TaggableCreateApiCase
     protected function tableName(): string
     {
         return 'pages';
+    }
+
+    public function test_comment_feature_and_schema_are_removed(): void
+    {
+        $this->assertFalse(Schema::hasTable('comments'));
+        $this->assertFalse(Schema::hasColumn('pages', 'commented'));
+        $this->get('api/comments/1')->assertNotFound();
+        $this->post('api/comments/1')->assertNotFound();
     }
 
     protected function idResponsePath(): string

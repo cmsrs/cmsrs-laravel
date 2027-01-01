@@ -66,18 +66,6 @@
 
   @endif
 
-  @if ( $page->commented )
-    <h5 class="mb-2 mt-3">{{ __('Add comment') }}: </h5>
-    <form  method="get">
-      <textarea v-model="comment" placeholder="{{ __('add comment') }}" rows="4" cols="60"></textarea>
-      <p>
-      <button v-on:click="addComment( $event )" class="add-to-cart btn">{{ __('Add comment') }}</button>
-    </form>
-    <h5 class="mb-2 mt-3">{{ __('Comments') }}: </h5>
-    <li v-for="item in comments" :key="item.content"  style="list-style: none;" class="ms-3 mb-2 mt-2">
-      @{{ item.content }}
-    </li>
-  @endif      
   </div> <!-- div app -->  
     
 @stop

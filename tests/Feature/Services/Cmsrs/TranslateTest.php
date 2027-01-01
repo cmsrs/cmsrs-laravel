@@ -132,7 +132,6 @@ class TranslateTest extends Base
             'short_title' => 'string', // ['en' => 'About me', 'pl' => 'O mnie', 'es' => 'Fake'],//require,
             'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis... potrzebne dla googla', 'es' => 'Fake'], // not require,
             'published' => 1,
-            'commented' => 0,
             'type' => 'cms',
             'content' => 'test1234',
             'menu_id' => $m->id,

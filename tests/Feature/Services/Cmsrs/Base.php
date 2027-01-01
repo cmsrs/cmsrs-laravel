@@ -474,7 +474,6 @@ class Base extends TestCase
             'short_title' => ['en' => 'About me', 'pl' => 'O mnie', 'es' => 'Fake'], // require
             'description' => ['en' => 'Description... Needed for google', 'pplll' => 'Opis... potrzebne dla googla', 'es' => 'Fake'], // not require
             'published' => 1,
-            'commented' => 0,
             'type' => 'cms',
             'content' => ['en' => 'Content about me', 'pl' => 'Zawartosc o mnie', 'es' => 'Fake'], // not require
             'menu_id' => $m->id,

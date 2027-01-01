@@ -25,7 +25,6 @@ class PageController extends Controller
      */
     private $validationRules = [
         'published' => 'boolean',
-        'commented' => 'boolean',
         'after_login' => 'boolean',
     ];
 
@@ -94,7 +93,6 @@ class PageController extends Controller
             'short_title',
             'description',
             'published',
-            'commented',
             'after_login',
             'type',
             'content',
@@ -150,7 +148,6 @@ class PageController extends Controller
             'short_title',
             'description',
             'published',
-            'commented',
             'after_login',
             'type',
             'content',

@@ -11,15 +11,12 @@ createApp({
         const cart_length = ref(0);
         const products = ref([]);
         const results = ref([]);
-        const comment = ref("");
-        const comments = ref([]);
         const page_id = ref("");
         const lang = ref("");
         const page = reactive({});
         const images = ref([]);
         const is_shop = ref(false);
         const is_demo = ref(false);
-        const commented = ref(false);
 
         // Contact form data
         const email = ref("");
@@ -41,20 +38,11 @@ createApp({
             const el3 = document.querySelector("#is_shop");
             is_shop.value = el3 ? el3.dataset.isShop : false;
 
-            const el4 = document.querySelector("#commented");
-            commented.value = el4 ? parseInt(el4.dataset.commented) : false;
-
             const el5 = document.querySelector("#is_demo");
             is_demo.value = el5 ? el5.dataset.isDemo : false;
 
             const el6 = document.querySelector("#currency");
             currency.value = el6 ? el6.dataset.currency : false;
-
-            if (page_id.value && commented.value) {
-                axios.get("/api/comments/" + page_id.value).then((response) => {
-                    comments.value = response.data.data;
-                });
-            }
 
             if (is_shop.value) {
                 const storedCart = JSON.parse(localStorage.getItem("cart") || "[]");
@@ -108,32 +96,6 @@ createApp({
             }
         };        
         //see: App\Services\Cmsrs\Helpers\PriceHelperService - stop
-
-        const addComment = (event) => {
-            if (is_demo.value) {
-                event.preventDefault();
-                demoAlert();
-                return false;
-            }
-            if (!comment.value.length) {
-                return false;
-            }
-
-            let content = comment.value;
-            axios
-                .post("/api/comments/" + page_id.value, {
-                    content: comment.value,
-                })
-                .then((response) => {
-                    comments.value.unshift({ content: content });
-                })
-                .catch(() => {
-                    alert("err - add post");
-                });
-            comment.value = "";
-            event.preventDefault();
-            return false;
-        };
 
         const contact = (event) => {
             if (is_demo.value) {
@@ -331,15 +293,12 @@ createApp({
             cart_length,
             products,
             results,
-            comment,
-            comments,
             page_id,
             lang,
             page,
             images,
             is_shop,
             is_demo,
-            commented,
             total_sanit,                        
 
             email,
@@ -350,7 +309,6 @@ createApp({
 
             clearMessageInfo,
             toglebasket,
-            addComment,
             contact,
             addToCart,
             calculateTotalAddDeliverSanit,

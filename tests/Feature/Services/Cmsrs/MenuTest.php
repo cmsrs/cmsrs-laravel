@@ -51,7 +51,6 @@ class MenuTest extends Base
             'short_title' => ['en' => 'page1'],
             'description' => ['en' => 'this page: test desc ...'],
             'published' => 1,
-            'commented' => 1,
             'after_login' => 0,
             'type' => 'cms',
             'content' => ['en' => 'content test133445'],

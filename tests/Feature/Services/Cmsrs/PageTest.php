@@ -69,7 +69,6 @@ class PageTest extends Base
             'short_title' => ['en' => 'page1'],
             'description' => ['en' => 'this page: test desc ...'],
             'published' => 1,
-            'commented' => 1,
             'after_login' => 0,
             'type' => 'cms',
             'content' => ['en' => 'content test133445'],
@@ -542,7 +541,6 @@ class PageTest extends Base
             'short_title' => ['en' => 'p22'],
             'description' => ['en' => 'test1234'],
             'published' => 1,
-            'commented' => 0,
             'after_login' => 1,
             'type' => 'main_page',
             'content' => ['en' => 'aaa test111'],
@@ -580,7 +578,6 @@ class PageTest extends Base
             'short_title' => ['en' => 'Update'],
             'description' => ['en' => 'test1234'],
             'published' => 1,
-            'commented' => 1,
             'after_login' => 1,
             'type' => 'main_page',
             'content' => ['en' => 'aaa test111122'],
@@ -620,7 +617,6 @@ class PageTest extends Base
             'short_title' => ['en' => 'p33'],
             'description' => ['en' => 'tes333'],
             'published' => 0,
-            'commented' => 0,
             'after_login' => 1,
             'type' => 'main_page',
             'content' => ['en' => 'aaa test3343'],
@@ -642,7 +638,6 @@ class PageTest extends Base
             'short_title' => ['en' => 'p22'],
             'description' => ['en' => 'ttt'],
             'published' => 1,
-            'commented' => 0,
             'after_login' => 1,
             'type' => 'cms',
             'content' => ['en' => '2test xxx'],
@@ -660,7 +655,6 @@ class PageTest extends Base
           'short_title' => ['en' => 'p33'],
           'description' => ['en' => 'ttt'],
           'published' => 1,
-          'commented' => 0,
           'after_login' => 0,
           'type' => 'cms',
           'content' => ['en' => '333test test3435'],
@@ -706,7 +700,6 @@ class PageTest extends Base
 
         $this->assertIsInt($testItem->id);
         $this->assertIsInt($testItem->published);
-        $this->assertIsInt($testItem->commented);
         $this->assertIsInt($testItem->after_login);
         $this->assertIsInt($testItem->position);
         $this->assertIsInt($testItem->menu_id);
@@ -1022,7 +1015,6 @@ class PageTest extends Base
           'h1' => ['en' => 'test p2'],
           'description' => ['en' => 'test1234'],
           'published' => 0,
-          'commented' => 0,
           'after_login' => 0,
           'type' => 'contact',
           'content' => ['en' => 'aaa ffdfds'],
@@ -1118,7 +1110,6 @@ class PageTest extends Base
           'short_title' => ['en' => 'p22'],
           'description' => ['en' => 'ttt'],
           'published' => 0,
-          'commented' => 0,
           'after_login' => 0,
           'type' => 'cms',
           'content' => ['en' => 'sdafsfsdaf asdfasdf'],
@@ -1264,7 +1255,6 @@ class PageTest extends Base
           'short_title' => ['en' => 'p3'],
           'description' => ['en' => 'sss'],
           'published' => 1,
-          'commented' => 0,
           'after_login' => 0,
           'type' => 'cms',
           'content' => ['en' => 'gg'],
@@ -1297,7 +1287,6 @@ class PageTest extends Base
           'h1' => ['en' => ''],
           'url_slug' => ['en' => ''],
           'short_title' => ['en' => 'p3'],
-          'commented' => 1,
           'position' => '3d33',
       ];
         $response33 = $this->put('api/pages/'.$id.'?token='.$this->token, $testData33);
@@ -1314,7 +1303,6 @@ class PageTest extends Base
           'h1' => ['en' => $h1_44],
           'url_slug' => ['en' => $urlSlug4],
           'short_title' => ['en' => 'p3'],
-          'commented' => 1,
           'position' => '3d33',
           'type' => 'cms',
       ];
@@ -1355,7 +1343,6 @@ class PageTest extends Base
         // 'short_title' => ['en' => `'page1'`],
         // 'description' => ['en' => 'this page: test desc ...'],
         // 'published' => 1,
-        // 'commented' => 1,
         // 'after_login' => 0,
         // 'type' => 'cms',
         // 'content' => ['en' => 'content test133445'],
@@ -1373,7 +1360,6 @@ class PageTest extends Base
             'short_title' => ['en' => 'p3333'],
             'description' => ['en' => null],
             'published' => 1,
-            'commented' => 0,
             'after_login' => 0,
             'content' => ['en' => null],
             'type' => 'cms',
@@ -1432,7 +1418,6 @@ class PageTest extends Base
             'short_title' => ['en' => 'p3333'],
             'description' => ['en' => null],
             'published' => 1,
-            'commented' => 0,
             'after_login' => 0,
             'content' => ['en' => null],
             'type' => 'cms',

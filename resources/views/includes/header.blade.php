@@ -2,7 +2,6 @@
 <div id="lang" data-lang="{{$lang ?  $lang : ''}}"></div>    
 <div id="is_shop" data-is-shop="{{ config('cmsrs.features.shop') }}"></div>          
 <div id="is_demo" data-is-demo="{{ config('cmsrs.demo') }}"></div>          
-<div id="commented" data-commented="{{ !empty($page) ? $page->commented : '' }}"></div>          
 <div id="currency" data-currency="{{ $currency }}"></div>          
 
 @php

@@ -26,7 +26,6 @@ class LoadWelcomePageTest extends TestCase
         $this->assertDatabaseHas('pages', [
             'type' => 'main_page',
             'published' => 1,
-            'commented' => 0,
             'after_login' => 0,
         ]);
     }

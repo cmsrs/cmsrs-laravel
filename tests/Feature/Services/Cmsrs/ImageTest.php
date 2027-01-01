@@ -79,7 +79,6 @@ class ImageTest extends Base
             'short_title' => ['en' => 'p22'],
             'description' => ['en' => 'test1234'],
             'published' => 0,
-            'commented' => 0,
             'after_login' => 0,
             'type' => 'shop', // this page will be useful for create product   'contact',
             'content' => ['en' => 'lorem ipsum'],

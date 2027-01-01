@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Cmsrs\Api\AuthController;
-use App\Http\Controllers\Cmsrs\Api\Cms\CommentController;
 use App\Http\Controllers\Cmsrs\Api\Cms\ContactController;
 use App\Http\Controllers\Cmsrs\Api\Cms\MenuController;
 use App\Http\Controllers\Cmsrs\Api\Cms\PageController;
@@ -35,8 +34,6 @@ if (config('cmsrs.features.shop')) {
 }
 
 Route::post('login', [AuthController::class, 'login']);
-Route::get('comments/{page}', [CommentController::class,  'index'])->whereNumber('page');
-Route::post('comments/{page}', [CommentController::class, 'create'])->whereNumber('page');
 Route::post('contact/{lang}', [ContactController::class, 'create']);
 
 /* is_headless start */

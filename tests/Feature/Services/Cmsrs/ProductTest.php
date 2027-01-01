@@ -300,7 +300,6 @@ class ProductTest extends Base
         //     'short_title' => ['en' => 'Checkout', 'pl' => 'Kasa'],
         //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
         //     'published' => 1,
-        //     'commented' => 0,
         //     'type' => 'checkout',
         //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
         //     'images' => [
@@ -312,7 +311,6 @@ class ProductTest extends Base
         //     'short_title' => ['en' => 'CheckoutSS', 'pl' => 'KasaSS'],
         //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
         //     'published' => 1,
-        //     'commented' => 0,
         //     'type' => 'shoppingsuccess',
         //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
         //     'images' => [
@@ -529,7 +527,6 @@ class ProductTest extends Base
         //     'short_title' => ['en' => 'Checkout', 'pl' => 'Kasa'],
         //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
         //     'published' => 1,
-        //     'commented' => 0,
         //     'type' => 'checkout',
         //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
         //     'images' => [
@@ -541,7 +538,6 @@ class ProductTest extends Base
         //     'short_title' => ['en' => 'CheckoutSS', 'pl' => 'KasaSS'],
         //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
         //     'published' => 1,
-        //     'commented' => 0,
         //     'type' => 'shoppingsuccess',
         //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
         //     'images' => [
@@ -697,7 +693,6 @@ class ProductTest extends Base
         //     'short_title' => ['en' => 'Shopping Success', 'pl' => 'Twoje zakupy'],
         //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
         //     'published' => 1,
-        //     'commented' => 0,
         //     'type' => 'shoppingsuccess',
         //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
         //     'images' => [
@@ -747,7 +742,6 @@ class ProductTest extends Base
         //     'short_title' => ['en' => 'Checkout', 'pl' => 'Kasa'],
         //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
         //     'published' => 1,
-        //     'commented' => 0,
         //     'type' => 'checkout',
         //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
         //     'images' => [
@@ -759,7 +753,6 @@ class ProductTest extends Base
         //     'short_title' => ['en' => 'CheckoutSS', 'pl' => 'KasaSS'],
         //     'description' => ['en' => 'Description... Needed for google', 'pl' => 'Opis..... Potrzebne dla googla'],
         //     'published' => 1,
-        //     'commented' => 0,
         //     'type' => 'shoppingsuccess',
         //     // 'content' => [ "en" => $this->getPrivacyPolicy(), "pl" => $this->getPrivacyPolicy() ],
         //     'images' => [

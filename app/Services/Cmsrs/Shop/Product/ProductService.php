@@ -463,6 +463,41 @@ class ProductService
     public function getProductsUrl(): array
     {
         $urls = [];
+        $langs = ConfigService::arrGetLangsEnv();
+
+        Product::with(['translates', 'contents', 'page'])
+            ->where('published', '=', 1)
+            ->whereHas('page', function ($query) {
+                $query->where('published', '=', 1);
+            })
+            ->orderBy('id')
+            ->chunkById(500, function ($products) use (&$urls, $langs) {
+                foreach ($products as $product) {
+                    $arrProduct = $this->productDataService->getProductDataFormat($product);
+
+                    foreach ($langs as $lang) {
+                        $urls[][$lang] = $this->productDataService->getProductUrl(
+                            $product,
+                            $lang,
+                            $arrProduct['product_name'][$lang]
+                        );
+                    }
+                }
+            });
+
+        return $urls;
+    }
+
+
+    /**
+     * It is needed for sitemap
+     *
+     * ____return array<int, array<string, string|null>>
+     */
+    /*
+    public function getProductsUrl(): array
+    {
+        $urls = [];
         $products = Product::with(['translates', 'contents', 'page'])->where('published', '=', 1)->orderBy('id', 'asc')->get();
         $i = 0;
         foreach ($products as $product) {
@@ -478,4 +513,5 @@ class ProductService
 
         return $urls;
     }
+    */
 }

@@ -2,7 +2,7 @@
 #
 # NOTE:
 # This script is part of the installation documentation
-# and is used during the installation process.
+# and is used during the installation process (this command: cmsrs:load-welcome-page).
 #
 ############
 
